@@ -303,7 +303,8 @@
       "pdh_modulation_frequency": "",
       "photon_counter_contr_0": "",
       "servo_mux_0": "",
-      "axi_gpio_17": ""
+      "axi_gpio_17": "",
+      "AxisConstant14Samples_1": ""
     },
     "interface_ports": {
       "sysref_in": {
@@ -1793,7 +1794,7 @@
             "value": "5"
           },
           "DAC2_Link_Coupling": {
-            "value": "1"
+            "value": "0"
           },
           "DAC2_Outclk_Freq": {
             "value": "215.040"
@@ -1840,6 +1841,9 @@
           "DAC_Data_Width20": {
             "value": "14"
           },
+          "DAC_Data_Width22": {
+            "value": "14"
+          },
           "DAC_Interpolation_Mode00": {
             "value": "2"
           },
@@ -1866,6 +1870,9 @@
           },
           "DAC_Interpolation_Mode20": {
             "value": "2"
+          },
+          "DAC_Interpolation_Mode22": {
+            "value": "4"
           },
           "DAC_Mixer_Mode00": {
             "value": "2"
@@ -1906,6 +1913,9 @@
           "DAC_Mixer_Type20": {
             "value": "1"
           },
+          "DAC_Mixer_Type22": {
+            "value": "2"
+          },
           "DAC_Mode10": {
             "value": "0"
           },
@@ -1923,6 +1933,9 @@
           },
           "DAC_NCO_Freq13": {
             "value": "0"
+          },
+          "DAC_NCO_Freq22": {
+            "value": "0.085"
           },
           "DAC_NCO_Phase11": {
             "value": "0"
@@ -1955,6 +1968,9 @@
             "value": "true"
           },
           "DAC_Slice20_Enable": {
+            "value": "true"
+          },
+          "DAC_Slice22_Enable": {
             "value": "true"
           }
         }
@@ -7696,8 +7712,8 @@
           "tier2_xbar_0": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_0_2",
-            "xci_path": "ip/design_1_tier2_xbar_0_2/design_1_tier2_xbar_0_2.xci",
+            "xci_name": "design_1_tier2_xbar_0_4",
+            "xci_path": "ip/design_1_tier2_xbar_0_4/design_1_tier2_xbar_0_4.xci",
             "inst_hier_path": "axi_interconnect_0/tier2_xbar_0",
             "parameters": {
               "NUM_MI": {
@@ -7727,8 +7743,8 @@
           "tier2_xbar_1": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_1_2",
-            "xci_path": "ip/design_1_tier2_xbar_1_2/design_1_tier2_xbar_1_2.xci",
+            "xci_name": "design_1_tier2_xbar_1_4",
+            "xci_path": "ip/design_1_tier2_xbar_1_4/design_1_tier2_xbar_1_4.xci",
             "inst_hier_path": "axi_interconnect_0/tier2_xbar_1",
             "parameters": {
               "NUM_MI": {
@@ -7758,8 +7774,8 @@
           "tier2_xbar_2": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_2_2",
-            "xci_path": "ip/design_1_tier2_xbar_2_2/design_1_tier2_xbar_2_2.xci",
+            "xci_name": "design_1_tier2_xbar_2_4",
+            "xci_path": "ip/design_1_tier2_xbar_2_4/design_1_tier2_xbar_2_4.xci",
             "inst_hier_path": "axi_interconnect_0/tier2_xbar_2",
             "parameters": {
               "NUM_MI": {
@@ -14847,8 +14863,8 @@
           "tier2_xbar_0": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_0_3",
-            "xci_path": "ip/design_1_tier2_xbar_0_3/design_1_tier2_xbar_0_3.xci",
+            "xci_name": "design_1_tier2_xbar_0_5",
+            "xci_path": "ip/design_1_tier2_xbar_0_5/design_1_tier2_xbar_0_5.xci",
             "inst_hier_path": "pll_extension_axi/tier2_xbar_0",
             "parameters": {
               "NUM_MI": {
@@ -14878,8 +14894,8 @@
           "tier2_xbar_1": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_1_3",
-            "xci_path": "ip/design_1_tier2_xbar_1_3/design_1_tier2_xbar_1_3.xci",
+            "xci_name": "design_1_tier2_xbar_1_5",
+            "xci_path": "ip/design_1_tier2_xbar_1_5/design_1_tier2_xbar_1_5.xci",
             "inst_hier_path": "pll_extension_axi/tier2_xbar_1",
             "parameters": {
               "NUM_MI": {
@@ -14909,8 +14925,8 @@
           "tier2_xbar_2": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_2_3",
-            "xci_path": "ip/design_1_tier2_xbar_2_3/design_1_tier2_xbar_2_3.xci",
+            "xci_name": "design_1_tier2_xbar_2_5",
+            "xci_path": "ip/design_1_tier2_xbar_2_5/design_1_tier2_xbar_2_5.xci",
             "inst_hier_path": "pll_extension_axi/tier2_xbar_2",
             "parameters": {
               "NUM_MI": {
@@ -21667,6 +21683,99 @@
             "value": "1"
           }
         }
+      },
+      "AxisConstant14Samples_1": {
+        "vlnv": "xilinx.com:module_ref:AxisConstant14Samples:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_AxisConstant14Samples_1_0",
+        "xci_path": "ip/design_1_AxisConstant14Samples_1_0/design_1_AxisConstant14Samples_1_0.xci",
+        "inst_hier_path": "AxisConstant14Samples_1",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "AxisConstant14Samples",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "m_axis": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "TDATA_NUM_BYTES": {
+                "value": "28",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "245760000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_usp_rf_data_converter_0_0_clk_adc1",
+                "value_src": "default_prop"
+              }
+            },
+            "port_maps": {
+              "TDATA": {
+                "physical_name": "m_axis_tdata",
+                "direction": "O",
+                "left": "223",
+                "right": "0"
+              },
+              "TVALID": {
+                "physical_name": "m_axis_tvalid",
+                "direction": "O"
+              }
+            }
+          }
+        },
+        "ports": {
+          "aclk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "m_axis",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "245760000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_usp_rf_data_converter_0_0_clk_adc1",
+                "value_src": "default_prop"
+              }
+            }
+          }
+        }
       }
     },
     "interface_nets": {
@@ -21680,6 +21789,12 @@
         "interface_ports": [
           "laser_pll_0/m_axis",
           "usp_rf_data_converter_0/s11_axis"
+        ]
+      },
+      "AxisConstant14Samples_1_m_axis1": {
+        "interface_ports": [
+          "AxisConstant14Samples_1/m_axis",
+          "usp_rf_data_converter_0/s22_axis"
         ]
       },
       "ErrorSignalSignExten_0_m_axis": {
@@ -24002,7 +24117,8 @@
           "laser_pll_1/clk",
           "pll_extension_axi/M22_ACLK",
           "photon_counter_contr_0/ap_clk",
-          "servo_mux_0/clk"
+          "servo_mux_0/clk",
+          "AxisConstant14Samples_1/aclk"
         ]
       },
       "xlconstant_0_dout": {

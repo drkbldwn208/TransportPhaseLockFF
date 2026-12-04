@@ -1,0 +1,65 @@
+{
+  "model": "AMD CORDIC v6.0 bit-accurate C model from generated cordic_arctan IP",
+  "input_width": 16,
+  "output_width": 12,
+  "input_fraction_bits": 14,
+  "phase_lsb_rad": 0.006135923151542565,
+  "coarse_rotation": true,
+  "rounding": "truncate",
+  "input_adc_quantization_bits": 14,
+  "model_onset_definition": "first amplitude with maximum angular error >1 degree",
+  "model_onset_adc_fraction": 0.8587999999999996,
+  "model_onset_dbfs": -1.3221592847157828,
+  "model_onset_peak_codes": 28141.158399999986,
+  "adc_full_scale_vpp": 1.0,
+  "differential_termination_ohm": 100.0,
+  "adc_full_scale_dbm": 0.9691001300805642,
+  "model_onset_at_adc_dbm": -0.35305915463521864,
+  "documented_component_limit_at_adc_dbm": -5.05149978319906,
+  "adc_dsa_db": 0,
+  "rf_chain_loss_db": "not included / not measured",
+  "examples": [
+    {
+      "amplitude_fs": 0.5,
+      "peak_codes": 16384.0,
+      "dbfs": -6.020599913279624,
+      "max_error_deg": 0.39550781250002887,
+      "error_std_deg": 0.10743146507779965
+    },
+    {
+      "amplitude_fs": 0.8,
+      "peak_codes": 26214.4,
+      "dbfs": -1.938200260161128,
+      "max_error_deg": 0.39550781250002887,
+      "error_std_deg": 0.10785086231453322
+    },
+    {
+      "amplitude_fs": 0.86,
+      "peak_codes": 28180.48,
+      "dbfs": -1.3100309751286456,
+      "max_error_deg": 3.8232421875000204,
+      "error_std_deg": 2.0858548678587794
+    },
+    {
+      "amplitude_fs": 0.87,
+      "peak_codes": 28508.16,
+      "dbfs": -1.2096149476276294,
+      "max_error_deg": 14.501953125000002,
+      "error_std_deg": 8.287141736881976
+    },
+    {
+      "amplitude_fs": 0.9,
+      "peak_codes": 29491.2,
+      "dbfs": -0.9151498112135024,
+      "max_error_deg": 28.30078125000004,
+      "error_std_deg": 15.830208525431715
+    },
+    {
+      "amplitude_fs": 0.99,
+      "peak_codes": 32440.32,
+      "dbfs": -0.08729610804900176,
+      "max_error_deg": 28.30078125000004,
+      "error_std_deg": 17.968501528786234
+    }
+  ]
+}

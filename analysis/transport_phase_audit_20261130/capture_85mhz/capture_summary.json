@@ -1,0 +1,46 @@
+{
+  "source": "/home/levlabcukomen/Downloads/85_MHz_mon.csv",
+  "source_sha256": "31f3af100849622a07a3092d01a8e720c62d574c44a88189ad2528c7c0650d20",
+  "samples": 128000,
+  "sample_rate_assumed_hz": 1966080000.0,
+  "nominal_duration_us": 65.10416666666667,
+  "raw_code_min": -512,
+  "raw_code_max": 511,
+  "fitted_signed_frequency_hz": -84999997.71098223,
+  "fit_first_sample": 64,
+  "large_jump_threshold_deg": 15,
+  "large_jump_indices": [
+    32
+  ],
+  "large_jump_step_errors_deg": [
+    176.93115192461838
+  ],
+  "initial_block_relative_offset_deg": -177.41661106745616,
+  "initial_block_periodic_model_residual_rms_deg": 1.1513873361353921,
+  "steady_wrapped_step_min_deg": -23.20312500000001,
+  "steady_wrapped_step_max_deg": -8.789062499999998,
+  "steady_phase_error_std_deg": 4.1341169638025645,
+  "steady_phase_error_min_deg": -10.080421510507316,
+  "steady_phase_error_max_deg": 9.732280788604857,
+  "harmonic_peak_deg": {
+    "1": 0.25393241856893417,
+    "2": 5.6054053428786155,
+    "3": 0.3326516030681704,
+    "4": 0.31316267336710857,
+    "5": 0.024692040650796644,
+    "6": 0.016358639988544758,
+    "7": 0.01704604078651627,
+    "8": 0.010325581448322128
+  },
+  "periodic_fit_residual_std_deg": 1.1150081184958265,
+  "explained_phase_error_variance_fraction": 0.9272571119072683,
+  "pure_gain_imbalance_equivalent_q_over_i": 0.8217710729705783,
+  "pure_gain_imbalance_equivalent_db": 1.704983006685299,
+  "pure_quadrature_error_equivalent_deg": 11.175247526580227,
+  "limits": [
+    "No ADC amplitude information in this phase-only CSV.",
+    "A gap length cannot be uniquely inferred from single-tone phase modulo 2pi.",
+    "DMA/FIFO origin of the initial jump is consistent with the data, not proven by it.",
+    "Residual RMS includes measurement noise and unmodelled distortion, not necessarily laser phase noise."
+  ]
+}

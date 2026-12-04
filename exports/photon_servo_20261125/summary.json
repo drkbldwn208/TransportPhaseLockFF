@@ -1,0 +1,82 @@
+{
+  "source": "/home/levlabcukomen/Downloads/Nov25Shots",
+  "histogram_bin_us": 16,
+  "proposed_servo_bin_us": 10.001627604166668,
+  "target_counts_per_us": 2,
+  "slow_ramp_mW_per_ms": 6,
+  "skipped": [
+    "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_0_rep00003.h5"
+  ],
+  "groups": [
+    {
+      "plateau_mW": 22.0,
+      "shots": 4,
+      "peak_rate_counts_per_us": 0.48660714285713097,
+      "late_rate_counts_per_us": 0.04699999999999885,
+      "files": [
+        "/home/levlabcukomen/Downloads/Nov25Shots/0249/2026-11-24_0249_experiment_0.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_1.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_1_rep00001.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_1_rep00002.h5"
+      ]
+    },
+    {
+      "plateau_mW": 24.2,
+      "shots": 4,
+      "peak_rate_counts_per_us": 0.7767857142856953,
+      "late_rate_counts_per_us": 0.09362499999999771,
+      "files": [
+        "/home/levlabcukomen/Downloads/Nov25Shots/0249/2026-11-24_0249_experiment_1.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_3.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_3_rep00001.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_3_rep00002.h5"
+      ]
+    },
+    {
+      "plateau_mW": 26.4,
+      "shots": 4,
+      "peak_rate_counts_per_us": 1.0468749999999747,
+      "late_rate_counts_per_us": 0.15699999999999617,
+      "files": [
+        "/home/levlabcukomen/Downloads/Nov25Shots/0249/2026-11-24_0249_experiment_2.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_4.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_4_rep00001.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_4_rep00002.h5"
+      ]
+    },
+    {
+      "plateau_mW": 29.7,
+      "shots": 4,
+      "peak_rate_counts_per_us": 1.4218749999999654,
+      "late_rate_counts_per_us": 0.28437499999999305,
+      "files": [
+        "/home/levlabcukomen/Downloads/Nov25Shots/0249/2026-11-24_0249_experiment_3.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_5.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_5_rep00001.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_5_rep00002.h5"
+      ]
+    },
+    {
+      "plateau_mW": 33.0,
+      "shots": 3,
+      "peak_rate_counts_per_us": 1.91666666666662,
+      "late_rate_counts_per_us": 0.24499999999999403,
+      "files": [
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_0.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_0_rep00001.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_0_rep00002.h5"
+      ]
+    },
+    {
+      "plateau_mW": 44.0,
+      "shots": 3,
+      "peak_rate_counts_per_us": 3.1071428571427817,
+      "late_rate_counts_per_us": 0.48766666666665476,
+      "files": [
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_2.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_2_rep00001.h5",
+        "/home/levlabcukomen/Downloads/Nov25Shots/0250/2026-11-24_0250_experiment_2_rep00002.h5"
+      ]
+    }
+  ]
+}

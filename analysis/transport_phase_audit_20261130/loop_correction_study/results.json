@@ -1,0 +1,199 @@
+{
+  "source_files": {
+    "/home/levlabcukomen/Downloads/transfer_functions_20260628_055233.csv": "2c580dd00e41d1d72e4a360e8a85abc6e4124f705d8a05fbf0598ca59d95c211",
+    "/home/levlabcukomen/Downloads/sweep_err_inj_20260628_055233.csv": "c7de274cc2916ab2bf1ce2995de15d089fd8e075d44d55593576b8a7c2bced75"
+  },
+  "measured_frequency_range_hz": [
+    10.0,
+    200000.00000000003
+  ],
+  "raw_transfer_definition": "L=-e_pre/e_post; P=e_pre/u; C=u/e_post; L=-P*C",
+  "loop_fit": {
+    "f0_hz": 119436.25590470507,
+    "integral_corner_hz": 197.29694090346052,
+    "delay_s": 1.6600935746586981e-06,
+    "minimum_fit_hz": 2000,
+    "magnitude_residual_rms_db": 0.1065554779330101,
+    "phase_residual_rms_deg": 0.8323398466304145
+  },
+  "loop_fit_range_checks": [
+    {
+      "minimum_hz": 1000,
+      "parameters": [
+        119072.56828220696,
+        202.5698398301838,
+        1.660016810680444e-06
+      ]
+    },
+    {
+      "minimum_hz": 5000,
+      "parameters": [
+        119369.07129333515,
+        239.5097812285118,
+        1.6589561102655926e-06
+      ]
+    },
+    {
+      "minimum_hz": 10000,
+      "parameters": [
+        119469.31529566036,
+        173.77668782303073,
+        1.6604561545844112e-06
+      ]
+    }
+  ],
+  "margins": {
+    "measured": {
+      "crossover_hz": 119759.63122056099,
+      "phase_margin_deg": 18.14714677019819,
+      "phase_crossover_hz": 150128.39975462251,
+      "gain_margin_db": 1.9866777217383897,
+      "sensitivity_peak": 5.673813987204902,
+      "sensitivity_peak_db": 15.077501871866058,
+      "sensitivity_peak_hz": 140655.99046570147,
+      "detector_noise_transfer_peak": 4.849925028842842
+    },
+    "two_added_clocks": {
+      "crossover_hz": 119759.63122056099,
+      "phase_margin_deg": 17.796288470591435,
+      "phase_crossover_hz": 149411.9533986462,
+      "gain_margin_db": 1.944875920988252,
+      "sensitivity_peak": 5.787046503865036,
+      "sensitivity_peak_db": 15.249139446098742,
+      "sensitivity_peak_hz": 140160.24527582707,
+      "detector_noise_transfer_peak": 4.962661609211986
+    },
+    "both_PI_gains_times_0p7": {
+      "crossover_hz": 83310.3415589229,
+      "phase_margin_deg": 40.120631996037076,
+      "phase_crossover_hz": 150128.39975462278,
+      "gain_margin_db": 5.0847169214532695,
+      "sensitivity_peak": 2.5515642335829205,
+      "sensitivity_peak_db": 8.136130116421864,
+      "sensitivity_peak_hz": 126791.47797644837,
+      "detector_noise_transfer_peak": 1.7605276003396282
+    }
+  },
+  "added_delay_s": 8.138020833333334e-09,
+  "simulation": {
+    "sample_rate_hz": 1966080000.0,
+    "duration_s": 0.05,
+    "rf_samples": 98304000,
+    "adc_peak_codes": 9830.4,
+    "independent_noise_sigma_codes": 173.42112996610874,
+    "noise_assumption": "Equal independent white noise in each ADC channel; level chosen from 85-MHz residual RMS, whose true spectrum is unknown.",
+    "static_correction_coefficients": [
+      1.216888427734375,
+      -0.0,
+      1.1656341552734375,
+      -0.0699310302734375
+    ],
+    "coefficient_fraction_bits": 16,
+    "minimum_headroom_to_documented_CORDIC_limit_codes": 5424.0,
+    "phase_output_model": "atan2 with 12-bit phase quantization; static tests use vendor bit-accurate CORDIC",
+    "optical_phase_noise": "Not included: plots show detector-added residual only."
+  },
+  "static_detector_metrics": [
+    {
+      "branch": "85_MHz",
+      "gain_ratio": 0.8217710729705783,
+      "skew_deg": 0.0,
+      "before_ripple_rms_deg": 3.9703052451768004,
+      "after_ripple_rms_deg": 0.1080365364479836,
+      "before_mean_deg": -0.17311676273349122,
+      "after_mean_deg": -0.1738105607986767
+    },
+    {
+      "branch": "170_MHz",
+      "gain_ratio": 0.86,
+      "skew_deg": 4.0,
+      "before_ripple_rms_deg": 3.366121939169473,
+      "after_ripple_rms_deg": 0.10824903557946984,
+      "before_mean_deg": 1.6755271572173223,
+      "after_mean_deg": -0.17336600837105695
+    }
+  ],
+  "white_noise_sanity_check": {
+    "analytic_psd_rad2_per_Hz": [
+      1.9259682759805947e-12,
+      1.960876779521503e-12
+    ],
+    "simulated_psd_rad2_per_Hz": [
+      1.917011949499363e-12,
+      1.9523363300229016e-12
+    ]
+  },
+  "noise_free_vendor_model_output_1k_200k_rms_rad": [
+    0.00012982364494250204,
+    0.0003741867110779062
+  ],
+  "rf_spur_extrapolation": [
+    {
+      "frequency_hz": 170000000.0,
+      "corrected": false,
+      "detector_peak_rad": 0.19569141297416437,
+      "assumed_loop_magnitude": 0.0007112815251085519,
+      "modeled_output_peak_rad": 0.00013929076161626707,
+      "small_PM_sideband_dbc": -83.14215365258596
+    },
+    {
+      "frequency_hz": 170000000.0,
+      "corrected": true,
+      "detector_peak_rad": 2.7021132252651245e-05,
+      "assumed_loop_magnitude": 0.0007112815251085519,
+      "modeled_output_peak_rad": 1.9233312458644135e-08,
+      "small_PM_sideband_dbc": -160.33951817169924
+    },
+    {
+      "frequency_hz": 340000000.0,
+      "corrected": false,
+      "detector_peak_rad": 0.09108379431259515,
+      "assumed_loop_magnitude": 0.00036917796145602823,
+      "modeled_output_peak_rad": 3.3638548116624095e-05,
+      "small_PM_sideband_dbc": -95.48385505693686
+    },
+    {
+      "frequency_hz": 340000000.0,
+      "corrected": true,
+      "detector_peak_rad": 8.198480904361633e-05,
+      "assumed_loop_magnitude": 0.00036917796145602823,
+      "modeled_output_peak_rad": 3.027816270346753e-08,
+      "small_PM_sideband_dbc": -156.39800954556603
+    }
+  ],
+  "noise_bands": {
+    "1000_10000_Hz": {
+      "before_rms_rad": 0.00014100597627168994,
+      "after_rms_rad": 0.00014309301267895203,
+      "after_no_delay_rms_rad": 0.00014309070790077862,
+      "after_over_before_power_db": 0.12761815222453637,
+      "after_no_delay_over_before_power_db": 0.12747824874704813,
+      "analysis_decimation_change_db": [
+        -0.00013044926436124398,
+        -0.00019994232189249225
+      ]
+    },
+    "10000_100000_Hz": {
+      "before_rms_rad": 0.000541623860002462,
+      "after_rms_rad": 0.0005482841972043717,
+      "after_no_delay_rms_rad": 0.0005463979858553184,
+      "after_over_before_power_db": 0.10615881520810325,
+      "after_no_delay_over_before_power_db": 0.07622603639900868,
+      "analysis_decimation_change_db": [
+        -1.6674582024025563e-05,
+        9.371140750650644e-05
+      ]
+    },
+    "1000_200000_Hz": {
+      "before_rms_rad": 0.0014477532142892241,
+      "after_rms_rad": 0.0014812032779824716,
+      "after_no_delay_rms_rad": 0.0014652956020079723,
+      "after_over_before_power_db": 0.19840253344297698,
+      "after_no_delay_over_before_power_db": 0.10461416560588828,
+      "analysis_decimation_change_db": [
+        -0.0007492913469904772,
+        -0.0005960733464920769
+      ]
+    }
+  }
+}
