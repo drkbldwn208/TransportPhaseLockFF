@@ -1,0 +1,41 @@
+{
+  "scope_frequency_reconstruction_possible": false,
+  "new_to_old_frequency_slope": 0.384,
+  "new_averaging_delay_phase_deg_at_8khz": 12.0,
+  "old_phase_term_equivalent_peak_hz": 1920000.0,
+  "old_phase_term_equivalent_rms_hz": 1108512.5168440815,
+  "phase_to_frequency_detector_characteristic_hz": 611154.9814728781,
+  "step_examples": [
+    {
+      "relative_frequency_gain": 1,
+      "added_delay_s": 0,
+      "ugf_hz": 8000.000000000001,
+      "phase_margin_deg": 44.99999999999999,
+      "overshoot_fraction": 0.23321227471100658
+    },
+    {
+      "relative_frequency_gain": 0.384,
+      "added_delay_s": 4.166666666666667e-06,
+      "ugf_hz": 3904.307770532022,
+      "phase_margin_deg": 58.129382178204466,
+      "overshoot_fraction": 0.09595669274177498
+    }
+  ],
+  "imposed_forcing_examples": [
+    {
+      "detuning_hz": 1000000.0,
+      "forced_ripple_rms_hz": 7193.193925888298,
+      "rms_over_detuning": 0.007193193925888298
+    },
+    {
+      "detuning_hz": 300000.0,
+      "forced_ripple_rms_hz": 23970.024893884456,
+      "rms_over_detuning": 0.07990008297961486
+    },
+    {
+      "detuning_hz": 100000.0,
+      "forced_ripple_rms_hz": 71718.7694799042,
+      "rms_over_detuning": 0.7171876947990419
+    }
+  ]
+}

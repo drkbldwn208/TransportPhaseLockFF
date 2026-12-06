@@ -1,0 +1,966 @@
+{
+  "metrics": [
+    {
+      "capture": "ALL0016",
+      "sample_rate_Hz": 10000.0,
+      "nyquist_Hz": 5000.0,
+      "duration_ms": 249.9,
+      "points": 2500,
+      "mon_at_lower_plateau_percent": 83.16,
+      "mon_at_upper_plateau_percent": 0.0,
+      "compensation_slope_V_per_MON_V": -0.257965471917984,
+      "compensation_intercept_V": 0.05369801002799092,
+      "compensation_residual_rms_V": 0.09218979567144217,
+      "compensation_r_squared": 0.9266852895343436,
+      "mixer_ac_rms_scope_V": 1.1573799690265942,
+      "mixer_ac_rms_at_lower_MON_plateau_scope_V": 1.1598926354942813,
+      "mixer_ac_rms_away_from_lower_MON_plateau_scope_V": 1.1442177998688
+    },
+    {
+      "capture": "ALL0017",
+      "sample_rate_Hz": 10000.0,
+      "nyquist_Hz": 5000.0,
+      "duration_ms": 249.9,
+      "points": 2500,
+      "mon_at_lower_plateau_percent": 73.28,
+      "mon_at_upper_plateau_percent": 4.24,
+      "compensation_slope_V_per_MON_V": -0.2551072252022075,
+      "compensation_intercept_V": 0.06154958379485516,
+      "compensation_residual_rms_V": 0.09150066420980661,
+      "compensation_r_squared": 0.9767020015644502,
+      "mixer_ac_rms_scope_V": 1.0080632543962704,
+      "mixer_ac_rms_at_lower_MON_plateau_scope_V": 1.0105795318804531,
+      "mixer_ac_rms_away_from_lower_MON_plateau_scope_V": 1.0010706735571677
+    },
+    {
+      "capture": "ALL0018",
+      "sample_rate_Hz": 99999.99999999999,
+      "nyquist_Hz": 49999.99999999999,
+      "duration_ms": 24.99,
+      "points": 2500,
+      "mon_at_lower_plateau_percent": 54.67999999999999,
+      "mon_at_upper_plateau_percent": 0.0,
+      "compensation_slope_V_per_MON_V": -0.25269903234322066,
+      "compensation_intercept_V": 0.07037922547287767,
+      "compensation_residual_rms_V": 0.08974167196389254,
+      "compensation_r_squared": 0.9752815978991095,
+      "mixer_ac_rms_scope_V": 0.9693162351761163,
+      "mixer_ac_rms_at_lower_MON_plateau_scope_V": 0.9811225383905022,
+      "mixer_ac_rms_away_from_lower_MON_plateau_scope_V": 0.9548580975823274
+    },
+    {
+      "capture": "ALL0019",
+      "sample_rate_Hz": 24999.999999999996,
+      "nyquist_Hz": 12499.999999999998,
+      "duration_ms": 99.96,
+      "points": 2500,
+      "mon_at_lower_plateau_percent": 92.75999999999999,
+      "mon_at_upper_plateau_percent": 1.68,
+      "compensation_slope_V_per_MON_V": -0.25708065846404743,
+      "compensation_intercept_V": 0.06259868032065721,
+      "compensation_residual_rms_V": 0.08933023306933799,
+      "compensation_r_squared": 0.9455391456380762,
+      "mixer_ac_rms_scope_V": 1.1217579123072856,
+      "mixer_ac_rms_at_lower_MON_plateau_scope_V": 1.1230650758481777,
+      "mixer_ac_rms_away_from_lower_MON_plateau_scope_V": 1.1047388040428208
+    },
+    {
+      "capture": "ALL0020",
+      "sample_rate_Hz": 24999.999999999996,
+      "nyquist_Hz": 12499.999999999998,
+      "duration_ms": 99.96,
+      "points": 2500,
+      "mon_at_lower_plateau_percent": 96.2,
+      "mon_at_upper_plateau_percent": 0.0,
+      "compensation_slope_V_per_MON_V": -0.24229510510117908,
+      "compensation_intercept_V": 0.11927743847393373,
+      "compensation_residual_rms_V": 0.09199253609558437,
+      "compensation_r_squared": 0.43508757821826194,
+      "mixer_ac_rms_scope_V": 1.0399863506796616,
+      "mixer_ac_rms_at_lower_MON_plateau_scope_V": 1.0407474965172638,
+      "mixer_ac_rms_away_from_lower_MON_plateau_scope_V": 1.0190969877102525
+    },
+    {
+      "capture": "ALL0021",
+      "sample_rate_Hz": 10000.0,
+      "nyquist_Hz": 5000.0,
+      "duration_ms": 249.9,
+      "points": 2500,
+      "mon_at_lower_plateau_percent": 70.56,
+      "mon_at_upper_plateau_percent": 3.2399999999999998,
+      "compensation_slope_V_per_MON_V": -0.2545895806227404,
+      "compensation_intercept_V": 0.06352730387294762,
+      "compensation_residual_rms_V": 0.09264035411678434,
+      "compensation_r_squared": 0.9769446316899439,
+      "mixer_ac_rms_scope_V": 1.1051106279029264,
+      "mixer_ac_rms_at_lower_MON_plateau_scope_V": 1.102581407680507,
+      "mixer_ac_rms_away_from_lower_MON_plateau_scope_V": 1.1061329076796313
+    }
+  ],
+  "details": [
+    {
+      "capture": "ALL0016",
+      "metadata": [
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.250000000000e+03",
+          "Source": "CH1",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-2.000000e-01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.250000000000e+03",
+          "Source": "CH2",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "1.280000e+01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.250000000000e+03",
+          "Source": "CH3",
+          "Vertical Units": "V",
+          "Vertical Scale": "2.000000e+00",
+          "Vertical Offset": "-4.480000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+01",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.250000000000e+03",
+          "Source": "CH4",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-3.000000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0016/F0016CH1.CSV",
+          "sha256": "6694c0f0fd079ef7e71f40418ef5eb3db6c232c364ed2c27390f3b515150aa2f"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0016/F0016CH2.CSV",
+          "sha256": "f9dc0580a7f3fe15690bcdbfb8959ab4265e0de4fa5e1f245fb3fc95cf5846a6"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0016/F0016CH3.CSV",
+          "sha256": "d03f355a2722111a74516bef086e18ada13fbd5df5c076f8a6f5f96ee263dc73"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0016/F0016CH4.CSV",
+          "sha256": "25dfad8613c5ccc2a2b8589373c18e20615059fc8aa31fdc88a9fc9c3672bcc2"
+        }
+      ],
+      "mon_excursions_above_minus_3p5_V": [
+        {
+          "start_ms": -122.5,
+          "stop_ms": -120.89999999999999,
+          "duration_ms": 1.6000000000000458,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -119.9,
+          "stop_ms": -119.7,
+          "duration_ms": 0.20000000000000573,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -109.8,
+          "stop_ms": -107.8,
+          "duration_ms": 2.0000000000000573,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -107.2,
+          "stop_ms": -106.39999999999999,
+          "duration_ms": 0.8000000000000229,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -106.30000000000001,
+          "stop_ms": -106.2,
+          "duration_ms": 0.10000000000000286,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -94.60000000000001,
+          "stop_ms": -94.39999999999999,
+          "duration_ms": 0.20000000000000573,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -83.1,
+          "stop_ms": -82.9,
+          "duration_ms": 0.20000000000000573,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -82.4,
+          "stop_ms": -82.1,
+          "duration_ms": 0.3000000000000086,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -81.60000000000001,
+          "stop_ms": -80.9,
+          "duration_ms": 0.70000000000002,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -71.6,
+          "stop_ms": -70.7,
+          "duration_ms": 0.9000000000000258,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -69.3,
+          "stop_ms": -64.0,
+          "duration_ms": 5.300000000000152,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -37.900000000000006,
+          "stop_ms": -37.099999999999994,
+          "duration_ms": 0.8000000000000229,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -9.9,
+          "stop_ms": -5.1999999999999975,
+          "duration_ms": 4.700000000000134,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 30.8,
+          "stop_ms": 40.900000000000006,
+          "duration_ms": 10.10000000000029,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 83.7,
+          "stop_ms": 87.8,
+          "duration_ms": 4.100000000000118,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 120.0,
+          "stop_ms": 122.80000000000001,
+          "duration_ms": 2.80000000000008,
+          "touches_record_edge": false
+        }
+      ]
+    },
+    {
+      "capture": "ALL0017",
+      "metadata": [
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.250000000000e+03",
+          "Source": "CH1",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-2.000000e-01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.250000000000e+03",
+          "Source": "CH2",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "1.280000e+01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.250000000000e+03",
+          "Source": "CH3",
+          "Vertical Units": "V",
+          "Vertical Scale": "2.000000e+00",
+          "Vertical Offset": "-4.480000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+01",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.250000000000e+03",
+          "Source": "CH4",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-3.000000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0017/F0017CH1.CSV",
+          "sha256": "8def963c5b365fc9a866939aa3c2ad691cabf12a7b7106bc9d160f3c4a8f1cb6"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0017/F0017CH2.CSV",
+          "sha256": "4f4a0b1bb2b7e50a64eca39d0451dc5577d35542c41143284b80fe51f1c6aa02"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0017/F0017CH3.CSV",
+          "sha256": "c3fd560ceb809d2b7b1dc82f58683aab22f7937190e80c1abbe7ed972f953084"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0017/F0017CH4.CSV",
+          "sha256": "0c69910115283f1065980d681288de58dad12a66f9bbfd75b9cf9519249ebc0b"
+        }
+      ],
+      "mon_excursions_above_minus_3p5_V": [
+        {
+          "start_ms": -88.9,
+          "stop_ms": -79.10000000000001,
+          "duration_ms": 9.800000000000281,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -47.800000000000004,
+          "stop_ms": -46.9,
+          "duration_ms": 0.9000000000000258,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -46.0,
+          "stop_ms": -41.99999999999999,
+          "duration_ms": 4.000000000000115,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -19.8,
+          "stop_ms": -7.099999999999997,
+          "duration_ms": 12.700000000000363,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 11.5,
+          "stop_ms": 15.000000000000004,
+          "duration_ms": 3.5000000000001004,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 27.599999999999998,
+          "stop_ms": 28.400000000000002,
+          "duration_ms": 0.8000000000000229,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 28.6,
+          "stop_ms": 43.6,
+          "duration_ms": 15.00000000000043,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 55.7,
+          "stop_ms": 55.800000000000004,
+          "duration_ms": 0.10000000000000286,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 55.9,
+          "stop_ms": 56.0,
+          "duration_ms": 0.10000000000000286,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 56.099999999999994,
+          "stop_ms": 56.300000000000004,
+          "duration_ms": 0.20000000000000573,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 58.4,
+          "stop_ms": 58.800000000000004,
+          "duration_ms": 0.40000000000001146,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 60.3,
+          "stop_ms": 61.800000000000004,
+          "duration_ms": 1.500000000000043,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 62.1,
+          "stop_ms": 67.9,
+          "duration_ms": 5.800000000000166,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 89.30000000000001,
+          "stop_ms": 90.1,
+          "duration_ms": 0.8000000000000229,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 91.7,
+          "stop_ms": 94.39999999999999,
+          "duration_ms": 2.7000000000000774,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 121.80000000000001,
+          "stop_ms": 122.1,
+          "duration_ms": 0.3000000000000086,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 124.5,
+          "stop_ms": 125.0,
+          "duration_ms": 0.5000000000000143,
+          "touches_record_edge": true
+        }
+      ]
+    },
+    {
+      "capture": "ALL0018",
+      "metadata": [
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-05",
+          "Trigger Point": "9.200000000000e+02",
+          "Source": "CH1",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-2.000000e-01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-03",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-05",
+          "Trigger Point": "9.200000000000e+02",
+          "Source": "CH2",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "1.280000e+01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-03",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-05",
+          "Trigger Point": "9.200000000000e+02",
+          "Source": "CH3",
+          "Vertical Units": "V",
+          "Vertical Scale": "2.000000e+00",
+          "Vertical Offset": "-4.480000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-03",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+01",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-05",
+          "Trigger Point": "9.200000000000e+02",
+          "Source": "CH4",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-3.000000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-03",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0018/F0018CH1.CSV",
+          "sha256": "6c430ef5068cc09252d920a33151c1740bd155c828d045b5d77b8708c0f56ea7"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0018/F0018CH2.CSV",
+          "sha256": "134b943387cc807b2cc55b47f88aae19209183eddf255c71f88be91d37487547"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0018/F0018CH3.CSV",
+          "sha256": "851ea133a38142e5134fa64186d444c1a4f89a0ec3476a59f1da2be05ac64a05"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0018/F0018CH4.CSV",
+          "sha256": "603165a7a620d1783621e9b8a980a981b76b3da70ec1111e93efd30f8c80dd52"
+        }
+      ],
+      "mon_excursions_above_minus_3p5_V": [
+        {
+          "start_ms": -7.97,
+          "stop_ms": -7.96,
+          "duration_ms": 0.009999999999999998,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -7.9399999999999995,
+          "stop_ms": -7.32,
+          "duration_ms": 0.6199999999999999,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -7.31,
+          "stop_ms": -7.28,
+          "duration_ms": 0.03,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -7.2700000000000005,
+          "stop_ms": -6.45,
+          "duration_ms": 0.82,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -6.44,
+          "stop_ms": 2.49,
+          "duration_ms": 8.929999999999998,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 2.5100000000000002,
+          "stop_ms": 2.52,
+          "duration_ms": 0.009999999999999998,
+          "touches_record_edge": false
+        }
+      ]
+    },
+    {
+      "capture": "ALL0019",
+      "metadata": [
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "4.000000e-05",
+          "Trigger Point": "1.168000000000e+03",
+          "Source": "CH1",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-2.000000e-01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "1.000000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "4.000000e-05",
+          "Trigger Point": "1.168000000000e+03",
+          "Source": "CH2",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "1.280000e+01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "1.000000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "4.000000e-05",
+          "Trigger Point": "1.168000000000e+03",
+          "Source": "CH3",
+          "Vertical Units": "V",
+          "Vertical Scale": "2.000000e+00",
+          "Vertical Offset": "-4.480000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "1.000000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+01",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "4.000000e-05",
+          "Trigger Point": "1.168000000000e+03",
+          "Source": "CH4",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-3.000000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "1.000000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0019/F0019CH1.CSV",
+          "sha256": "d07cc3d79595f3b50b314bc94b24c81fcb8ea65f75cf56791e7f368029205f41"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0019/F0019CH2.CSV",
+          "sha256": "2d0243f923eadd78c2c5be4b4bad81e45d1db498e526d5d973c578c3d74d11dc"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0019/F0019CH3.CSV",
+          "sha256": "4f6dab3f662344a131935be648e14a512172a921e214b44b1026bdd3ea104678"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0019/F0019CH4.CSV",
+          "sha256": "b47778f8d78aa0fb23bbd5f85d56008da27713ba83ea583f59017b927e52e631"
+        }
+      ],
+      "mon_excursions_above_minus_3p5_V": [
+        {
+          "start_ms": -38.839999999999996,
+          "stop_ms": -32.6,
+          "duration_ms": 6.239999999999999,
+          "touches_record_edge": false
+        }
+      ]
+    },
+    {
+      "capture": "ALL0020",
+      "metadata": [
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "4.000000e-05",
+          "Trigger Point": "1.168000000000e+03",
+          "Source": "CH1",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-2.000000e-01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "1.000000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "4.000000e-05",
+          "Trigger Point": "1.168000000000e+03",
+          "Source": "CH2",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "1.280000e+01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "1.000000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "4.000000e-05",
+          "Trigger Point": "1.168000000000e+03",
+          "Source": "CH3",
+          "Vertical Units": "V",
+          "Vertical Scale": "2.000000e+00",
+          "Vertical Offset": "-4.480000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "1.000000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+01",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "4.000000e-05",
+          "Trigger Point": "1.168000000000e+03",
+          "Source": "CH4",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-3.000000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "1.000000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0020/F0020CH1.CSV",
+          "sha256": "11fdb9955351c7aee850151c8ad3e38f54a9edf3a202894d34ee4c4b04851ce6"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0020/F0020CH2.CSV",
+          "sha256": "47728fcb0c30c2c8d31585245cd8ef939bcb7bc96b836906a28c2e6fca6c17c8"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0020/F0020CH3.CSV",
+          "sha256": "e52d2350363ac61e8c2895aea1f96575ca2fd34b671c9ac0fa072826248085db"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0020/F0020CH4.CSV",
+          "sha256": "578be61b810f50c9aa19124e4a28f2985fd498249c69face198f1dc6faced084"
+        }
+      ],
+      "mon_excursions_above_minus_3p5_V": [
+        {
+          "start_ms": 44.64,
+          "stop_ms": 47.72,
+          "duration_ms": 3.0799999999999996,
+          "touches_record_edge": false
+        }
+      ]
+    },
+    {
+      "capture": "ALL0021",
+      "metadata": [
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.217000000000e+03",
+          "Source": "CH1",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-2.000000e-01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.217000000000e+03",
+          "Source": "CH2",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "1.280000e+01",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.217000000000e+03",
+          "Source": "CH3",
+          "Vertical Units": "V",
+          "Vertical Scale": "2.000000e+00",
+          "Vertical Offset": "-4.480000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+01",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        },
+        {
+          "Record Length": "2.500000e+03",
+          "Sample Interval": "1.000000e-04",
+          "Trigger Point": "1.217000000000e+03",
+          "Source": "CH4",
+          "Vertical Units": "V",
+          "Vertical Scale": "5.000000e+00",
+          "Vertical Offset": "-3.000000e+00",
+          "Horizontal Units": "s",
+          "Horizontal Scale": "2.500000e-02",
+          "Pt Fmt": "Y",
+          "Yzero": "0.000000e+00",
+          "Probe Atten": "1.000000e+00",
+          "Model Number": "TDS2004C",
+          "Serial Number": "C040472",
+          "Firmware Version": "FV:v24.26"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0021/F0021CH1.CSV",
+          "sha256": "5cfdf8a7fb62ce8b98798cd86391f86b08b3a14d386334733b1fed482c177380"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0021/F0021CH2.CSV",
+          "sha256": "b487cd6c6fbbd85dd70190a82325aa301dd2b0c64ac2c2037364bd31b1c5eb98"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0021/F0021CH3.CSV",
+          "sha256": "24beac814413e28ae0dd179d68f8de19032163a2f691fe86cc39e216e5ec9e2d"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0021/F0021CH4.CSV",
+          "sha256": "54c9b8cb76f703fdf167fd5c0ea2c27a87ce87d1407aedb99b650461e32f17c8"
+        }
+      ],
+      "mon_excursions_above_minus_3p5_V": [
+        {
+          "start_ms": -105.39999999999999,
+          "stop_ms": -103.5,
+          "duration_ms": 1.9000000000000545,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -103.1,
+          "stop_ms": -89.3,
+          "duration_ms": 13.800000000000395,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -67.0,
+          "stop_ms": -61.199999999999996,
+          "duration_ms": 5.800000000000166,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -42.2,
+          "stop_ms": -26.2,
+          "duration_ms": 16.00000000000046,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -7.9,
+          "stop_ms": -7.799999999999998,
+          "duration_ms": 0.10000000000000286,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": -4.1000000000000005,
+          "stop_ms": 2.1000000000000028,
+          "duration_ms": 6.200000000000178,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 28.8,
+          "stop_ms": 32.0,
+          "duration_ms": 3.2000000000000917,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 55.5,
+          "stop_ms": 62.5,
+          "duration_ms": 7.000000000000201,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 96.10000000000001,
+          "stop_ms": 96.2,
+          "duration_ms": 0.10000000000000286,
+          "touches_record_edge": false
+        },
+        {
+          "start_ms": 97.9,
+          "stop_ms": 110.39999999999999,
+          "duration_ms": 12.500000000000359,
+          "touches_record_edge": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "user_topology": "CH1 FPGA stage 2 and CH2 MON-fed compensation PI enter the piezo controller with opposite signs.",
+  "user_settings": "No intentional changes recalled between captures; internal piezo integration is suspected, not verified.",
+  "limitations": [
+    "Stored SAMPLE data, not anti-aliased averages: 10--100 kS/s.",
+    "MON plateau is an apparent electronic limit, not a measurement of available EOM tuning range.",
+    "CH3 probe factor is configured as 10; actual connection attenuation has not been confirmed.",
+    "CH1-CH2 assumes equal summing weights and uses stored-sample means; it is not a direct measurement of internal piezo error.",
+    "Captured phase-lock intervals cannot be uniquely identified; a mixer alone does not encode unwrapped phase."
+  ],
+  "captures": [
+    {
+      "capture": 16,
+      "samples": 2500,
+      "dt_s": 0.00010000000000000286,
+      "duration_s": 0.2499,
+      "channels": [
+        {
+          "channel": 1,
+          "mean_V": 0.19727999999999998,
+          "std_V": 1.3431160045208306,
+          "min_V": -2.4,
+          "max_V": 2.6,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 2,
+          "mean_V": 1.02144,
+          "std_V": 0.340476616524542,
+          "min_V": -0.8,
+          "max_V": 1.4,
+          "quantization_step_V": 0.19999999999999996,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 3,
+          "mean_V": -0.025536,
+          "std_V": 1.1573799690265942,
+          "min_V": -2.0,
+          "max_V": 1.92,
+          "quantization_step_V": 0.07999999999999985,
+          "scope_probe_factor": 10.0
+        },
+        {
+          "channel": 4,
+          "mean_V": -3.751440000000001,
+          "std_V": 1.2705502455235684,
+          "min_V": -4.4,
+          "max_V": 2.8,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0016/F0016CH1.CSV",
+          "sha256": "6694c0f0fd079ef7e71f40418ef5eb3db6c232c364ed2c27390f3b515150aa2f"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0016/F0016CH2.CSV",
+          "sha256": "f9dc0580a7f3fe15690bcdbfb8959ab4265e0de4fa5e1f245fb3fc95cf5846a6"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0016/F0016CH3.CSV",
+          "sha256": "d03f355a2722111a74516bef086e18ada13fbd5df5c076f8a6f5f96ee263dc73"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0016/F0016CH4.CSV",
+          "sha256": "25dfad8613c5ccc2a2b8589373c18e20615059fc8aa31fdc88a9fc9c3672bcc2"
+        }
+      ],
+      "settings": ":DISPLAY:FORMAT YT;STYLE VECTORS;PERSISTENCE 0;:ACQUIRE:MODE SAMPLE;NUMAVG 16;STATE 1;STOPAFTER RUNSTOP;:CH1:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -4.0E-2;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH2:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION 2.56E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH3:PROBE 1.0E1;CURRENTPROBE 1.0E1;SCALE 2.0E0;POSITION -2.24E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH4:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -6.0E-1;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:HORIZONTAL:VIEW MAIN;MAIN:SCALE 2.5E-2;POSITION 3.0E-5;:HORIZONTAL:DELAY:SCALE 2.5E-6;POSITION 3.0E-5;:HORIZONTAL:SCALE 2.5E-2;:TRIGGER:MAIN:MODE NORMAL;TYPE VIDEO;HOLDOFF:VALUE 5.0E-7;:TRIGGER:MAIN:EDGE:SOURCE CH4;COUPLING DC;SLOPE RISE;:TRIGGER:MAIN:VIDEO:SYNC LINE;POLARITY NORMAL;LINE 1;STANDARD NTSC;:TRIGGER:MAIN:PULSE:WIDTH:POLARITY POSITIVE;WHEN EQUAL;WIDTH 1.0E-3;:TRIGGER:MAIN:LEVEL 1.114E0;:SELECT:CH1 1;CH2 1;CH3 1;CH4 1;MATH 0;REFA 0;REFB 0;REFC 0;REFD 0;:CURSOR:FUNCTION OFF;SELECT:SOURCE CH1;:CURSOR:VBARS:UNITS SECONDS;POSITION1 -1.0E-1;POSITION2 1.0E-1;:CURSOR:HBARS:POSITION1 1.62E1;POSITION2 -1.58E1;:DATALOGGING:DURATION 30;SOURCE CH1;:MEASUREMENT:MEAS1:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS2:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS3:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS4:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS5:TYPE MEAN;SOURCE CH4;:MEASUREMENT:METHOD AUTO;:MATH:DEFINE \"CH1 - CH2\";VERTICAL:POSITION 0.0E0;SCALE 1.0E1;:MATH:FFT:HORIZONTAL:POSITION 5.0E1;SCALE 1.0E0;:MATH:FFT:VERTICAL:POSITION 0.0E0;SCALE 1.0E0;:AUTORANGE:SETTINGS BOTH;:LIMIT:SOURCE CH1;COMPARE REFA;SAVEIMAGE 0;SAVEWFM 0;STOPAFTER:MODE MANUAL;:LIMIT:TEMPLATE:DESTINATION REFA;SOURCE CH1;TOLERANCE:HORIZONTAL 0;VERTICAL 0\n",
+      "mon_negative_plateau_fraction": 0.8316,
+      "mon_positive_plateau_fraction": 0.0,
+      "equal_weight_ch1_minus_ch2_mean_V": -0.8241599999999999,
+      "equal_weight_ch1_minus_ch2_at_negative_plateau_mean_V": -0.9003367003367003,
+      "mon_to_pi_slope_V_per_V": -0.257965471917984,
+      "pi_intercept_V": 0.05369801002799092,
+      "pi_fit_residual_rms_V": 0.09218979567144217,
+      "pi_fit_r_squared": 0.9266852895343436,
+      "pi_fit_with_integral_residual_rms_V": 0.09212219804097561
+    },
+    {
+      "capture": 17,
+      "samples": 2500,
+      "dt_s": 0.00010000000000000286,
+      "duration_s": 0.2499,
+      "channels": [
+        {
+          "channel": 1,
+          "mean_V": 0.19616,
+          "std_V": 1.3500523154307762,
+          "min_V": -2.4,
+          "max_V": 2.6,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 2,
+          "mean_V": 0.8552799999999999,
+          "std_V": 0.5994665308422148,
+          "min_V": -1.2,
+          "max_V": 1.2,
+          "quantization_step_V": 0.19999999999999996,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 3,
+          "mean_V": -0.01894400000000001,
+          "std_V": 1.0080632543962704,
+          "min_V": -1.76,
+          "max_V": 1.68,
+          "quantization_step_V": 0.07999999999999985,
+          "scope_probe_factor": 10.0
+        },
+        {
+          "channel": 4,
+          "mean_V": -3.111360000000001,
+          "std_V": 2.322326193797934,
+          "min_V": -4.4,
+          "max_V": 4.4,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0017/F0017CH1.CSV",
+          "sha256": "8def963c5b365fc9a866939aa3c2ad691cabf12a7b7106bc9d160f3c4a8f1cb6"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0017/F0017CH2.CSV",
+          "sha256": "4f4a0b1bb2b7e50a64eca39d0451dc5577d35542c41143284b80fe51f1c6aa02"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0017/F0017CH3.CSV",
+          "sha256": "c3fd560ceb809d2b7b1dc82f58683aab22f7937190e80c1abbe7ed972f953084"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0017/F0017CH4.CSV",
+          "sha256": "0c69910115283f1065980d681288de58dad12a66f9bbfd75b9cf9519249ebc0b"
+        }
+      ],
+      "settings": ":DISPLAY:FORMAT YT;STYLE VECTORS;PERSISTENCE 0;:ACQUIRE:MODE SAMPLE;NUMAVG 16;STATE 1;STOPAFTER RUNSTOP;:CH1:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -4.0E-2;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH2:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION 2.56E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH3:PROBE 1.0E1;CURRENTPROBE 1.0E1;SCALE 2.0E0;POSITION -2.24E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH4:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -6.0E-1;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:HORIZONTAL:VIEW MAIN;MAIN:SCALE 2.5E-2;POSITION 3.0E-5;:HORIZONTAL:DELAY:SCALE 2.5E-6;POSITION 3.0E-5;:HORIZONTAL:SCALE 2.5E-2;:TRIGGER:MAIN:MODE NORMAL;TYPE VIDEO;HOLDOFF:VALUE 5.0E-7;:TRIGGER:MAIN:EDGE:SOURCE CH4;COUPLING DC;SLOPE RISE;:TRIGGER:MAIN:VIDEO:SYNC LINE;POLARITY NORMAL;LINE 1;STANDARD NTSC;:TRIGGER:MAIN:PULSE:WIDTH:POLARITY POSITIVE;WHEN EQUAL;WIDTH 1.0E-3;:TRIGGER:MAIN:LEVEL 1.114E0;:SELECT:CH1 1;CH2 1;CH3 1;CH4 1;MATH 0;REFA 0;REFB 0;REFC 0;REFD 0;:CURSOR:FUNCTION OFF;SELECT:SOURCE CH1;:CURSOR:VBARS:UNITS SECONDS;POSITION1 -1.0E-1;POSITION2 1.0E-1;:CURSOR:HBARS:POSITION1 1.62E1;POSITION2 -1.58E1;:DATALOGGING:DURATION 30;SOURCE CH1;:MEASUREMENT:MEAS1:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS2:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS3:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS4:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS5:TYPE MEAN;SOURCE CH4;:MEASUREMENT:METHOD AUTO;:MATH:DEFINE \"CH1 - CH2\";VERTICAL:POSITION 0.0E0;SCALE 1.0E1;:MATH:FFT:HORIZONTAL:POSITION 5.0E1;SCALE 1.0E0;:MATH:FFT:VERTICAL:POSITION 0.0E0;SCALE 1.0E0;:AUTORANGE:SETTINGS BOTH;:LIMIT:SOURCE CH1;COMPARE REFA;SAVEIMAGE 0;SAVEWFM 0;STOPAFTER:MODE MANUAL;:LIMIT:TEMPLATE:DESTINATION REFA;SOURCE CH1;TOLERANCE:HORIZONTAL 0;VERTICAL 0\n",
+      "mon_negative_plateau_fraction": 0.7328,
+      "mon_positive_plateau_fraction": 0.0424,
+      "equal_weight_ch1_minus_ch2_mean_V": -0.6591199999999999,
+      "equal_weight_ch1_minus_ch2_at_negative_plateau_mean_V": -0.9001091703056768,
+      "mon_to_pi_slope_V_per_V": -0.2551072252022075,
+      "pi_intercept_V": 0.06154958379485516,
+      "pi_fit_residual_rms_V": 0.09150066420980661,
+      "pi_fit_r_squared": 0.9767020015644502,
+      "pi_fit_with_integral_residual_rms_V": 0.09133646457240774
+    },
+    {
+      "capture": 18,
+      "samples": 2500,
+      "dt_s": 9.999999999999999e-06,
+      "duration_s": 0.02499,
+      "channels": [
+        {
+          "channel": 1,
+          "mean_V": 0.2504,
+          "std_V": 1.3460653178802284,
+          "min_V": -2.4,
+          "max_V": 2.6,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 2,
+          "mean_V": 0.75392,
+          "std_V": 0.5707999943938331,
+          "min_V": -1.0,
+          "max_V": 1.4,
+          "quantization_step_V": 0.19999999999999996,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 3,
+          "mean_V": -0.043168000000000005,
+          "std_V": 0.9693162351761163,
+          "min_V": -1.68,
+          "max_V": 1.68,
+          "quantization_step_V": 0.07999999999999985,
+          "scope_probe_factor": 10.0
+        },
+        {
+          "channel": 4,
+          "mean_V": -2.7049600000000007,
+          "std_V": 2.230721721416636,
+          "min_V": -4.4,
+          "max_V": 3.6,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0018/F0018CH1.CSV",
+          "sha256": "6c430ef5068cc09252d920a33151c1740bd155c828d045b5d77b8708c0f56ea7"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0018/F0018CH2.CSV",
+          "sha256": "134b943387cc807b2cc55b47f88aae19209183eddf255c71f88be91d37487547"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0018/F0018CH3.CSV",
+          "sha256": "851ea133a38142e5134fa64186d444c1a4f89a0ec3476a59f1da2be05ac64a05"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0018/F0018CH4.CSV",
+          "sha256": "603165a7a620d1783621e9b8a980a981b76b3da70ec1111e93efd30f8c80dd52"
+        }
+      ],
+      "settings": ":DISPLAY:FORMAT YT;STYLE VECTORS;PERSISTENCE 0;:ACQUIRE:MODE SAMPLE;NUMAVG 16;STATE 0;STOPAFTER RUNSTOP;:CH1:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -4.0E-2;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH2:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION 2.56E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH3:PROBE 1.0E1;CURRENTPROBE 1.0E1;SCALE 2.0E0;POSITION -2.24E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH4:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -6.0E-1;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:HORIZONTAL:VIEW MAIN;MAIN:SCALE 2.5E-3;POSITION 3.3E-3;:HORIZONTAL:DELAY:SCALE 2.5E-6;POSITION 3.0E-5;:HORIZONTAL:SCALE 2.5E-3;:TRIGGER:MAIN:MODE NORMAL;TYPE VIDEO;HOLDOFF:VALUE 5.0E-7;:TRIGGER:MAIN:EDGE:SOURCE CH4;COUPLING DC;SLOPE RISE;:TRIGGER:MAIN:VIDEO:SYNC LINE;POLARITY NORMAL;LINE 1;STANDARD NTSC;:TRIGGER:MAIN:PULSE:WIDTH:POLARITY POSITIVE;WHEN EQUAL;WIDTH 1.0E-3;:TRIGGER:MAIN:LEVEL 1.114E0;:SELECT:CH1 1;CH2 1;CH3 1;CH4 1;MATH 0;REFA 0;REFB 0;REFC 0;REFD 0;:CURSOR:FUNCTION OFF;SELECT:SOURCE CH1;:CURSOR:VBARS:UNITS SECONDS;POSITION1 -6.7E-3;POSITION2 1.33E-2;:CURSOR:HBARS:POSITION1 1.62E1;POSITION2 -1.58E1;:DATALOGGING:DURATION 30;SOURCE CH1;:MEASUREMENT:MEAS1:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS2:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS3:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS4:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS5:TYPE MEAN;SOURCE CH4;:MEASUREMENT:METHOD AUTO;:MATH:DEFINE \"CH1 - CH2\";VERTICAL:POSITION 0.0E0;SCALE 1.0E1;:MATH:FFT:HORIZONTAL:POSITION 5.0E1;SCALE 1.0E0;:MATH:FFT:VERTICAL:POSITION 0.0E0;SCALE 1.0E0;:AUTORANGE:SETTINGS BOTH;:LIMIT:SOURCE CH1;COMPARE REFA;SAVEIMAGE 0;SAVEWFM 0;STOPAFTER:MODE MANUAL;:LIMIT:TEMPLATE:DESTINATION REFA;SOURCE CH1;TOLERANCE:HORIZONTAL 0;VERTICAL 0\n",
+      "mon_negative_plateau_fraction": 0.5468,
+      "mon_positive_plateau_fraction": 0.0,
+      "equal_weight_ch1_minus_ch2_mean_V": -0.50352,
+      "equal_weight_ch1_minus_ch2_at_negative_plateau_mean_V": -0.8204828090709583,
+      "mon_to_pi_slope_V_per_V": -0.25269903234322066,
+      "pi_intercept_V": 0.07037922547287767,
+      "pi_fit_residual_rms_V": 0.08974167196389254,
+      "pi_fit_r_squared": 0.9752815978991095,
+      "pi_fit_with_integral_residual_rms_V": 0.08951756892240184
+    },
+    {
+      "capture": 19,
+      "samples": 2500,
+      "dt_s": 3.9999999999999996e-05,
+      "duration_s": 0.09996,
+      "channels": [
+        {
+          "channel": 1,
+          "mean_V": 0.20192000000000002,
+          "std_V": 1.337267480199829,
+          "min_V": -2.4,
+          "max_V": 2.4,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 2,
+          "mean_V": 1.0538399999999999,
+          "std_V": 0.38278617320901237,
+          "min_V": -1.0,
+          "max_V": 1.2,
+          "quantization_step_V": 0.19999999999999996,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 3,
+          "mean_V": -0.007775999999999993,
+          "std_V": 1.1217579123072856,
+          "min_V": -1.92,
+          "max_V": 1.84,
+          "quantization_step_V": 0.07999999999999985,
+          "scope_probe_factor": 10.0
+        },
+        {
+          "channel": 4,
+          "mean_V": -3.8557600000000005,
+          "std_V": 1.4478600838478835,
+          "min_V": -4.4,
+          "max_V": 4.4,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0019/F0019CH1.CSV",
+          "sha256": "d07cc3d79595f3b50b314bc94b24c81fcb8ea65f75cf56791e7f368029205f41"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0019/F0019CH2.CSV",
+          "sha256": "2d0243f923eadd78c2c5be4b4bad81e45d1db498e526d5d973c578c3d74d11dc"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0019/F0019CH3.CSV",
+          "sha256": "4f6dab3f662344a131935be648e14a512172a921e214b44b1026bdd3ea104678"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0019/F0019CH4.CSV",
+          "sha256": "b47778f8d78aa0fb23bbd5f85d56008da27713ba83ea583f59017b927e52e631"
+        }
+      ],
+      "settings": ":DISPLAY:FORMAT YT;STYLE VECTORS;PERSISTENCE 0;:ACQUIRE:MODE SAMPLE;NUMAVG 16;STATE 1;STOPAFTER RUNSTOP;:CH1:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -4.0E-2;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH2:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION 2.56E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH3:PROBE 1.0E1;CURRENTPROBE 1.0E1;SCALE 2.0E0;POSITION -2.24E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH4:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -6.0E-1;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:HORIZONTAL:VIEW MAIN;MAIN:SCALE 1.0E-2;POSITION 3.3E-3;:HORIZONTAL:DELAY:SCALE 2.5E-6;POSITION 3.0E-5;:HORIZONTAL:SCALE 1.0E-2;:TRIGGER:MAIN:MODE NORMAL;TYPE VIDEO;HOLDOFF:VALUE 5.0E-7;:TRIGGER:MAIN:EDGE:SOURCE CH4;COUPLING DC;SLOPE RISE;:TRIGGER:MAIN:VIDEO:SYNC LINE;POLARITY NORMAL;LINE 1;STANDARD NTSC;:TRIGGER:MAIN:PULSE:WIDTH:POLARITY POSITIVE;WHEN EQUAL;WIDTH 1.0E-3;:TRIGGER:MAIN:LEVEL 1.114E0;:SELECT:CH1 1;CH2 1;CH3 1;CH4 1;MATH 0;REFA 0;REFB 0;REFC 0;REFD 0;:CURSOR:FUNCTION OFF;SELECT:SOURCE CH1;:CURSOR:VBARS:UNITS SECONDS;POSITION1 -3.68E-2;POSITION2 4.32E-2;:CURSOR:HBARS:POSITION1 1.62E1;POSITION2 -1.58E1;:DATALOGGING:DURATION 30;SOURCE CH1;:MEASUREMENT:MEAS1:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS2:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS3:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS4:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS5:TYPE MEAN;SOURCE CH4;:MEASUREMENT:METHOD AUTO;:MATH:DEFINE \"CH1 - CH2\";VERTICAL:POSITION 0.0E0;SCALE 1.0E1;:MATH:FFT:HORIZONTAL:POSITION 5.0E1;SCALE 1.0E0;:MATH:FFT:VERTICAL:POSITION 0.0E0;SCALE 1.0E0;:AUTORANGE:SETTINGS BOTH;:LIMIT:SOURCE CH1;COMPARE REFA;SAVEIMAGE 0;SAVEWFM 0;STOPAFTER:MODE MANUAL;:LIMIT:TEMPLATE:DESTINATION REFA;SOURCE CH1;TOLERANCE:HORIZONTAL 0;VERTICAL 0\n",
+      "mon_negative_plateau_fraction": 0.9276,
+      "mon_positive_plateau_fraction": 0.0168,
+      "equal_weight_ch1_minus_ch2_mean_V": -0.8519200000000001,
+      "equal_weight_ch1_minus_ch2_at_negative_plateau_mean_V": -0.9341095299698147,
+      "mon_to_pi_slope_V_per_V": -0.25708065846404743,
+      "pi_intercept_V": 0.06259868032065721,
+      "pi_fit_residual_rms_V": 0.08933023306933799,
+      "pi_fit_r_squared": 0.9455391456380762,
+      "pi_fit_with_integral_residual_rms_V": 0.0892917917671984
+    },
+    {
+      "capture": 20,
+      "samples": 2500,
+      "dt_s": 3.9999999999999996e-05,
+      "duration_s": 0.09996,
+      "channels": [
+        {
+          "channel": 1,
+          "mean_V": 0.17096,
+          "std_V": 1.3388968139479607,
+          "min_V": -2.4,
+          "max_V": 2.6,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 2,
+          "mean_V": 1.12424,
+          "std_V": 0.1223945358257467,
+          "min_V": 0.4,
+          "max_V": 1.2,
+          "quantization_step_V": 0.19999999999999996,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 3,
+          "mean_V": -0.056479999999999995,
+          "std_V": 1.0399863506796616,
+          "min_V": -1.76,
+          "max_V": 1.68,
+          "quantization_step_V": 0.07999999999999985,
+          "scope_probe_factor": 10.0
+        },
+        {
+          "channel": 4,
+          "mean_V": -4.14768,
+          "std_V": 0.33320056662616887,
+          "min_V": -4.4,
+          "max_V": -1.6,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0020/F0020CH1.CSV",
+          "sha256": "11fdb9955351c7aee850151c8ad3e38f54a9edf3a202894d34ee4c4b04851ce6"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0020/F0020CH2.CSV",
+          "sha256": "47728fcb0c30c2c8d31585245cd8ef939bcb7bc96b836906a28c2e6fca6c17c8"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0020/F0020CH3.CSV",
+          "sha256": "e52d2350363ac61e8c2895aea1f96575ca2fd34b671c9ac0fa072826248085db"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0020/F0020CH4.CSV",
+          "sha256": "578be61b810f50c9aa19124e4a28f2985fd498249c69face198f1dc6faced084"
+        }
+      ],
+      "settings": ":DISPLAY:FORMAT YT;STYLE VECTORS;PERSISTENCE 0;:ACQUIRE:MODE SAMPLE;NUMAVG 16;STATE 1;STOPAFTER RUNSTOP;:CH1:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -4.0E-2;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH2:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION 2.56E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH3:PROBE 1.0E1;CURRENTPROBE 1.0E1;SCALE 2.0E0;POSITION -2.24E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH4:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -6.0E-1;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:HORIZONTAL:VIEW MAIN;MAIN:SCALE 1.0E-2;POSITION 3.3E-3;:HORIZONTAL:DELAY:SCALE 2.5E-6;POSITION 3.0E-5;:HORIZONTAL:SCALE 1.0E-2;:TRIGGER:MAIN:MODE NORMAL;TYPE VIDEO;HOLDOFF:VALUE 5.0E-7;:TRIGGER:MAIN:EDGE:SOURCE CH4;COUPLING DC;SLOPE RISE;:TRIGGER:MAIN:VIDEO:SYNC LINE;POLARITY NORMAL;LINE 1;STANDARD NTSC;:TRIGGER:MAIN:PULSE:WIDTH:POLARITY POSITIVE;WHEN EQUAL;WIDTH 1.0E-3;:TRIGGER:MAIN:LEVEL 1.114E0;:SELECT:CH1 1;CH2 1;CH3 1;CH4 1;MATH 0;REFA 0;REFB 0;REFC 0;REFD 0;:CURSOR:FUNCTION OFF;SELECT:SOURCE CH1;:CURSOR:VBARS:UNITS SECONDS;POSITION1 -3.68E-2;POSITION2 4.32E-2;:CURSOR:HBARS:POSITION1 1.62E1;POSITION2 -1.58E1;:DATALOGGING:DURATION 30;SOURCE CH1;:MEASUREMENT:MEAS1:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS2:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS3:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS4:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS5:TYPE MEAN;SOURCE CH4;:MEASUREMENT:METHOD AUTO;:MATH:DEFINE \"CH1 - CH2\";VERTICAL:POSITION 0.0E0;SCALE 1.0E1;:MATH:FFT:HORIZONTAL:POSITION 5.0E1;SCALE 1.0E0;:MATH:FFT:VERTICAL:POSITION 0.0E0;SCALE 1.0E0;:AUTORANGE:SETTINGS BOTH;:LIMIT:SOURCE CH1;COMPARE REFA;SAVEIMAGE 0;SAVEWFM 0;STOPAFTER:MODE MANUAL;:LIMIT:TEMPLATE:DESTINATION REFA;SOURCE CH1;TOLERANCE:HORIZONTAL 0;VERTICAL 0\n",
+      "mon_negative_plateau_fraction": 0.962,
+      "mon_positive_plateau_fraction": 0.0,
+      "equal_weight_ch1_minus_ch2_mean_V": -0.9532799999999999,
+      "equal_weight_ch1_minus_ch2_at_negative_plateau_mean_V": -0.9638253638253639,
+      "mon_to_pi_slope_V_per_V": -0.24229510510117908,
+      "pi_intercept_V": 0.11927743847393373,
+      "pi_fit_residual_rms_V": 0.09199253609558437,
+      "pi_fit_r_squared": 0.43508757821826194,
+      "pi_fit_with_integral_residual_rms_V": 0.0919764604124776
+    },
+    {
+      "capture": 21,
+      "samples": 2500,
+      "dt_s": 0.00010000000000000286,
+      "duration_s": 0.2499,
+      "channels": [
+        {
+          "channel": 1,
+          "mean_V": 0.0904,
+          "std_V": 1.3600896441043877,
+          "min_V": -2.4,
+          "max_V": 2.6,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 2,
+          "mean_V": 0.8186399999999999,
+          "std_V": 0.6101184724297404,
+          "min_V": -1.2,
+          "max_V": 1.2,
+          "quantization_step_V": 0.19999999999999996,
+          "scope_probe_factor": 1.0
+        },
+        {
+          "channel": 3,
+          "mean_V": -0.047936,
+          "std_V": 1.1051106279029264,
+          "min_V": -1.84,
+          "max_V": 1.92,
+          "quantization_step_V": 0.07999999999999985,
+          "scope_probe_factor": 10.0
+        },
+        {
+          "channel": 4,
+          "mean_V": -2.966,
+          "std_V": 2.3686916219719274,
+          "min_V": -4.4,
+          "max_V": 4.4,
+          "quantization_step_V": 0.19999999999999973,
+          "scope_probe_factor": 1.0
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0021/F0021CH1.CSV",
+          "sha256": "5cfdf8a7fb62ce8b98798cd86391f86b08b3a14d386334733b1fed482c177380"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0021/F0021CH2.CSV",
+          "sha256": "b487cd6c6fbbd85dd70190a82325aa301dd2b0c64ac2c2037364bd31b1c5eb98"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0021/F0021CH3.CSV",
+          "sha256": "24beac814413e28ae0dd179d68f8de19032163a2f691fe86cc39e216e5ec9e2d"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0021/F0021CH4.CSV",
+          "sha256": "54c9b8cb76f703fdf167fd5c0ea2c27a87ce87d1407aedb99b650461e32f17c8"
+        }
+      ],
+      "settings": ":DISPLAY:FORMAT YT;STYLE VECTORS;PERSISTENCE 0;:ACQUIRE:MODE SAMPLE;NUMAVG 16;STATE 1;STOPAFTER RUNSTOP;:CH1:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -4.0E-2;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH2:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION 2.56E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH3:PROBE 1.0E1;CURRENTPROBE 1.0E1;SCALE 2.0E0;POSITION -2.24E0;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:CH4:PROBE 1.0E0;CURRENTPROBE 1.0E1;SCALE 5.0E0;POSITION -6.0E-1;COUPLING DC;BANDWIDTH OFF;INVERT OFF;YUNIT \"V\";:HORIZONTAL:VIEW MAIN;MAIN:SCALE 2.5E-2;POSITION 3.3E-3;:HORIZONTAL:DELAY:SCALE 2.5E-6;POSITION 3.0E-5;:HORIZONTAL:SCALE 2.5E-2;:TRIGGER:MAIN:MODE NORMAL;TYPE VIDEO;HOLDOFF:VALUE 5.0E-7;:TRIGGER:MAIN:EDGE:SOURCE CH4;COUPLING DC;SLOPE RISE;:TRIGGER:MAIN:VIDEO:SYNC LINE;POLARITY NORMAL;LINE 1;STANDARD NTSC;:TRIGGER:MAIN:PULSE:WIDTH:POLARITY POSITIVE;WHEN EQUAL;WIDTH 1.0E-3;:TRIGGER:MAIN:LEVEL 1.114E0;:SELECT:CH1 1;CH2 1;CH3 1;CH4 1;MATH 0;REFA 0;REFB 0;REFC 0;REFD 0;:CURSOR:FUNCTION OFF;SELECT:SOURCE CH1;:CURSOR:VBARS:UNITS SECONDS;POSITION1 -9.7E-2;POSITION2 1.03E-1;:CURSOR:HBARS:POSITION1 1.62E1;POSITION2 -1.58E1;:DATALOGGING:DURATION 30;SOURCE CH1;:MEASUREMENT:MEAS1:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS2:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS3:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS4:TYPE NONE;SOURCE CH1;:MEASUREMENT:MEAS5:TYPE MEAN;SOURCE CH4;:MEASUREMENT:METHOD AUTO;:MATH:DEFINE \"CH1 - CH2\";VERTICAL:POSITION 0.0E0;SCALE 1.0E1;:MATH:FFT:HORIZONTAL:POSITION 5.0E1;SCALE 1.0E0;:MATH:FFT:VERTICAL:POSITION 0.0E0;SCALE 1.0E0;:AUTORANGE:SETTINGS BOTH;:LIMIT:SOURCE CH1;COMPARE REFA;SAVEIMAGE 0;SAVEWFM 0;STOPAFTER:MODE MANUAL;:LIMIT:TEMPLATE:DESTINATION REFA;SOURCE CH1;TOLERANCE:HORIZONTAL 0;VERTICAL 0\n",
+      "mon_negative_plateau_fraction": 0.7056,
+      "mon_positive_plateau_fraction": 0.0324,
+      "equal_weight_ch1_minus_ch2_mean_V": -0.72824,
+      "equal_weight_ch1_minus_ch2_at_negative_plateau_mean_V": -1.022108843537415,
+      "mon_to_pi_slope_V_per_V": -0.2545895806227404,
+      "pi_intercept_V": 0.06352730387294762,
+      "pi_fit_residual_rms_V": 0.09264035411678434,
+      "pi_fit_r_squared": 0.9769446316899439,
+      "pi_fit_with_integral_residual_rms_V": 0.0924948848237884
+    }
+  ]
+}

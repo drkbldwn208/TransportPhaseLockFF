@@ -1,7 +1,8 @@
 `timescale 1ns / 1ps
-// ADC 224/3 -> coherent internal quadrature mixer -> FIR -> atan2 -> error.
+// Real ADC -> coherent quadrature mixer -> FIR -> atan2 -> frequency error.
 // All ports, including GPIO controls, use the 245.76 MHz RF fabric clock.
 module laser_pll #(
+    // Retained only for saved block-design parameter compatibility.
     parameter integer STAGE3_RANGE_SHIFT = 0
 ) (
     (* X_INTERFACE_PARAMETER = "ASSOCIATED_BUSIF s_axis:m_axis, ASSOCIATED_RESET rst_n" *)
@@ -21,6 +22,8 @@ module laser_pll #(
     input wire [31:0] test_dc,
     input wire [31:0] tracking_control,
     output wire [31:0] tracking_status,
+    input wire [31:0] scan_range, scan_rate, scan_control, gain_control,
+    input wire [31:0] direct_gain, direct_limits, direct_slew,
     input wire [31:0] iir_control, iir_b0, iir_b1, iir_pole,
     output wire [31:0] iir_status,
     output wire [31:0] phase_status,
@@ -62,61 +65,47 @@ module laser_pll #(
         .sample_valid(filtered_valid && filtered_q_valid && amplitude_good),
         .phase(measured_phase), .phase_valid(phase_valid));
 
-    wire signed [17:0] phase_error, frequency_error;
-    wire signed [15:0] dac_target, capture_target, unwrapped_target, output_target;
-    wire error_valid, target_valid, target_saturated, saturated, stalled;
-    wire capture_saturated, unwrapped_saturated, unwrapped_valid, output_valid, output_saturated, unwrap_arm;
-    wire signed [23:0] turns;
-    wire signed [42:0] unwrapped_phase;
-    wire tracking_arm, tracking_valid, tracking_saturated;
-    wire signed [15:0] tracking_target;
-    laser_pll_error #(.STAGE3_RANGE_SHIFT(STAGE3_RANGE_SHIFT)) error_detector (.clk(clk), .rst_n(detector_rst_n),
+    wire signed [31:0] fine_frequency;
+    wire fine_valid;
+    laser_pll_frequency frequency_detector (.clk(clk), .rst_n(detector_rst_n),
         .measured_phase(measured_phase), .phase_valid(phase_valid),
-        .control(control), .phase_offset(phase_offset), .unwrap_arm(unwrap_arm),
-        .phase_error(phase_error),
-        .frequency_error(frequency_error), .error_valid(error_valid),
-        .dac_target(dac_target), .target_valid(target_valid), .target_saturated(target_saturated),
-        .capture_target(capture_target), .capture_saturated(capture_saturated),
-        .unwrapped_target(unwrapped_target), .unwrapped_saturated(unwrapped_saturated),
-        .unwrapped_valid(unwrapped_valid), .turns(turns), .unwrapped_phase(unwrapped_phase));
-    laser_pll_tracking #(.STAGE3_RANGE_SHIFT(STAGE3_RANGE_SHIFT)) tracking (.clk(clk), .rst_n(detector_rst_n), .arm(tracking_arm),
-        .phase_codes(unwrapped_phase), .phase_valid(error_valid && unwrap_arm),
-        .held_dac(output_target), .initial_gain_shift(control[7:4]), .invert(control[2]),
-        .tracking_control(tracking_control), .dac_target(tracking_target),
-        .target_valid(tracking_valid), .saturated(tracking_saturated), .tracking_status(tracking_status));
+        .average_log2(tracking_control[4:0]), .frequency_error(fine_frequency),
+        .estimate_valid(fine_valid), .estimate_strobe(), .phase_step(), .sample_fault());
     wire [9:0] fft_bin;
     wire fft_valid;
+    wire [31:0] raw_fft_status;
     laser_pll_fft coarse_estimator (.clk(clk), .rst_n(rst_n && !clear),
         .adc_data(s_axis_tdata), .adc_valid(s_axis_tvalid),
         .minimum_peak(acquisition_control[31:16]), .peak_bin(fft_bin),
-        .estimate_valid(fft_valid), .fft_status(fft_status));
+        .estimate_valid(fft_valid), .fft_status(raw_fft_status));
+    // New control semantics require a new ABI: old A7 helpers must not be used.
+    assign fft_status={8'hb0,raw_fft_status[23:0]};
+    wire signed [15:0] output_target;
+    wire output_valid, output_saturated, direct_mode;
+    wire [31:0] acquisition_word;
     laser_pll_acquisition acquisition (.clk(clk), .rst_n(detector_rst_n), .ready(m_axis_tready),
-        .acquisition_control(acquisition_control), .test_dc(test_dc), .control(control),
+        .acquisition_control(acquisition_control), .test_dc(test_dc), .control(control), .slope_gain(phase_offset),
         .reference_frequency(committed_frequency), .fft_bin(fft_bin), .fft_valid(fft_valid),
-        .error_valid(error_valid),
-        .legacy_target(dac_target), .legacy_saturated(target_saturated),
-        .capture_target(capture_target), .capture_saturated(capture_saturated),
-        .unwrapped_target(unwrapped_target), .unwrapped_saturated(unwrapped_saturated),
-        .unwrapped_valid(unwrapped_valid),
-        .tracking_target(tracking_target), .tracking_saturated(tracking_saturated), .tracking_valid(tracking_valid),
-        .target_valid(target_valid), .turns(turns), .unwrap_arm(unwrap_arm), .tracking_arm(tracking_arm),
-        .dac_target(output_target), .output_valid(output_valid),
-        .output_saturated(output_saturated), .acquisition_status(acquisition_status));
+        .fine_frequency(fine_frequency), .fine_valid(fine_valid),
+        .scan_range(scan_range), .scan_rate(scan_rate), .scan_control(scan_control), .gain_control(gain_control),
+        .direct_gain(direct_gain), .direct_limits(direct_limits), .direct_slew(direct_slew),
+        .applied_code(m_axis_tdata[15:0]), .filter_enabled(iir_control[0]),
+        .dac_target(output_target), .output_valid(output_valid), .output_saturated(output_saturated),
+        .acquisition_status(acquisition_word), .scan_status(tracking_status), .direct_mode(direct_mode));
+    assign acquisition_status={m_axis_tdata[15:0],acquisition_word[15:0]};
     wire signed [15:0] compensated_target;
     wire compensated_valid, compensated_saturated;
     laser_pll_iir compensator (.clk(clk), .rst_n(rst_n),
         .input_code(output_target), .input_valid(output_valid), .input_saturated(output_saturated),
-        .control(iir_control), .b0_word(iir_b0), .b1_word(iir_b1), .pole_word(iir_pole),
+        .control({iir_control[31:1],iir_control[0] && !direct_mode}), .b0_word(iir_b0), .b1_word(iir_b1), .pole_word(iir_pole),
         .output_code(compensated_target), .output_valid(compensated_valid),
         .output_saturated(compensated_saturated), .status(iir_status));
+    wire saturated, stalled;
     laser_pll_dac dac_output (.clk(clk), .rst_n(rst_n), .enable(enable), .clear(clear),
         .dac_target(compensated_target), .target_valid(compensated_valid), .target_saturated(compensated_saturated),
         .m_axis_tdata(m_axis_tdata), .m_axis_tvalid(m_axis_tvalid), .m_axis_tready(m_axis_tready),
         .saturated(saturated), .stalled(stalled));
-    // Previously reserved status bits expose the actual stage-3 scale. The
-    // coefficient/gain-ramp ABI stays unchanged: span = 160 * 2^shift turns.
-    localparam [3:0] RANGE_STATUS = STAGE3_RANGE_SHIFT;
-    assign phase_status = {5'b0, RANGE_STATUS, frequency_ack, stalled, saturated, error_valid,
-                           enable, phase_error};
-    assign frequency_status = {{14{frequency_error[17]}},frequency_error};
+    // Low phase bits are a diagnostic only; phase itself never drives the DAC.
+    assign phase_status = {9'b0,frequency_ack,stalled,saturated,fine_valid,enable,measured_phase};
+    assign frequency_status = fine_frequency;
 endmodule

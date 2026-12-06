@@ -1514,6 +1514,114 @@
             },
             "V76": {
                 "VT": "AC",
+                "BA": "0x00A0500000",
+                "HA": "0x00A050FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/zynq_ultra_ps_e_0",
+                "MI": "M_AXI_HPM0_FPD",
+                "MS": "SEG_pll_scan_Reg",
+                "MV": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+                "SX": "/pll_scan",
+                "SI": "S_AXI",
+                "SS": "Reg",
+                "SV": "xilinx.com:ip:axi_gpio:2.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V77": {
+                "VT": "AC",
+                "BA": "0x00A0510000",
+                "HA": "0x00A051FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/zynq_ultra_ps_e_0",
+                "MI": "M_AXI_HPM0_FPD",
+                "MS": "SEG_pll_sweep_Reg",
+                "MV": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+                "SX": "/pll_sweep",
+                "SI": "S_AXI",
+                "SS": "Reg",
+                "SV": "xilinx.com:ip:axi_gpio:2.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V78": {
+                "VT": "AC",
+                "BA": "0x00A0520000",
+                "HA": "0x00A052FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/zynq_ultra_ps_e_0",
+                "MI": "M_AXI_HPM0_FPD",
+                "MS": "SEG_pll_direct_Reg",
+                "MV": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+                "SX": "/pll_direct",
+                "SI": "S_AXI",
+                "SS": "Reg",
+                "SV": "xilinx.com:ip:axi_gpio:2.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V79": {
+                "VT": "AC",
+                "BA": "0x00A0530000",
+                "HA": "0x00A053FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/zynq_ultra_ps_e_0",
+                "MI": "M_AXI_HPM0_FPD",
+                "MS": "SEG_pll2_scan_Reg",
+                "MV": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+                "SX": "/pll2_scan",
+                "SI": "S_AXI",
+                "SS": "Reg",
+                "SV": "xilinx.com:ip:axi_gpio:2.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V80": {
+                "VT": "AC",
+                "BA": "0x00A0540000",
+                "HA": "0x00A054FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/zynq_ultra_ps_e_0",
+                "MI": "M_AXI_HPM0_FPD",
+                "MS": "SEG_pll2_sweep_Reg",
+                "MV": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+                "SX": "/pll2_sweep",
+                "SI": "S_AXI",
+                "SS": "Reg",
+                "SV": "xilinx.com:ip:axi_gpio:2.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V81": {
+                "VT": "AC",
+                "BA": "0x00A0550000",
+                "HA": "0x00A055FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/zynq_ultra_ps_e_0",
+                "MI": "M_AXI_HPM0_FPD",
+                "MS": "SEG_pll2_direct_Reg",
+                "MV": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+                "SX": "/pll2_direct",
+                "SI": "S_AXI",
+                "SS": "Reg",
+                "SV": "xilinx.com:ip:axi_gpio:2.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V82": {
+                "VT": "AC",
                 "BA": "0x00B0000000",
                 "HA": "0x00B000FFFF",
                 "BP": "C_S_AXI_CTRL_BASEADDR",
@@ -1530,7 +1638,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V77": {
+            "V83": {
                 "VT": "AC",
                 "BA": "0x00B0010000",
                 "HA": "0x00B001FFFF",
@@ -1548,7 +1656,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V78": {
+            "V84": {
                 "VT": "AC",
                 "BA": "0x00B0020000",
                 "HA": "0x00B002FFFF",
@@ -1566,7 +1674,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V79": {
+            "V85": {
                 "VT": "AC",
                 "BA": "0x00B0030000",
                 "HA": "0x00B003FFFF",
@@ -1584,7 +1692,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V80": {
+            "V86": {
                 "VT": "AC",
                 "BA": "0x00B0040000",
                 "HA": "0x00B004FFFF",
@@ -1602,7 +1710,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V81": {
+            "V87": {
                 "VT": "AC",
                 "BA": "0x00B0050000",
                 "HA": "0x00B005FFFF",
@@ -1620,7 +1728,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V82": {
+            "V88": {
                 "VT": "AC",
                 "BA": "0xC0000000",
                 "HA": "0xDFFFFFFF",
@@ -1639,7 +1747,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V83": {
+            "V89": {
                 "VT": "AC",
                 "BA": "0xC0000000",
                 "HA": "0xDFFFFFFF",
@@ -1658,7 +1766,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V84": {
+            "V90": {
                 "VT": "AC",
                 "BA": "0xC0000000",
                 "HA": "0xDFFFFFFF",
@@ -1677,7 +1785,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V85": {
+            "V91": {
                 "VT": "AC",
                 "BA": "0xC0000000",
                 "HA": "0xDFFFFFFF",
@@ -1696,7 +1804,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V86": {
+            "V92": {
                 "VT": "AC",
                 "BA": "0xC0000000",
                 "HA": "0xDFFFFFFF",
@@ -1715,7 +1823,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V87": {
+            "V93": {
                 "VT": "AC",
                 "BA": "0xC0000000",
                 "HA": "0xDFFFFFFF",
@@ -1734,7 +1842,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V88": {
+            "V94": {
                 "VT": "AC",
                 "BA": "0xC0000000",
                 "HA": "0xDFFFFFFF",
@@ -1753,7 +1861,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V89": {
+            "V95": {
                 "VT": "AC",
                 "BA": "0x00000C0000000",
                 "HA": "0x00000DFFFFFFF",
@@ -1772,7 +1880,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V90": {
+            "V96": {
                 "VT": "AC",
                 "BA": "0x00000C0000000",
                 "HA": "0x00000DFFFFFFF",
@@ -1791,7 +1899,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V91": {
+            "V97": {
                 "VT": "AC",
                 "BA": "0x00C0000000",
                 "HA": "0x00DFFFFFFF",
@@ -1810,7 +1918,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V92": {
+            "V98": {
                 "VT": "AC",
                 "BA": "0x0000800000000",
                 "HA": "0x0000FFFFFFFFF",
@@ -1829,7 +1937,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V93": {
+            "V99": {
                 "VT": "AC",
                 "BA": "0x0000800000000",
                 "HA": "0x0000FFFFFFFFF",
@@ -1848,7 +1956,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V94": {
+            "V100": {
                 "VT": "AC",
                 "BA": "0x0800000000",
                 "HA": "0x0FFFFFFFFF",
@@ -1867,7 +1975,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V95": {
+            "V101": {
                 "VT": "ACE",
                 "BA": "0xFF000000",
                 "HA": "0xFF3FFFFF",
@@ -1886,7 +1994,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V96": {
+            "V102": {
                 "VT": "ACE",
                 "BA": "0xFF000000",
                 "HA": "0xFF3FFFFF",
@@ -1905,7 +2013,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V97": {
+            "V103": {
                 "VT": "ACE",
                 "BA": "0xFF000000",
                 "HA": "0xFFFFFFFF",
@@ -1924,7 +2032,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V98": {
+            "V104": {
                 "VT": "ACE",
                 "BA": "0xFF000000",
                 "HA": "0xFFFFFFFF",
@@ -1943,7 +2051,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V99": {
+            "V105": {
                 "VT": "ACE",
                 "BA": "0xFF000000",
                 "HA": "0xFFFFFFFF",
@@ -1962,7 +2070,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V100": {
+            "V106": {
                 "VT": "ACE",
                 "BA": "0xFF000000",
                 "HA": "0xFFFFFFFF",
@@ -1981,7 +2089,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V101": {
+            "V107": {
                 "VT": "ACE",
                 "BA": "0xFF000000",
                 "HA": "0xFFFFFFFF",
@@ -2000,7 +2108,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V102": {
+            "V108": {
                 "VT": "ACE",
                 "BA": "0x00000FF000000",
                 "HA": "0x00000FFFFFFFF",
@@ -2019,7 +2127,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V103": {
+            "V109": {
                 "VT": "ACE",
                 "BA": "0x00000FF000000",
                 "HA": "0x00000FFFFFFFF",
@@ -2038,7 +2146,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V104": {
+            "V110": {
                 "VT": "ACE",
                 "BA": "0x00FF000000",
                 "HA": "0x00FFFFFFFF",
@@ -2057,7 +2165,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V105": {
+            "V111": {
                 "VT": "ACE",
                 "BA": "0x800000000",
                 "HA": "0xFFFFFFFFF",
@@ -2076,7 +2184,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V106": {
+            "V112": {
                 "VT": "ACE",
                 "BA": "0x800000000",
                 "HA": "0xFFFFFFFFF",
@@ -2095,7 +2203,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V107": {
+            "V113": {
                 "VT": "ACE",
                 "BA": "0x800000000",
                 "HA": "0xFFFFFFFFF",
@@ -2114,7 +2222,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V108": {
+            "V114": {
                 "VT": "ACE",
                 "BA": "0x800000000",
                 "HA": "0xFFFFFFFFF",
@@ -2133,7 +2241,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V109": {
+            "V115": {
                 "VT": "ACE",
                 "BA": "0x800000000",
                 "HA": "0xFFFFFFFFF",
@@ -2152,7 +2260,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V110": {
+            "V116": {
                 "VT": "ACE",
                 "BA": "0x800000000",
                 "HA": "0xFFFFFFFFF",
@@ -2171,7 +2279,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V111": {
+            "V117": {
                 "VT": "ACE",
                 "BA": "0x800000000",
                 "HA": "0xFFFFFFFFF",
@@ -2742,6 +2850,36 @@
             },
             {
                 "src": "V111",
+                "trg": "V2",
+                "EH": "2"
+            },
+            {
+                "src": "V112",
+                "trg": "V2",
+                "EH": "2"
+            },
+            {
+                "src": "V113",
+                "trg": "V2",
+                "EH": "2"
+            },
+            {
+                "src": "V114",
+                "trg": "V2",
+                "EH": "2"
+            },
+            {
+                "src": "V115",
+                "trg": "V2",
+                "EH": "2"
+            },
+            {
+                "src": "V116",
+                "trg": "V2",
+                "EH": "2"
+            },
+            {
+                "src": "V117",
                 "trg": "V2",
                 "EH": "2"
             }

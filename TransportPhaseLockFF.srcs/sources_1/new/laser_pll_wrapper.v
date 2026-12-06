@@ -20,6 +20,8 @@ module laser_pll_wrapper #(
     input wire [31:0] test_dc,
     input wire [31:0] tracking_control,
     output wire [31:0] tracking_status,
+    input wire [31:0] scan_range, scan_rate, scan_control, gain_control,
+    input wire [31:0] direct_gain, direct_limits, direct_slew,
     input wire [31:0] iir_control, iir_b0, iir_b1, iir_pole,
     output wire [31:0] iir_status,
     output wire [31:0] phase_status,
@@ -35,6 +37,8 @@ module laser_pll_wrapper #(
         .frequency_high(frequency_high), .control(control), .phase_offset(phase_offset),
         .acquisition_control(acquisition_control), .test_dc(test_dc),
         .tracking_control(tracking_control), .tracking_status(tracking_status),
+        .scan_range(scan_range), .scan_rate(scan_rate), .scan_control(scan_control), .gain_control(gain_control),
+        .direct_gain(direct_gain), .direct_limits(direct_limits), .direct_slew(direct_slew),
         .iir_control(iir_control), .iir_b0(iir_b0), .iir_b1(iir_b1), .iir_pole(iir_pole), .iir_status(iir_status),
         .phase_status(phase_status), .frequency_status(frequency_status),
         .acquisition_status(acquisition_status), .fft_status(fft_status)
