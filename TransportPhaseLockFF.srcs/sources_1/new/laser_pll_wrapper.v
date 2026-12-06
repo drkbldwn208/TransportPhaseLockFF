@@ -27,7 +27,9 @@ module laser_pll_wrapper #(
     output wire [31:0] phase_status,
     output wire [31:0] frequency_status,
     output wire [31:0] acquisition_status,
-    output wire [31:0] fft_status
+    output wire [31:0] fft_status,
+    output wire signed [23:0] monitor_i, monitor_q,
+    output wire monitor_valid
 );
     laser_pll #(.STAGE3_RANGE_SHIFT(STAGE3_RANGE_SHIFT)) detector (
         .clk(clk), .rst_n(rst_n), .s_axis_tdata(s_axis_tdata),
@@ -41,6 +43,7 @@ module laser_pll_wrapper #(
         .direct_gain(direct_gain), .direct_limits(direct_limits), .direct_slew(direct_slew),
         .iir_control(iir_control), .iir_b0(iir_b0), .iir_b1(iir_b1), .iir_pole(iir_pole), .iir_status(iir_status),
         .phase_status(phase_status), .frequency_status(frequency_status),
-        .acquisition_status(acquisition_status), .fft_status(fft_status)
+        .acquisition_status(acquisition_status), .fft_status(fft_status),
+        .monitor_i(monitor_i), .monitor_q(monitor_q), .monitor_valid(monitor_valid)
     );
 endmodule

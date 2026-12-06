@@ -29,7 +29,9 @@ module laser_pll #(
     output wire [31:0] phase_status,
     output wire [31:0] frequency_status,
     output wire [31:0] acquisition_status,
-    output wire [31:0] fft_status
+    output wire [31:0] fft_status,
+    output reg signed [23:0] monitor_i, monitor_q,
+    output reg monitor_valid
 );
     wire enable = control[0];
     wire clear = control[3];
@@ -46,12 +48,33 @@ module laser_pll #(
     );
     assign s_axis_tready = 1'b1;
     wire detector_rst_n = rst_n && enable && !clear;
+    // Preserve the old FIR's seven-clock qualification after enabling the
+    // detector, even though its observation copy now runs while muted.
+    reg [6:0] detector_warmup;
+    always @(posedge clk) begin
+        if (!detector_rst_n) detector_warmup <= 0;
+        else detector_warmup <= {detector_warmup[5:0], 1'b1};
+    end
     wire signed [23:0] filtered_i, filtered_q;
     wire filtered_valid, filtered_q_valid;
-    laser_pll_fir filter_i (.clk(clk), .rst_n(detector_rst_n), .samples(mixed_i),
+    // Keep I/Q available when the acquisition DAC is muted for analog locking.
+    // CORDIC, frequency acquisition and DAC enable/reset behavior is unchanged.
+    laser_pll_fir filter_i (.clk(clk), .rst_n(rst_n && !clear), .samples(mixed_i),
         .samples_valid(mixed_valid), .filtered(filtered_i), .filtered_valid(filtered_valid));
-    laser_pll_fir filter_q (.clk(clk), .rst_n(detector_rst_n), .samples(mixed_q),
+    laser_pll_fir filter_q (.clk(clk), .rst_n(rst_n && !clear), .samples(mixed_q),
         .samples_valid(mixed_valid), .filtered(filtered_q), .filtered_valid(filtered_q_valid));
+    // Observation-only registers isolate recorder routing from the control path.
+    always @(posedge clk) begin
+        if (!rst_n || clear) begin
+            monitor_i <= 0;
+            monitor_q <= 0;
+            monitor_valid <= 0;
+        end else begin
+            monitor_i <= filtered_i;
+            monitor_q <= filtered_q;
+            monitor_valid <= filtered_valid && filtered_q_valid;
+        end
+    end
     wire [23:0] abs_i = filtered_i[23] ? -filtered_i : filtered_i;
     wire [23:0] abs_q = filtered_q[23] ? -filtered_q : filtered_q;
     // Max norm avoids a square root. Threshold is post-mixer ADC counts;
@@ -62,7 +85,7 @@ module laser_pll #(
     wire phase_valid;
     laser_pll_cordic phase_extractor (.clk(clk), .rst_n(detector_rst_n),
         .i_sample(filtered_i), .q_sample(filtered_q),
-        .sample_valid(filtered_valid && filtered_q_valid && amplitude_good),
+        .sample_valid(filtered_valid && filtered_q_valid && amplitude_good && detector_warmup[6]),
         .phase(measured_phase), .phase_valid(phase_valid));
 
     wire signed [31:0] fine_frequency;

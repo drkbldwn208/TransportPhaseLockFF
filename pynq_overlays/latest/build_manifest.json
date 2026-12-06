@@ -1,0 +1,40 @@
+{
+  "release": "B0 + IQ1 shared laser recorder",
+  "created_utc": "2026-12-06T20:50:43.771070+00:00",
+  "source_base_commit": "28923779c6e3cf39891350211c1eb0cd7e4e3c80",
+  "source_contains_uncommitted_changes": true,
+  "acquisition_abi": "0xB0",
+  "recorder_format": 1,
+  "files": {
+    "TransportPhaseLockFF.bit": {
+      "sha256": "1a63720518d5bd7eba923b68bcb81872d8a224d9c55b31016373c527752cbf25",
+      "bytes": 34437478
+    },
+    "TransportPhaseLockFF.hwh": {
+      "sha256": "b8eb0c3e493ebc4f2052634079be1fb07e29a9e831bd40db39e733dfedac5847",
+      "bytes": 3977062
+    }
+  },
+  "helpers": {
+    "laser_frequency_acquisition.ipynb": "b51c063fa2687a8edaa6e465b95e5d48d47998893f7820f111b7c11e4d638489",
+    "laser_frequency_acquisition.py": "e7b22e5ecc806a4ee8579339d189424254b013d151b20b409a581f50211055d2",
+    "laser_iq_capture.ipynb": "09ee39b4532ec942ae85f7aa46e0e16c6c555102d3128ceb980595f047e8f003",
+    "laser_iq_capture.py": "311cc1203929c80c7349d9c1f13214bdab20c1ab6b7d3eca159574b94020e159"
+  },
+  "compiled_sources": {
+    "TransportPhaseLockFF.srcs/sources_1/new/laser_pll.sv": "264173161c394093e2da0c1109a2256221174fd1bf8fe7c1a2591fe5b1e92cf7",
+    "TransportPhaseLockFF.srcs/sources_1/new/laser_pll_wrapper.v": "6be25d8883dfcb8ab22eb24bb4d64db284bb86509de0a3811eae25c002c175b4",
+    "TransportPhaseLockFF.srcs/sources_1/new/laser_iq_capture.v": "d149a321ec5917c7a02a543007e8b4455794c418c8d11f8e462df23c6131bcc4",
+    "TransportPhaseLockFF.srcs/sources_1/bd/design_1/design_1.bd": "a8895744d9c71f9e3dc22b63ee70000aac0f700abd475a5edada84c3b68cd06b"
+  },
+  "archive_relative_path": "pynq_overlays/20261206_1250",
+  "routed_timing": {
+    "setup_slack_ns": 0.035,
+    "hold_slack_ns": 0.01,
+    "pulse_width_slack_ns": 0.534,
+    "failing_endpoints": 0,
+    "routing_errors": 0,
+    "minimum_bus_skew_slack_ns": 3.409
+  },
+  "hardware_test": "Not yet performed"
+}

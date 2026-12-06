@@ -1,0 +1,422 @@
+{
+  "user_settings": "FPGA gain 0.05; FALC flat filters; compensation enabled, P branch only; settings unchanged between records.",
+  "limitations": [
+    "Only 100 us per trace; no slow frequency distribution or hold-duration estimate.",
+    "All probe factors are 1 in these files; yesterday CH3 was configured as 10.",
+    "The MON waveform alone does not establish the actual EOM drive limit or Hz/V tuning.",
+    "A scalar sinusoidal mixer output does not uniquely encode signed phase/frequency.",
+    "Spectral peaks may be phase slips, modulation, ringing, or a mixture; no injected excitation here.",
+    "CH1 has 4 mV sample quantization; analog zero and current volts/Hz are not independently measured.",
+    "ALL0022 scope setup says acquisition running; ALL0023/24 stopped. Cross-channel simultaneity of ALL0022 is not guaranteed."
+  ],
+  "captures": [
+    {
+      "capture": 22,
+      "samples": 2500,
+      "dt_s": 4e-08,
+      "duration_s": 0.0001,
+      "channels": [
+        {
+          "channel": 1,
+          "mean_V": -0.0280976,
+          "rms_about_mean_V": 0.003418080490567769,
+          "min_V": -0.04,
+          "max_V": -0.016,
+          "quantization_V": 0.003999999999999997,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0008,
+          "maximum_fraction": 0.0016,
+          "largest_bin_fraction": 0.4588,
+          "prominent_features_Hz": [
+            100000.0,
+            60000.0,
+            130000.0,
+            260000.0,
+            350000.0
+          ]
+        },
+        {
+          "channel": 2,
+          "mean_V": 0.44816000000000006,
+          "rms_about_mean_V": 0.2536466329364535,
+          "min_V": -0.6,
+          "max_V": 1.2,
+          "quantization_V": 0.19999999999999996,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0008,
+          "maximum_fraction": 0.002,
+          "largest_bin_fraction": 0.3008,
+          "prominent_features_Hz": [
+            180000.0,
+            20000.0,
+            60000.0,
+            100000.0,
+            350000.0
+          ]
+        },
+        {
+          "channel": 3,
+          "mean_V": -0.032448000000000005,
+          "rms_about_mean_V": 0.07504872614508523,
+          "min_V": -0.168,
+          "max_V": 0.16,
+          "quantization_V": 0.00799999999999998,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0008,
+          "maximum_fraction": 0.0004,
+          "largest_bin_fraction": 0.0464,
+          "prominent_features_Hz": [
+            180000.0,
+            350000.0,
+            100000.0,
+            60000.0,
+            290000.0
+          ]
+        },
+        {
+          "channel": 4,
+          "mean_V": -0.044559999999999995,
+          "rms_about_mean_V": 0.2639060560123621,
+          "min_V": -0.8,
+          "max_V": 0.8,
+          "quantization_V": 0.19999999999999996,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0004,
+          "maximum_fraction": 0.0016,
+          "largest_bin_fraction": 0.2856,
+          "prominent_features_Hz": [
+            180000.0,
+            350000.0,
+            100000.0,
+            60000.0,
+            290000.0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0022/F0022CH1.CSV",
+          "sha256": "2431390379ef5a07dc3a911d2dbf7b6545f6135d9abe487bb6c154c4ce5366ce"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0022/F0022CH2.CSV",
+          "sha256": "a77a2ddad15a6c02ff9ee6b1e3edd3cdb802876d4fff8918f4987bd9030d6a41"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0022/F0022CH3.CSV",
+          "sha256": "2509a50cd1aaac13145aa1b5bbd689ac4aef0f34a6b3a564aff59fcb5503bcd8"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0022/F0022CH4.CSV",
+          "sha256": "52136cb186b126bc56d61e739b3e43ff9269d2d93b46d5aeb2b30807710b7ba4"
+        }
+      ],
+      "falc_affine_fit": {
+        "gain": 2.871637640392232,
+        "offset_V": 0.048618898155447426,
+        "residual_rms_V": 0.15231763633971587,
+        "r_squared": 0.6668792614098473
+      },
+      "falc_best_lag_fit": {
+        "lag_s": 1.2000000000000002e-07,
+        "gain": 2.9457898243543608,
+        "offset_V": 0.05022360767184257,
+        "residual_rms_V": 0.14318535061643614,
+        "r_squared": 0.7046028811471121
+      },
+      "compensation_affine_fit": {
+        "gain": -0.39327212724646776,
+        "offset_V": 0.4306357940098974,
+        "residual_rms_V": 0.23144090954308766,
+        "r_squared": 0.16742751993285354
+      },
+      "compensation_best_lag_fit": {
+        "lag_s": 4.4e-07,
+        "gain": -0.5986330290987857,
+        "offset_V": 0.42434248816387016,
+        "residual_rms_V": 0.19587963435563885,
+        "r_squared": 0.39427357430627075
+      },
+      "dominant_fast_feature_hz": 180000.0,
+      "at_fast_feature": {
+        "mon_per_mixer_magnitude": 3.091017905818718,
+        "mon_per_mixer_phase_deg": -7.396602399709027,
+        "compensation_per_mon_magnitude": 0.7731568159724727,
+        "compensation_per_mon_phase_deg": 140.3515110794638
+      },
+      "ideal_frequency_boxcar_magnitude_at_feature": 0.3001054387190354
+    },
+    {
+      "capture": 23,
+      "samples": 2500,
+      "dt_s": 4e-08,
+      "duration_s": 0.0001,
+      "channels": [
+        {
+          "channel": 1,
+          "mean_V": -0.0106176,
+          "rms_about_mean_V": 0.003385996196099458,
+          "min_V": -0.02,
+          "max_V": 0.0,
+          "quantization_V": 0.004,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0096,
+          "maximum_fraction": 0.004,
+          "largest_bin_fraction": 0.4324,
+          "prominent_features_Hz": [
+            100000.0,
+            140000.0,
+            40000.0,
+            60000.0,
+            380000.0
+          ]
+        },
+        {
+          "channel": 2,
+          "mean_V": 0.3116,
+          "rms_about_mean_V": 0.29982901794189304,
+          "min_V": -0.4,
+          "max_V": 1.2,
+          "quantization_V": 0.19999999999999996,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0084,
+          "maximum_fraction": 0.0012,
+          "largest_bin_fraction": 0.23,
+          "prominent_features_Hz": [
+            730000.0,
+            780000.0,
+            690000.0,
+            760000.0,
+            820000.0
+          ]
+        },
+        {
+          "channel": 3,
+          "mean_V": -0.004950399999999999,
+          "rms_about_mean_V": 0.09359572180308243,
+          "min_V": -0.168,
+          "max_V": 0.152,
+          "quantization_V": 0.00799999999999998,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0004,
+          "maximum_fraction": 0.0044,
+          "largest_bin_fraction": 0.0456,
+          "prominent_features_Hz": [
+            730000.0,
+            770000.0,
+            680000.0,
+            340000.0,
+            810000.0
+          ]
+        },
+        {
+          "channel": 4,
+          "mean_V": 0.04032,
+          "rms_about_mean_V": 0.3088143416358768,
+          "min_V": -0.8,
+          "max_V": 0.8,
+          "quantization_V": 0.19999999999999996,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0012,
+          "maximum_fraction": 0.0024,
+          "largest_bin_fraction": 0.2156,
+          "prominent_features_Hz": [
+            730000.0,
+            770000.0,
+            680000.0,
+            340000.0,
+            500000.0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0023/F0023CH1.CSV",
+          "sha256": "f083542b41dae37d505aadcfe1bc8ae6bfed331395a8f7ef4ee4efd5f5afbc54"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0023/F0023CH2.CSV",
+          "sha256": "ab8580a4519cb7013624cad5690d8da25c47f49e337a419b499a0791353305a0"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0023/F0023CH3.CSV",
+          "sha256": "f431d9d0fb19c7a6bad2e9963c23fc3d7ee1bdce85a8a1fc39969dda538f0b0f"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0023/F0023CH4.CSV",
+          "sha256": "a15d06d5cfaf977ce4d0aed188bb26cfabd010ca99aa024ae194492275e90832"
+        }
+      ],
+      "falc_affine_fit": {
+        "gain": 2.4762198701787717,
+        "offset_V": 0.05257827884533303,
+        "residual_rms_V": 0.20408806374096522,
+        "r_squared": 0.563242583493812
+      },
+      "falc_best_lag_fit": {
+        "lag_s": 1.2000000000000002e-07,
+        "gain": 2.9216723307844616,
+        "offset_V": 0.05448516528528648,
+        "residual_rms_V": 0.14296096728853,
+        "r_squared": 0.7854330008008272
+      },
+      "compensation_affine_fit": {
+        "gain": 0.5160343773270256,
+        "offset_V": 0.2907934939061742,
+        "residual_rms_V": 0.25397284816507776,
+        "r_squared": 0.28249116320685397
+      },
+      "compensation_best_lag_fit": {
+        "lag_s": 6.4e-07,
+        "gain": -0.6694421460421147,
+        "offset_V": 0.33854168818587377,
+        "residual_rms_V": 0.21739135699453524,
+        "r_squared": 0.47496562928544395
+      },
+      "dominant_fast_feature_hz": 730000.0,
+      "at_fast_feature": {
+        "mon_per_mixer_magnitude": 2.8967210012008544,
+        "mon_per_mixer_phase_deg": -30.615247544949206,
+        "compensation_per_mon_magnitude": 1.001989007992222,
+        "compensation_per_mon_phase_deg": 21.746466702346876
+      },
+      "ideal_frequency_boxcar_magnitude_at_feature": 0.013659543251364929
+    },
+    {
+      "capture": 24,
+      "samples": 2500,
+      "dt_s": 4e-08,
+      "duration_s": 0.0001,
+      "channels": [
+        {
+          "channel": 1,
+          "mean_V": -0.0266688,
+          "rms_about_mean_V": 0.00359831996353854,
+          "min_V": -0.036,
+          "max_V": -0.016,
+          "quantization_V": 0.003999999999999997,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.018,
+          "maximum_fraction": 0.0032,
+          "largest_bin_fraction": 0.4032,
+          "prominent_features_Hz": [
+            70000.0,
+            130000.0,
+            100000.0,
+            340000.0,
+            180000.0
+          ]
+        },
+        {
+          "channel": 2,
+          "mean_V": 0.37344,
+          "rms_about_mean_V": 0.3060956817728731,
+          "min_V": -0.4,
+          "max_V": 1.2,
+          "quantization_V": 0.19999999999999996,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0032,
+          "maximum_fraction": 0.0036,
+          "largest_bin_fraction": 0.2272,
+          "prominent_features_Hz": [
+            370000.0,
+            80000.0,
+            350000.0,
+            280000.0,
+            190000.0
+          ]
+        },
+        {
+          "channel": 3,
+          "mean_V": -0.017779200000000002,
+          "rms_about_mean_V": 0.09052781698108046,
+          "min_V": -0.176,
+          "max_V": 0.16,
+          "quantization_V": 0.00799999999999998,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0004,
+          "maximum_fraction": 0.0004,
+          "largest_bin_fraction": 0.0492,
+          "prominent_features_Hz": [
+            370000.0,
+            80000.0,
+            350000.0,
+            280000.0,
+            190000.0
+          ]
+        },
+        {
+          "channel": 4,
+          "mean_V": -0.007280000000000004,
+          "rms_about_mean_V": 0.30765402906511724,
+          "min_V": -0.8,
+          "max_V": 0.8,
+          "quantization_V": 0.19999999999999996,
+          "probe_factor": 1.0,
+          "minimum_fraction": 0.0012,
+          "maximum_fraction": 0.0008,
+          "largest_bin_fraction": 0.244,
+          "prominent_features_Hz": [
+            370000.0,
+            70000.0,
+            350000.0,
+            280000.0,
+            190000.0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0024/F0024CH1.CSV",
+          "sha256": "328e13ce2ad93b2262380104511e19ec925d978ad55e4c898cac31af13f1c91c"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0024/F0024CH2.CSV",
+          "sha256": "4ce3477a2f966ec14ddc7473e297e36945ab8166e2e4ccd6e969b07b7d5b3934"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0024/F0024CH3.CSV",
+          "sha256": "fd6f9e72ea162963ac6bf7c89b447213e6eaa7cdf20224673c15ebc26135c186"
+        },
+        {
+          "path": "/media/levlabcukomen/3FB4-E9C2/ALL0024/F0024CH4.CSV",
+          "sha256": "620c5437a7d8a788bcfde098eb46e079ee8dffa07e41e42a8b0a9686379a3efe"
+        }
+      ],
+      "falc_affine_fit": {
+        "gain": 2.934351340364408,
+        "offset_V": 0.044890419350606864,
+        "residual_rms_V": 0.15519719159349132,
+        "r_squared": 0.7455265356800318
+      },
+      "falc_best_lag_fit": {
+        "lag_s": 1.2000000000000002e-07,
+        "gain": 2.9997750945819184,
+        "offset_V": 0.046317178377156765,
+        "residual_rms_V": 0.14461241388466953,
+        "r_squared": 0.7792498395378099
+      },
+      "compensation_affine_fit": {
+        "gain": -0.5387513701703931,
+        "offset_V": 0.3695178900251603,
+        "residual_rms_V": 0.2573360168231651,
+        "r_squared": 0.2932159451840709
+      },
+      "compensation_best_lag_fit": {
+        "lag_s": 4.800000000000001e-07,
+        "gain": -0.7007549841107064,
+        "offset_V": 0.3671572207677327,
+        "residual_rms_V": 0.2168087676561784,
+        "r_squared": 0.4978094484775678
+      },
+      "dominant_fast_feature_hz": 370000.0,
+      "at_fast_feature": {
+        "mon_per_mixer_magnitude": 3.109867478786169,
+        "mon_per_mixer_phase_deg": -15.52031467178586,
+        "compensation_per_mon_magnitude": 0.6881260483501059,
+        "compensation_per_mon_phase_deg": 121.38831826320092
+      },
+      "ideal_frequency_boxcar_magnitude_at_feature": 0.20470488712307142
+    }
+  ]
+}
