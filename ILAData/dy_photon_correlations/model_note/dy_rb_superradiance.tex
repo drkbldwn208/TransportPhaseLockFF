@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.84in,top=0.76in,bottom=0.82in]{geometry}
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+\definecolor{linkblue}{HTML}{145C72}
+\definecolor{ink}{HTML}{20323B}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.43em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\heading}[1]{\par\noindent{\LARGE\bfseries\color{ink} #1}\par\vspace{1mm}}
+\newcommand{\subhead}[1]{\par\smallskip\noindent{\large\bfseries\color{linkblue} #1}\par}
+\newcommand{\figcaption}[1]{{\small\color{ink}#1\par}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\us}{\,\mu\mathrm{s}}
+\newcommand{\Rb}{^{87}\mathrm{Rb}}
+\newcommand{\Dy}{^{162}\mathrm{Dy}}
+\hypersetup{pdftitle={Electronic polarization and the onset of cavity superradiance in dysprosium},pdfauthor={Laboratory model note}}
+\begin{document}
+\heading{Electronic polarization in a self-organizing Dy condensate}
+{\color{linkblue}Transversely pumped condensate \quad / \quad 741 nm \quad / \quad 440 kHz cavity intensity linewidth}
+
+\subhead{Why one photon predicts another in the simulated ramp}
+A click favors shots that are already bright. In a bright shot, the atoms have built a density grating that scatters pump light into the cavity. Five microseconds later that same grating is usually still present, even though the photons have been replaced many times. The cavity photon lifetime is only $0.362\us$. The memory can reside in the atomic positions.
+
+Let $R_s(t)$ be the conditional registered count rate in shot $s$ and $\mu(t)=\langle R_s(t)\rangle_s$. The correlation used here divides same-shot pairs by pairs from independent shots at the same times in the ramp. At delays beyond detector recovery, its ensemble form is
+\[
+ g^{(2)}_{\rm shuf}(\tau)-1 =
+ \frac{\int_{W_\tau}\!\mathrm{Cov}_s[R_s(t),R_s(t+\tau)]\,\dd t}
+      {\int_{W_\tau}\!\mu(t)\mu(t+\tau)\,\dd t}.
+\]
+$W_\tau$ contains only times for which both samples lie in the chosen window. A reproducible pulse envelope gives zero excess. A random turn-on time $T_s$ survives shuffling. In the initial growth regime, $|\Theta_s|\sim |\Theta_{s,0}|e^{rt}$, so even with identical growth rate $r$, a smaller initial grating reaches a given brightness later. Random choice of checkerboard \emph{sign} alone has no effect on the intensity.
+
+\begin{center}\includegraphics[width=\linewidth]{onset_alignment.pdf}\end{center}
+\figcaption{Six of 32 simulated shots are shown. The marks give all 32 first crossings of 1 Mcps, identified with a 20 $\mu$s smoothing window. The correlations use the original unsmoothed rates. The simulated rates were scaled to a mean of 2 Mcps to model detector losses.}
+\smallskip
+
+Over the original first 1 ms hold, the simulated $g^{(2)}$ is 1.48 at $5\us$, 1.33 at $100\us$ and 1.01 at $200\us$. As a check, take equal 290 $\mu$s windows, from 100 $\mu$s before to 190 $\mu$s after a common or individual crossing. At $5\us$, aligning on the median crossing gives \textbf{1.536}. Aligning each shot to its own crossing gives \textbf{1.0005}. The middle 80\% of crossings span 244--612 $\mu$s into the hold. In these trajectories, onset jitter accounts for nearly all the short-lag excess. An experimental version can time the onset on an independent detector to avoid selecting the fluctuations used to compute the correlation. A sub-unity value at longer delay is also natural: a trajectory bright on the rising flank can already be fading when a later-starting shot reaches its maximum.
+
+\newpage
+\heading{Where electronic elimination enters}
+Take $C=\cos(kx)$ along the cavity and $Z=\cos(kz)$ along the transverse pump. The pump-minus-resonance detunings $\Delta_a,\Delta_{c0}$, coupling $g_0$, pump half-Rabi frequency $\Omega$ and decay rates below are in angular units. $\Gamma$ is the excited-population decay rate, $\gamma=\Gamma/2$ the optical coherence decay rate for a lifetime-limited atom, and $\kappa=2\pi\times220$ kHz the cavity \emph{field} decay rate. $|a|^2$ is the intracavity photon number.
+
+\subhead{Before eliminating the electronic polarization}
+Write $F(\mathbf r,t)=\Omega(t)Z+g_0a(t)C$. For low saturation the coherent two-level mean-field equations are
+\begin{align*}
+ \ii\partial_t\psi_g &= (T_g/\hbar)\psi_g+F^*\psi_e,\\
+ \ii\partial_t\psi_e &= (T_e/\hbar-\Delta_a-\ii\gamma)\psi_e+F\psi_g,\\
+ \dot a &= (\ii\Delta_{c0}-\kappa)a-\ii N g_0\int\psi_g^* C\psi_e\,\dd^3r .
+\end{align*}
+$T_{g,e}$ are the motional Hamiltonians in each manifold. These equations describe coherent dynamics and optical loss. A model of spontaneous recoil, repopulation, or optical pumping also needs dissipative jump terms. With sidebands proportional to $e^{-\ii\omega t}$ and constant detuning, the middle equation gives
+\[
+ \psi_e(\omega)=\underbrace{(\Delta_a+\omega-T_e/\hbar+\ii\gamma)^{-1}}_{\text{electronic response at the sideband}}\,(F\psi_g)(\omega).
+\]
+Adiabatic elimination replaces this operator by $(\Delta_a+\ii\gamma)^{-1}$. For a sideband blue of a red-detuned pump, the denominator gets closer to resonance. This frequency dependence enters twice in the feedback cycle: the grating radiates into the cavity through $\psi_g^*C\psi_e$, and the resulting light changes the grating through $F^*\psi_e$. A finite response changes both gain and phase. At fixed grating, the atomic self-energy is proportional to $G^2/(\Delta_a+\omega+\ii\gamma)$. Its slope has magnitude $G^2/|\Delta_a+\ii\gamma|^2$ at the pump. This is the coefficient tabulated on page 3. Weak excitation and slow envelopes on the scale of $|\Delta_a+\ii\gamma|$ are distinct requirements.
+
+\subhead{What the 32-shot simulation actually propagated}
+Keeping the leading real dispersive term at large $|\Delta_a|/\Gamma$ gives the equations used for the ramp:
+\begin{align*}
+ H_g &= T_g+\frac{\hbar}{\Delta_a}
+ \big[\Omega^2 Z^2+g_0^2|a|^2C^2+2\Omega g_0\operatorname{Re}(a)CZ\big],\\
+ \dot a &=\left[\ii\left(\Delta_{c0}-\frac{N g_0^2 B}{\Delta_a}\right)-\kappa\right]a
+           -\ii\frac{N\Omega g_0}{\Delta_a}\Theta,\qquad
+ B=\langle C^2\rangle,\quad \Theta=\langle CZ\rangle .
+\end{align*}
+The calculation evolved the 2D atomic orbital and the cavity field during a 5 ms linear pump-power ramp to $1.10P_{\rm th}$ and a 1 ms hold. Each shot started with a small random checkerboard seed. This is motional self-organization of a condensate, with contact and dipolar forces omitted. The separate fast optical calculation held the grating fixed and retained one collective bright electronic mode. Neither calculation propagated the entire ramp with electronic and motional quantum fluctuations together.
+
+For the earlier photon-pair benchmark a separate, weak-drive calculation used the one- and two-excitation sectors of this frozen, collective dipole. Its square-root spin matrix elements include finite-$N$ saturation. At delays above 49 ns the largest dynamical versus static difference after binning and detector recovery was about 23 parts per million. That estimate applies to intrinsic electronic saturation of this idealized bright mode. The much larger onset covariance on page 1 came from motional trajectories.
+
+\newpage
+\heading{Dy and Rb at the same detuning in linewidths}
+Use the $\Dy$ 741 nm line and the $\Rb$ D2 line. Match the red normalized detuning $x=|\Delta_a|/\Gamma\simeq1.12\times10^4$, the 440 kHz cavity FWHM, and the pump-referenced static cavity detuning $\Delta_{c,\mathrm{eff}}/2\pi=-10$ MHz. Then Dy sits 20 MHz from its atom, while Rb sits about \textbf{68 GHz} from its atom. A modulation frequency in the laboratory has a different ratio to those two detunings.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & $\Dy$ 741 nm & $\Rb$ D2, 780 nm \\
+\midrule
+Natural FWHM $\Gamma/2\pi$ & 1.78 kHz & 6.07 MHz \\
+Excited-state lifetime $1/\Gamma$ & 89.3 $\mu$s & 26.2 ns \\
+Pump detuning $|\Delta_a|/2\pi$ & 20.0 MHz & 68.2 GHz \\
+Single-photon recoil $E_R/h=h/(2m\lambda^2)$ & 2.24 kHz & 3.77 kHz \\
+Cavity HWHM in detuning units $\kappa/|\Delta_a|$ & $1.10\times10^{-2}$ & $3.23\times10^{-6}$ \\
+Collective coupling $G/2\pi$ (geometric estimate) & 3.79 MHz & 233 MHz \\
+Static collective shift magnitude $G^2/(2\pi|\Delta_a|)$ & 0.720 MHz & 0.80 MHz \\
+First dynamic correction coefficient $G^2/\Delta_a^2$ & $3.60\times10^{-2}$ & $1.17\times10^{-5}$ \\
+\bottomrule
+\end{tabular}\end{center}
+\figcaption{The coupling rows assume $N=50{,}000$, $B=1/2$, equal optical mode volume and equal effective angular and branching factors. $G^2=NBg_0^2$ and $g_0^2\propto\Gamma\lambda^2/V$ under these assumptions. Dy uses $g_0/2\pi=24$ kHz. The Rb value is a comparison estimate; a real comparison should use measured couplings, Zeeman states and transition strengths. Atomic data: \href{https://arxiv.org/abs/1009.2962}{Lu et al., Dy spectroscopy} and \href{https://steck.us/alkalidata/}{Steck, Rb D-line data}.}
+
+\subhead{Virtual population and fluorescence probe different quantities}
+At a pump antinode with a weak, far-detuned lattice of depth $U$, the instantaneous dressed excited fraction is $p_e\simeq U/(\hbar|\Delta_a|)$. The free-space scattering rate is $R_{\rm sc}\simeq\Gamma p_e=(U/\hbar)/x$. At the simulated Dy pump depth $6.21 E_R=h\times13.9$ kHz, $p_e\simeq7.0\times10^{-4}$. At the \emph{same depth in hertz}, Rb gives $2.0\times10^{-7}$. Both give about 7.8 scattered photons/s/atom at the antinode in this two-level estimate. A slow turn-off can remove virtual dressing coherently. A fluorescence tail requires real population left behind. \href{https://arxiv.org/abs/physics/9902072}{Grimm et al., optical dipole potentials and scattering}.
+
+\subhead{What to match for an ordering comparison}
+Match $P/P_{\rm th}$, the pump lattice in recoil units, $\Delta_{c,\mathrm{eff}}/\kappa$, and the ramp duration in recoil times as closely as feasible. Measure $N$, spatial overlap and temperature. Equal cavity linewidth in hertz leaves $\kappa/(E_R/\hbar)$ different. A single recoil is 1.26 natural optical linewidths in Dy and only 0.00062 linewidths in Rb. This favors recoil-resolved spectroscopy close to the bare Dy line, where cavity broadening, Doppler spread and Zeeman structure also matter. For the bare diagonal Dy recoil mode at 4.49 kHz, the fractional variation of the atomic susceptibility from its pump value is only about $2.2\times10^{-4}$. Ordering near a stationary threshold samples even lower frequencies. A large onset correlation or a difference in onset delay alone therefore has several motional explanations. \href{https://arxiv.org/abs/1304.4939}{Brennecke et al., measured motional correlations in a Rb cavity BEC}.
+
+\newpage
+\heading{Where to look experimentally}
+\subhead{1. Locate the electronic contribution in weak-probe transmission}
+Keep the transverse pump frequency fixed. In a weakly excited, frozen cloud, scan an independent weak probe through a cavity mirror. Write $\omega=2\pi(\nu_{\rm probe}-\nu_{\rm pump})$. The complex transmission amplitude relative to the empty cavity on resonance is
+\[
+ t(\omega)=\frac{\kappa}{\kappa-\ii(\Delta_{c0}+\omega)+
+ G^2/[\gamma-\ii(\Delta_a+\omega)]}.
+\]
+Static elimination sets $\omega=0$ inside the atomic denominator only. Both models agree exactly at the pump by construction. With the above Dy parameters, they predict cavity-like poles near $+9.37$ and $+10.00$ MHz, respectively. The dynamical model predicts a second, atom-like pole near $+21.35$ MHz. The pole separation is set by the atom--cavity detuning and collective coupling. In Rb the modeled cavity-like pole shifts by only about 120 Hz from the static result.
+\begin{center}\includegraphics[width=\linewidth]{probe_spectrum.pdf}\end{center}
+\figcaption{Predicted power transmission for the matched comparison. Bare cavity detunings were set for the same dispersive shift convention at the pump. Dy pole intensity FWHM values are about 391 and 51 kHz. Inhomogeneous broadening, imperfect overlap and a multilevel cloud can weaken or broaden the narrow peak.}
+\smallskip
+
+Measure the empty cavity first and repeat with at least two atom numbers. Scan positive offsets of 8--12 and 19--23 MHz, with steps of 5--10 kHz around the narrow feature. Fit the complex response if available. A single loaded peak can be reproduced by retuning a static cavity detuning. Tracking both branches and their widths versus atom number is a stronger test of the electronic susceptibility.
+
+\subhead{2. Test whether that optical dynamics changes superradiance}
+At matched distance above threshold, weakly modulate the transverse pump intensity and measure the complex response of the cavity output and the grating growth. Start around the recoil or soft-mode scale. Vary $\Delta_a$ and $N$, remeasure the static shift and lattice depth, and use the electronic parameters extracted above in the dynamical model. Test for a change in the soft-mode growth rate, damping or oscillation frequency beyond the statically calibrated model. A change tracking the measured electronic dispersion in the \emph{ordering response} connects optical dressing to SR. An optical probe alone establishes dressing in the optical spectrum.
+
+\subhead{3. Use the photon counter as a complementary measurement}
+Repeat the trigger-aligned and onset-aligned $g^{(2)}$ in early and settled gates at matched photon rates. A reproducible fast oscillation that moves with the optical poles would justify two-detector cross-correlation. For the KD calibration, also resolve the momentum orders: the term $CZ$ measures pump--cavity field interference, whereas $C^2$ measures the cavity intensity. Their different dependences on $a$ already appear in the eliminated model on page 2.
+
+\end{document}

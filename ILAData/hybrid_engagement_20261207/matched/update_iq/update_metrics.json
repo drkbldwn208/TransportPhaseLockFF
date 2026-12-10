@@ -1,0 +1,435 @@
+{
+  "FreqLockOnly_ch0_D5_20261206_234521_965829.npz": {
+    "averaging_exponent": 10,
+    "iir": 3,
+    "blocks": 341,
+    "lines": {
+      "120000": {
+        "fm_pk_hz": 238.6,
+        "se_hz": 169.1,
+        "local_power_ratio_db": 0.23
+      },
+      "240000": {
+        "fm_pk_hz": 95.8,
+        "se_hz": 199.7,
+        "local_power_ratio_db": 0.43
+      },
+      "250000": {
+        "fm_pk_hz": 8138.0,
+        "se_hz": 195.4,
+        "local_power_ratio_db": 7.79
+      },
+      "480000": {
+        "fm_pk_hz": 120.7,
+        "se_hz": 168.4,
+        "local_power_ratio_db": 0.51
+      },
+      "500000": {
+        "fm_pk_hz": 492.6,
+        "se_hz": 132.9,
+        "local_power_ratio_db": 0.15
+      },
+      "720000": {
+        "fm_pk_hz": 160.5,
+        "se_hz": 129.8,
+        "local_power_ratio_db": 0.61
+      }
+    },
+    "cyclic_image_coherence": {
+      "230000": [
+        {
+          "median_coherence": 0.0022,
+          "resonant_coherence_median": 0.0023,
+          "max_coherence": 0.0166,
+          "max_coherence_at_low_hz": 29375
+        },
+        {
+          "median_coherence": 0.0022,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0193,
+          "max_coherence_at_low_hz": 61875
+        }
+      ],
+      "235000": [
+        {
+          "median_coherence": 0.0019,
+          "resonant_coherence_median": 0.0025,
+          "max_coherence": 0.0162,
+          "max_coherence_at_low_hz": 5000
+        },
+        {
+          "median_coherence": 0.0021,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0176,
+          "max_coherence_at_low_hz": 8125
+        }
+      ],
+      "240000": [
+        {
+          "median_coherence": 0.0024,
+          "resonant_coherence_median": 0.0025,
+          "max_coherence": 0.0171,
+          "max_coherence_at_low_hz": 50625
+        },
+        {
+          "median_coherence": 0.0016,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.016,
+          "max_coherence_at_low_hz": 20312
+        }
+      ],
+      "245000": [
+        {
+          "median_coherence": 0.0022,
+          "resonant_coherence_median": 0.0027,
+          "max_coherence": 0.0245,
+          "max_coherence_at_low_hz": 53438
+        },
+        {
+          "median_coherence": 0.0023,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0144,
+          "max_coherence_at_low_hz": 50938
+        }
+      ],
+      "250000": [
+        {
+          "median_coherence": 0.0021,
+          "resonant_coherence_median": 0.0025,
+          "max_coherence": 0.0182,
+          "max_coherence_at_low_hz": 47812
+        },
+        {
+          "median_coherence": 0.0017,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0156,
+          "max_coherence_at_low_hz": 63750
+        }
+      ],
+      "255000": [
+        {
+          "median_coherence": 0.0015,
+          "resonant_coherence_median": 0.0007,
+          "max_coherence": 0.0109,
+          "max_coherence_at_low_hz": 61562
+        },
+        {
+          "median_coherence": 0.0016,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0143,
+          "max_coherence_at_low_hz": 29688
+        }
+      ]
+    },
+    "mirrored_206k8_band": {}
+  },
+  "FreqLockOnly_ch0_D5_20261206_234633_861003.npz": {
+    "averaging_exponent": 10,
+    "iir": 3,
+    "blocks": 341,
+    "lines": {
+      "120000": {
+        "fm_pk_hz": 135.3,
+        "se_hz": 161.5,
+        "local_power_ratio_db": 0.41
+      },
+      "240000": {
+        "fm_pk_hz": 142.9,
+        "se_hz": 186.4,
+        "local_power_ratio_db": -0.2
+      },
+      "250000": {
+        "fm_pk_hz": 7895.8,
+        "se_hz": 203.4,
+        "local_power_ratio_db": 7.69
+      },
+      "480000": {
+        "fm_pk_hz": 73.5,
+        "se_hz": 154.6,
+        "local_power_ratio_db": -0.26
+      },
+      "500000": {
+        "fm_pk_hz": 489.5,
+        "se_hz": 131.0,
+        "local_power_ratio_db": 0.16
+      },
+      "720000": {
+        "fm_pk_hz": 73.3,
+        "se_hz": 125.2,
+        "local_power_ratio_db": 0.17
+      }
+    },
+    "cyclic_image_coherence": {
+      "230000": [
+        {
+          "median_coherence": 0.0024,
+          "resonant_coherence_median": 0.0024,
+          "max_coherence": 0.0235,
+          "max_coherence_at_low_hz": 5000
+        },
+        {
+          "median_coherence": 0.0019,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0139,
+          "max_coherence_at_low_hz": 9688
+        }
+      ],
+      "235000": [
+        {
+          "median_coherence": 0.0018,
+          "resonant_coherence_median": 0.003,
+          "max_coherence": 0.0114,
+          "max_coherence_at_low_hz": 12812
+        },
+        {
+          "median_coherence": 0.0018,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.011,
+          "max_coherence_at_low_hz": 29062
+        }
+      ],
+      "240000": [
+        {
+          "median_coherence": 0.002,
+          "resonant_coherence_median": 0.0029,
+          "max_coherence": 0.0259,
+          "max_coherence_at_low_hz": 5000
+        },
+        {
+          "median_coherence": 0.0023,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0214,
+          "max_coherence_at_low_hz": 18125
+        }
+      ],
+      "245000": [
+        {
+          "median_coherence": 0.0021,
+          "resonant_coherence_median": 0.0012,
+          "max_coherence": 0.0146,
+          "max_coherence_at_low_hz": 58125
+        },
+        {
+          "median_coherence": 0.0019,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.015,
+          "max_coherence_at_low_hz": 8750
+        }
+      ],
+      "250000": [
+        {
+          "median_coherence": 0.0019,
+          "resonant_coherence_median": 0.0026,
+          "max_coherence": 0.0156,
+          "max_coherence_at_low_hz": 3438
+        },
+        {
+          "median_coherence": 0.0019,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0211,
+          "max_coherence_at_low_hz": 18750
+        }
+      ],
+      "255000": [
+        {
+          "median_coherence": 0.0017,
+          "resonant_coherence_median": 0.0007,
+          "max_coherence": 0.0174,
+          "max_coherence_at_low_hz": 61250
+        },
+        {
+          "median_coherence": 0.002,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0112,
+          "max_coherence_at_low_hz": 20000
+        }
+      ]
+    },
+    "mirrored_206k8_band": {}
+  },
+  "ScopeCaptureMatchedSettings_ch0_D2_20261207_202558_104297.npz": {
+    "averaging_exponent": 10,
+    "iir": 0,
+    "blocks": 42,
+    "lines": {
+      "120000": {
+        "fm_pk_hz": 1296.4,
+        "se_hz": 819.5,
+        "local_power_ratio_db": -0.39
+      },
+      "240000": {
+        "fm_pk_hz": 1076.4,
+        "se_hz": 969.3,
+        "local_power_ratio_db": 0.39
+      },
+      "250000": {
+        "fm_pk_hz": 18854.8,
+        "se_hz": 997.3,
+        "local_power_ratio_db": 10.32
+      },
+      "480000": {
+        "fm_pk_hz": 742.5,
+        "se_hz": 484.6,
+        "local_power_ratio_db": -1.61
+      },
+      "500000": {
+        "fm_pk_hz": 319.0,
+        "se_hz": 598.0,
+        "local_power_ratio_db": 0.68
+      },
+      "720000": {
+        "fm_pk_hz": 612.0,
+        "se_hz": 352.4,
+        "local_power_ratio_db": 0.09
+      }
+    },
+    "cyclic_image_coherence": {
+      "230000": [
+        {
+          "median_coherence": 0.0185,
+          "resonant_coherence_median": 0.0185,
+          "max_coherence": 0.135,
+          "max_coherence_at_low_hz": 11250
+        },
+        {
+          "median_coherence": 0.0162,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.1491,
+          "max_coherence_at_low_hz": 50000
+        }
+      ],
+      "235000": [
+        {
+          "median_coherence": 0.019,
+          "resonant_coherence_median": 0.0161,
+          "max_coherence": 0.1449,
+          "max_coherence_at_low_hz": 24062
+        },
+        {
+          "median_coherence": 0.0141,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0901,
+          "max_coherence_at_low_hz": 8438
+        }
+      ],
+      "240000": [
+        {
+          "median_coherence": 0.0179,
+          "resonant_coherence_median": 0.0266,
+          "max_coherence": 0.1741,
+          "max_coherence_at_low_hz": 33125
+        },
+        {
+          "median_coherence": 0.0143,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.1678,
+          "max_coherence_at_low_hz": 55938
+        }
+      ],
+      "245000": [
+        {
+          "median_coherence": 0.0181,
+          "resonant_coherence_median": 0.0209,
+          "max_coherence": 0.0978,
+          "max_coherence_at_low_hz": 11875
+        },
+        {
+          "median_coherence": 0.0193,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.0871,
+          "max_coherence_at_low_hz": 42188
+        }
+      ],
+      "250000": [
+        {
+          "median_coherence": 0.0152,
+          "resonant_coherence_median": 0.0135,
+          "max_coherence": 0.1156,
+          "max_coherence_at_low_hz": 36250
+        },
+        {
+          "median_coherence": 0.0155,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.1266,
+          "max_coherence_at_low_hz": 5625
+        }
+      ],
+      "255000": [
+        {
+          "median_coherence": 0.0169,
+          "resonant_coherence_median": 0.0162,
+          "max_coherence": 0.1034,
+          "max_coherence_at_low_hz": 30625
+        },
+        {
+          "median_coherence": 0.0156,
+          "resonant_coherence_median": null,
+          "max_coherence": 0.1525,
+          "max_coherence_at_low_hz": 22812
+        }
+      ]
+    },
+    "mirrored_206k8_band": {
+      "1536_230000": {
+        "pooled_coherence": 0.0026826971759472238,
+        "phase_scramble_p": 0.2599480103979204
+      },
+      "1536_235000": {
+        "pooled_coherence": 0.001132246340980061,
+        "phase_scramble_p": 0.6472705458908218
+      },
+      "1536_240000": {
+        "pooled_coherence": 0.00640620542670808,
+        "phase_scramble_p": 0.10297940411917617
+      },
+      "1536_245000": {
+        "pooled_coherence": 0.004680936644515805,
+        "phase_scramble_p": 0.11037792441511697
+      },
+      "1536_250000": {
+        "pooled_coherence": 0.000132827742777716,
+        "phase_scramble_p": 0.9490101979604079
+      },
+      "3072_230000": {
+        "pooled_coherence": 0.002274872329585622,
+        "phase_scramble_p": 0.372125574885023
+      },
+      "3072_235000": {
+        "pooled_coherence": 0.0006192819786612627,
+        "phase_scramble_p": 0.7914417116576684
+      },
+      "3072_240000": {
+        "pooled_coherence": 0.01826475321139254,
+        "phase_scramble_p": 0.003999200159968006
+      },
+      "3072_245000": {
+        "pooled_coherence": 0.00403279114958804,
+        "phase_scramble_p": 0.21415716856628675
+      },
+      "3072_250000": {
+        "pooled_coherence": 6.152490957774678e-05,
+        "phase_scramble_p": 0.9812037592481504
+      },
+      "6144_230000": {
+        "pooled_coherence": 0.0008218528551366452,
+        "phase_scramble_p": 0.7636472705458909
+      },
+      "6144_235000": {
+        "pooled_coherence": 0.0019073945809708589,
+        "phase_scramble_p": 0.5392921415716857
+      },
+      "6144_240000": {
+        "pooled_coherence": 0.02129242742760861,
+        "phase_scramble_p": 0.004999000199960008
+      },
+      "6144_245000": {
+        "pooled_coherence": 0.0061491192100751775,
+        "phase_scramble_p": 0.1921615676864627
+      },
+      "6144_250000": {
+        "pooled_coherence": 0.0014946062644928585,
+        "phase_scramble_p": 0.6534693061387723
+      }
+    }
+  }
+}

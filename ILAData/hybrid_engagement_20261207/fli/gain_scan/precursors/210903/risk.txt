@@ -1,0 +1,5 @@
+0 0.25 6700 future slip probability 0.041 direction match amongst future slips 0.897
+0.25 0.5 4415 future slip probability 0.126 direction match amongst future slips 0.995
+0.5 0.75 2102 future slip probability 0.282 direction match amongst future slips 0.998
+0.75 2.5 1051 future slip probability 0.433 direction match amongst future slips 1.0
+0 2.5 14268 future slip probability 0.131 direction match amongst future slips 0.983

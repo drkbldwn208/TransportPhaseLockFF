@@ -1,0 +1,23 @@
+label,window,n_windows,lo_hz,hi_hz,phase_rms_rad
+P only,longest one-turn span,1,0,10000.0,0.6212544428009388
+P only,longest one-turn span,1,10000.0,100000.0,0.4416969655982246
+P only,longest one-turn span,1,100000.0,200000.0,0.4486163537674058
+P only,longest one-turn span,1,200000.0,300000.0,0.43108930226439623
+P only,longest one-turn span,1,300000.0,1000000.0,0.28168929075168897
+P only,longest one-turn span,1,1000000.0,30720000.0,0.10340034250083767
+P only,"all 100us windows <one turn, Hann",280,10000.0,100000.0,0.3887159127861756
+P only,"all 100us windows <one turn, Hann",280,100000.0,200000.0,0.41597772101948655
+P only,"all 100us windows <one turn, Hann",280,200000.0,300000.0,0.48026352240191145
+P only,"all 100us windows <one turn, Hann",280,300000.0,1000000.0,0.2866835799261122
+P only,"all 100us windows <one turn, Hann",280,1000000.0,30720000.0,0.08754084638693992
+FLI 9 + gain increase,longest one-turn span,1,0,10000.0,0.2604616652668586
+FLI 9 + gain increase,longest one-turn span,1,10000.0,100000.0,0.5241588215449021
+FLI 9 + gain increase,longest one-turn span,1,100000.0,200000.0,0.4113827408210786
+FLI 9 + gain increase,longest one-turn span,1,200000.0,300000.0,0.25915189094530305
+FLI 9 + gain increase,longest one-turn span,1,300000.0,1000000.0,0.25658125840186646
+FLI 9 + gain increase,longest one-turn span,1,1000000.0,30720000.0,0.08641446256950241
+FLI 9 + gain increase,"all 100us windows <one turn, Hann",676,10000.0,100000.0,0.541310507200191
+FLI 9 + gain increase,"all 100us windows <one turn, Hann",676,100000.0,200000.0,0.4669602611799356
+FLI 9 + gain increase,"all 100us windows <one turn, Hann",676,200000.0,300000.0,0.25396083584464646
+FLI 9 + gain increase,"all 100us windows <one turn, Hann",676,300000.0,1000000.0,0.26552460371324504
+FLI 9 + gain increase,"all 100us windows <one turn, Hann",676,1000000.0,30720000.0,0.08709939208332164

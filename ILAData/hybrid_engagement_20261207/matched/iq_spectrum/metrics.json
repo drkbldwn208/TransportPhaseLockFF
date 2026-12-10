@@ -1,0 +1,280 @@
+{
+  "Matched": {
+    "file": "ScopeCaptureMatchedSettings_ch0_D2_20261207_202558_104297.npz",
+    "native_sample_rate_hz": 61440000.0,
+    "duration_s": 0.13653331705729166,
+    "mean_amplitude_counts": 778.3707440206873,
+    "amplitude_percentiles_1_99_counts": [
+      680.4681799316406,
+      876.3264050292968
+    ],
+    "amplitude_min_counts": 570.1365966796875,
+    "max_absolute_phase_step_rad": 0.432783305644989,
+    "signed_IplusjQ_frequency_mean_hz": -3437.428533955635,
+    "fractional_amplitude_rms": 0.0540897366435926,
+    "coherent_power_fraction_at_reference": 0.10315345363948403,
+    "welch_spacing_hz": 58.59375,
+    "welch_enbw_hz": 87.890625,
+    "bands": [
+      {
+        "range_hz": [
+          1000,
+          2000
+        ],
+        "frequency_rms_hz": 24775.303116838953,
+        "phase_rms_rad": 23.062634036866044,
+        "fractional_amplitude_rms": 0.0005373703089809444
+      },
+      {
+        "range_hz": [
+          1000,
+          10000
+        ],
+        "frequency_rms_hz": 41465.41763174465,
+        "phase_rms_rad": 23.66394539849029,
+        "fractional_amplitude_rms": 0.0014141164680754367
+      },
+      {
+        "range_hz": [
+          10000.0,
+          100000.0
+        ],
+        "frequency_rms_hz": 61535.60516583062,
+        "phase_rms_rad": 2.978424935900759,
+        "fractional_amplitude_rms": 0.0033930209077772445
+      },
+      {
+        "range_hz": [
+          100000.0,
+          200000.0
+        ],
+        "frequency_rms_hz": 68494.79451023997,
+        "phase_rms_rad": 0.45673776994668336,
+        "fractional_amplitude_rms": 0.0034640313292268487
+      },
+      {
+        "range_hz": [
+          200000.0,
+          300000.0
+        ],
+        "frequency_rms_hz": 86392.74329334611,
+        "phase_rms_rad": 0.3865495780850361,
+        "fractional_amplitude_rms": 0.003421615603792328
+      },
+      {
+        "range_hz": [
+          300000.0,
+          400000.0
+        ],
+        "frequency_rms_hz": 75893.9535635086,
+        "phase_rms_rad": 0.21716459904175917,
+        "fractional_amplitude_rms": 0.0033807244058654115
+      },
+      {
+        "range_hz": [
+          400000.0,
+          1000000.0
+        ],
+        "frequency_rms_hz": 80445.66683482709,
+        "phase_rms_rad": 0.15462252558307701,
+        "fractional_amplitude_rms": 0.00814865990854319
+      }
+    ],
+    "features": [
+      {
+        "search_hz": [
+          330,
+          365
+        ],
+        "peak_fm_bin_hz": 351.5625,
+        "FM_above_local_median_db": 22.098543643951416,
+        "AM_above_local_median_db": 3.2571256160736084,
+        "AM_FM_coherence": 0.04322676360607147
+      },
+      {
+        "search_hz": [
+          1000,
+          1100
+        ],
+        "peak_fm_bin_hz": 1054.6875,
+        "FM_above_local_median_db": 23.61382484436035,
+        "AM_above_local_median_db": -3.673296570777893,
+        "AM_FM_coherence": 0.04517234116792679
+      },
+      {
+        "search_hz": [
+          1200,
+          1900
+        ],
+        "peak_fm_bin_hz": 1699.21875,
+        "FM_above_local_median_db": 1.7738328874111176,
+        "AM_above_local_median_db": 1.144397035241127,
+        "AM_FM_coherence": 0.21480590105056763
+      },
+      {
+        "search_hz": [
+          200000.0,
+          213000.0
+        ],
+        "peak_fm_bin_hz": 206835.9375,
+        "FM_above_local_median_db": 15.257812738418579,
+        "AM_above_local_median_db": 1.28250852227211,
+        "AM_FM_coherence": 0.12272293120622635
+      },
+      {
+        "search_hz": [
+          248000.0,
+          251000.0
+        ],
+        "peak_fm_bin_hz": 250019.53125,
+        "FM_above_local_median_db": 16.60062074661255,
+        "AM_above_local_median_db": 1.4114175736904144,
+        "AM_FM_coherence": 0.09510829299688339
+      }
+    ],
+    "spectrogram_peak_check": {
+      "band_hz": [
+        199000,
+        215000
+      ],
+      "window_ms": 4.266666666666667,
+      "windows": 31,
+      "min_peak_hz": 205546.875,
+      "max_peak_hz": 207656.25
+    }
+  },
+  "Frequency only": {
+    "file": "FreqLockOnly_ch0_D5_20261206_234633_861003.npz",
+    "native_sample_rate_hz": 7680000.0,
+    "duration_s": 1.0922665364583333,
+    "mean_amplitude_counts": 603.3941443911838,
+    "amplitude_percentiles_1_99_counts": [
+      551.8361853027344,
+      653.3048095703125
+    ],
+    "amplitude_min_counts": 500.72650146484375,
+    "max_absolute_phase_step_rad": 0.8621235489845276,
+    "signed_IplusjQ_frequency_mean_hz": 6186.142642208297,
+    "fractional_amplitude_rms": 0.038449438613639225,
+    "coherent_power_fraction_at_reference": 1.0942419090502806e-05,
+    "welch_spacing_hz": 58.59375,
+    "welch_enbw_hz": 87.890625,
+    "bands": [
+      {
+        "range_hz": [
+          1000,
+          2000
+        ],
+        "frequency_rms_hz": 61105.25371234457,
+        "phase_rms_rad": 57.287115127183746,
+        "fractional_amplitude_rms": 0.0006619670788302869
+      },
+      {
+        "range_hz": [
+          1000,
+          10000
+        ],
+        "frequency_rms_hz": 76783.5065297229,
+        "phase_rms_rad": 57.51916463071237,
+        "fractional_amplitude_rms": 0.0016060331792530067
+      },
+      {
+        "range_hz": [
+          10000.0,
+          100000.0
+        ],
+        "frequency_rms_hz": 69619.8247627786,
+        "phase_rms_rad": 2.5482301232522846,
+        "fractional_amplitude_rms": 0.004806341073480825
+      },
+      {
+        "range_hz": [
+          100000.0,
+          200000.0
+        ],
+        "frequency_rms_hz": 32096.509740157107,
+        "phase_rms_rad": 0.2299183652105105,
+        "fractional_amplitude_rms": 0.004691698930912037
+      },
+      {
+        "range_hz": [
+          200000.0,
+          300000.0
+        ],
+        "frequency_rms_hz": 37708.47364154375,
+        "phase_rms_rad": 0.1513354561024935,
+        "fractional_amplitude_rms": 0.004423138060223768
+      },
+      {
+        "range_hz": [
+          300000.0,
+          400000.0
+        ],
+        "frequency_rms_hz": 48499.69152608087,
+        "phase_rms_rad": 0.1382874257722601,
+        "fractional_amplitude_rms": 0.004281238720328977
+      },
+      {
+        "range_hz": [
+          400000.0,
+          1000000.0
+        ],
+        "frequency_rms_hz": 65750.13783255515,
+        "phase_rms_rad": 0.11915653391717945,
+        "fractional_amplitude_rms": 0.0102898472940614
+      }
+    ],
+    "features": [
+      {
+        "search_hz": [
+          330,
+          365
+        ],
+        "peak_fm_bin_hz": 351.5625,
+        "FM_above_local_median_db": 24.806129932403564,
+        "AM_above_local_median_db": 2.483218163251877,
+        "AM_FM_coherence": 0.2646351754665375
+      },
+      {
+        "search_hz": [
+          1000,
+          1100
+        ],
+        "peak_fm_bin_hz": 1054.6875,
+        "FM_above_local_median_db": 27.05406427383423,
+        "AM_above_local_median_db": 5.154872536659241,
+        "AM_FM_coherence": 0.3426230251789093
+      },
+      {
+        "search_hz": [
+          1200,
+          1900
+        ],
+        "peak_fm_bin_hz": 1523.4375,
+        "FM_above_local_median_db": 9.843387603759766,
+        "AM_above_local_median_db": 1.574215143918991,
+        "AM_FM_coherence": 0.0007820184691809118
+      },
+      {
+        "search_hz": [
+          200000.0,
+          213000.0
+        ],
+        "peak_fm_bin_hz": 200332.03125,
+        "FM_above_local_median_db": 1.764095425605774,
+        "AM_above_local_median_db": 0.4386158660054207,
+        "AM_FM_coherence": 0.005191762465983629
+      },
+      {
+        "search_hz": [
+          248000.0,
+          251000.0
+        ],
+        "peak_fm_bin_hz": 250019.53125,
+        "FM_above_local_median_db": 13.861796855926514,
+        "AM_above_local_median_db": -0.16425704583525658,
+        "AM_FM_coherence": 0.019296256825327873
+      }
+    ]
+  }
+}

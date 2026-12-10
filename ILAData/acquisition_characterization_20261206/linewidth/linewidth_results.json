@@ -1,0 +1,1277 @@
+[
+  {
+    "label": "frequency_lock_234303",
+    "file": "/home/levlabcukomen/Downloads/Unconfirmed 352775.crdownload",
+    "sha256": "ac88fa3d01d3b21d3d972f2241a89131bbfd94fde2199620ac718dc3f178931a",
+    "archive_crc_verified": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-06T23:43:03.155357+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 2147483410,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 8388607,
+      "decimation_log2": 5,
+      "sample_rate_hz": 7680000.0,
+      "duration_s": 1.0922665364583333,
+      "dma_bytes": 67108856,
+      "dma_bytes_per_s": 61440000.0
+    },
+    "notes": "MatisseGain71, freq lock gain 0.5, FALC off",
+    "duration_s": 1.0922665364583333,
+    "center_hz": 7116.795318640606,
+    "amplitude_percentiles": [
+      0,
+      0.1,
+      1,
+      50,
+      99
+    ],
+    "amplitude_counts": [
+      493.95404052734375,
+      534.192423461914,
+      547.9282873535157,
+      595.1926879882812,
+      645.0225219726562
+    ],
+    "below_10percent_median_amplitude_fraction": 0.0,
+    "large_recentered_phase_step_fraction": 0.0,
+    "field_spectrum_widths": {
+      "main_peak_fwhm_hz": 558582.3475625266,
+      "outer_half_height_span_hz": 558515.625,
+      "central_50_percent_width_hz": 334173.594201679,
+      "central_90_percent_width_hz": 870292.3600658466,
+      "spectral_median_hz": 9080.306946754508,
+      "peak_hz": 35507.8125,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "phase_only_spectrum_widths": {
+      "main_peak_fwhm_hz": 560151.4030359363,
+      "outer_half_height_span_hz": 560039.0625,
+      "central_50_percent_width_hz": 335158.5492772142,
+      "central_90_percent_width_hz": 872483.8938552083,
+      "spectral_median_hz": 9970.35778698117,
+      "peak_hz": 35507.8125,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "monitor_boxcar_deembedded_widths": {
+      "main_peak_fwhm_hz": 560430.859383669,
+      "outer_half_height_span_hz": 560273.4375,
+      "central_50_percent_width_hz": 336088.1961723906,
+      "central_90_percent_width_hz": 878099.2135981887,
+      "spectral_median_hz": 9059.226400874551,
+      "peak_hz": 35625.0,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "common_250ms_widths": [
+      {
+        "main_peak_fwhm_hz": 550169.2798104736,
+        "outer_half_height_span_hz": 549960.9375,
+        "central_50_percent_width_hz": 333580.6572373442,
+        "central_90_percent_width_hz": 869336.8250492794,
+        "spectral_median_hz": 7783.058707294201,
+        "peak_hz": 7500.0,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 544729.5182174066,
+        "outer_half_height_span_hz": 544570.3125,
+        "central_50_percent_width_hz": 335139.83352254,
+        "central_90_percent_width_hz": 874815.642580899,
+        "spectral_median_hz": 7762.577421193401,
+        "peak_hz": 30585.9375,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 544211.7876145835,
+        "outer_half_height_span_hz": 544101.5625,
+        "central_50_percent_width_hz": 333401.0878023638,
+        "central_90_percent_width_hz": 869140.1772140001,
+        "spectral_median_hz": 11286.293523877603,
+        "peak_hz": 68320.3125,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 568045.3260107615,
+        "outer_half_height_span_hz": 567890.625,
+        "central_50_percent_width_hz": 335720.6284978637,
+        "central_90_percent_width_hz": 871590.4593442492,
+        "spectral_median_hz": 9986.119892949788,
+        "peak_hz": 7148.4375,
+        "smoothing_sigma_hz": 10000.0
+      }
+    ],
+    "frequency_1us_rms_hz": 257234.0016434779,
+    "frequency_10us_rms_hz": 240384.48838348716,
+    "frequency_10us_percentiles": [
+      0.5,
+      1,
+      5,
+      50,
+      95,
+      99,
+      99.5
+    ],
+    "frequency_10us_quantiles_hz": [
+      -701689.1287443351,
+      -616203.6908919826,
+      -403503.25206031464,
+      17184.050114680642,
+      384799.9021240485,
+      541952.6691788951,
+      598228.3316943236
+    ],
+    "band_rms_hz": {
+      "10_1000_Hz": 84393.86142037774,
+      "1000_10000_Hz": 207767.72366209302,
+      "3000_10000_Hz": 181986.31911247573,
+      "10000_100000_Hz": 104416.21298290705,
+      "100000_400000_Hz": 63443.61315570177
+    },
+    "frequency_psd_bin_hz": 14.6484375,
+    "spectrum_fft_duration_s": 0.008533333333333334,
+    "spectrum_bin_hz": 117.1875,
+    "interpretation": "Finite-record frequency-lock beat width; reference assumed narrow. No intrinsic Lorentzian linewidth or phase-lock claim."
+  },
+  {
+    "label": "frequency_lock_234521",
+    "file": "/home/levlabcukomen/Downloads/FreqLockOnly_ch0_D5_20261206_234521_965829.npz",
+    "sha256": "b302c92218baedb7e08c283a724801d49be61ad1ea7b144778d379d8746c15a6",
+    "archive_crc_verified": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-06T23:45:21.993030+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 2147483410,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 8388607,
+      "decimation_log2": 5,
+      "sample_rate_hz": 7680000.0,
+      "duration_s": 1.0922665364583333,
+      "dma_bytes": 67108856,
+      "dma_bytes_per_s": 61440000.0
+    },
+    "notes": "MatisseGain71, freq lock gain 0.5, FALC off",
+    "duration_s": 1.0922665364583333,
+    "center_hz": 6557.888145289124,
+    "amplitude_percentiles": [
+      0,
+      0.1,
+      1,
+      50,
+      99
+    ],
+    "amplitude_counts": [
+      284.3560485839844,
+      555.0929675292969,
+      570.1052355957031,
+      627.607177734375,
+      684.1621057128906
+    ],
+    "below_10percent_median_amplitude_fraction": 0.0,
+    "large_recentered_phase_step_fraction": 5.769730989868877e-05,
+    "field_spectrum_widths": {
+      "main_peak_fwhm_hz": 558269.7682766346,
+      "outer_half_height_span_hz": 558164.0625,
+      "central_50_percent_width_hz": 339421.3372714177,
+      "central_90_percent_width_hz": 873319.0572297571,
+      "spectral_median_hz": 9208.591290519653,
+      "peak_hz": 14765.625,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "phase_only_spectrum_widths": {
+      "main_peak_fwhm_hz": 559786.4279909364,
+      "outer_half_height_span_hz": 559687.5,
+      "central_50_percent_width_hz": 340474.5324561976,
+      "central_90_percent_width_hz": 875532.7774048792,
+      "spectral_median_hz": 9767.452629565254,
+      "peak_hz": 15117.1875,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "monitor_boxcar_deembedded_widths": {
+      "main_peak_fwhm_hz": 559850.741808549,
+      "outer_half_height_span_hz": 559804.6875,
+      "central_50_percent_width_hz": 341268.94612002466,
+      "central_90_percent_width_hz": 880979.8799591374,
+      "spectral_median_hz": 9181.523938139722,
+      "peak_hz": 14765.625,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "common_250ms_widths": [
+      {
+        "main_peak_fwhm_hz": 540848.3441316104,
+        "outer_half_height_span_hz": 540703.125,
+        "central_50_percent_width_hz": 338907.8004669031,
+        "central_90_percent_width_hz": 883505.8679467819,
+        "spectral_median_hz": 8730.06568038716,
+        "peak_hz": 11250.0,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 567065.6018500128,
+        "outer_half_height_span_hz": 566953.125,
+        "central_50_percent_width_hz": 340318.7305234415,
+        "central_90_percent_width_hz": 880184.2325453435,
+        "spectral_median_hz": 8330.721063320145,
+        "peak_hz": 14296.875,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 547595.4694264183,
+        "outer_half_height_span_hz": 547500.0,
+        "central_50_percent_width_hz": 339005.2544664316,
+        "central_90_percent_width_hz": 864113.8554023397,
+        "spectral_median_hz": 9400.088537969095,
+        "peak_hz": 38906.25,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 562008.4184736863,
+        "outer_half_height_span_hz": 561914.0625,
+        "central_50_percent_width_hz": 341139.58536993084,
+        "central_90_percent_width_hz": 868879.9237605545,
+        "spectral_median_hz": 9288.404234030371,
+        "peak_hz": 7500.0,
+        "smoothing_sigma_hz": 10000.0
+      }
+    ],
+    "frequency_1us_rms_hz": 259635.09819906362,
+    "frequency_10us_rms_hz": 242126.05118899108,
+    "frequency_10us_percentiles": [
+      0.5,
+      1,
+      5,
+      50,
+      95,
+      99,
+      99.5
+    ],
+    "frequency_10us_quantiles_hz": [
+      -694452.2797479485,
+      -614799.0312860163,
+      -404676.08334230346,
+      16586.115689635877,
+      384483.0370672563,
+      533807.9204825033,
+      589599.4114693074
+    ],
+    "band_rms_hz": {
+      "10_1000_Hz": 90731.41074861216,
+      "1000_10000_Hz": 205947.580015986,
+      "3000_10000_Hz": 182033.20012853792,
+      "10000_100000_Hz": 106245.7476958175,
+      "100000_400000_Hz": 65214.74301089703
+    },
+    "frequency_psd_bin_hz": 14.6484375,
+    "spectrum_fft_duration_s": 0.008533333333333334,
+    "spectrum_bin_hz": 117.1875,
+    "interpretation": "Finite-record frequency-lock beat width; reference assumed narrow. No intrinsic Lorentzian linewidth or phase-lock claim."
+  },
+  {
+    "label": "frequency_lock_234633",
+    "file": "/home/levlabcukomen/Downloads/FreqLockOnly_ch0_D5_20261206_234633_861003.npz",
+    "sha256": "5cbb6e01fb0e2a9660fb8abc71cf0189e7bcc66ca0c4a1862808d02eb968f0d0",
+    "archive_crc_verified": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-06T23:46:33.894013+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 2147483410,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 8388607,
+      "decimation_log2": 5,
+      "sample_rate_hz": 7680000.0,
+      "duration_s": 1.0922665364583333,
+      "dma_bytes": 67108856,
+      "dma_bytes_per_s": 61440000.0
+    },
+    "notes": "MatisseGain71, freq lock gain 0.5, FALC off",
+    "duration_s": 1.0922665364583333,
+    "center_hz": 6009.514124402002,
+    "amplitude_percentiles": [
+      0,
+      0.1,
+      1,
+      50,
+      99
+    ],
+    "amplitude_counts": [
+      500.72650146484375,
+      538.0451456298828,
+      551.8361853027344,
+      603.9981079101562,
+      653.3048095703125
+    ],
+    "below_10percent_median_amplitude_fraction": 0.0,
+    "large_recentered_phase_step_fraction": 0.0,
+    "field_spectrum_widths": {
+      "main_peak_fwhm_hz": 347918.80746205687,
+      "outer_half_height_span_hz": 347812.5,
+      "central_50_percent_width_hz": 205607.34289241402,
+      "central_90_percent_width_hz": 531799.095946207,
+      "spectral_median_hz": 2440.107416622555,
+      "peak_hz": 14765.625,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "phase_only_spectrum_widths": {
+      "main_peak_fwhm_hz": 348084.73112150223,
+      "outer_half_height_span_hz": 347929.6875,
+      "central_50_percent_width_hz": 205584.386251122,
+      "central_90_percent_width_hz": 531511.3096290863,
+      "spectral_median_hz": 2623.3863245894695,
+      "peak_hz": 15703.125,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "monitor_boxcar_deembedded_widths": {
+      "main_peak_fwhm_hz": 348296.94590455247,
+      "outer_half_height_span_hz": 348281.25,
+      "central_50_percent_width_hz": 206267.96210922525,
+      "central_90_percent_width_hz": 535314.1515654225,
+      "spectral_median_hz": 2450.6263546699874,
+      "peak_hz": 14882.8125,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "common_250ms_widths": [
+      {
+        "main_peak_fwhm_hz": 349542.725427635,
+        "outer_half_height_span_hz": 349453.125,
+        "central_50_percent_width_hz": 206323.41500484163,
+        "central_90_percent_width_hz": 526995.434649977,
+        "spectral_median_hz": 3565.4309326077205,
+        "peak_hz": 36562.5,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 341578.38447902247,
+        "outer_half_height_span_hz": 341484.375,
+        "central_50_percent_width_hz": 205475.89890406924,
+        "central_90_percent_width_hz": 531236.7355407025,
+        "spectral_median_hz": 3974.8310965809055,
+        "peak_hz": 11718.75,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 354412.6106257469,
+        "outer_half_height_span_hz": 354257.8125,
+        "central_50_percent_width_hz": 209825.97235005038,
+        "central_90_percent_width_hz": 545998.2673407015,
+        "spectral_median_hz": 1815.9583372281581,
+        "peak_hz": 13359.375,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 347232.03414060303,
+        "outer_half_height_span_hz": 347109.375,
+        "central_50_percent_width_hz": 205824.83209437435,
+        "central_90_percent_width_hz": 534487.8949923507,
+        "spectral_median_hz": 1223.5760514205556,
+        "peak_hz": -10781.25,
+        "smoothing_sigma_hz": 10000.0
+      }
+    ],
+    "frequency_1us_rms_hz": 156617.24238043695,
+    "frequency_10us_rms_hz": 133486.29714189883,
+    "frequency_10us_percentiles": [
+      0.5,
+      1,
+      5,
+      50,
+      95,
+      99,
+      99.5
+    ],
+    "frequency_10us_quantiles_hz": [
+      -346030.69270412147,
+      -312594.1229406438,
+      -218361.85734699594,
+      8541.218726135901,
+      221204.96907739877,
+      301839.8256624076,
+      331432.1623302649
+    ],
+    "band_rms_hz": {
+      "10_1000_Hz": 86638.41237455548,
+      "1000_10000_Hz": 85442.52957213696,
+      "3000_10000_Hz": 46405.84493889885,
+      "10000_100000_Hz": 69482.13413625094,
+      "100000_400000_Hz": 61892.443414691494
+    },
+    "frequency_psd_bin_hz": 14.6484375,
+    "spectrum_fft_duration_s": 0.008533333333333334,
+    "spectrum_bin_hz": 117.1875,
+    "interpretation": "Finite-record frequency-lock beat width; reference assumed narrow. No intrinsic Lorentzian linewidth or phase-lock claim."
+  },
+  {
+    "label": "free_D4",
+    "file": "/home/levlabcukomen/Downloads/Unconfirmed 348718.crdownload",
+    "sha256": "e8c86272a1e54ead0e950c935b38e1090e817edf52164871c7b8521b4602d16e",
+    "archive_crc_verified": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-06T23:52:28.736946+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 2147483410,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          15
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          15
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 8388607,
+      "decimation_log2": 4,
+      "sample_rate_hz": 15360000.0,
+      "duration_s": 0.5461332682291666,
+      "dma_bytes": 67108856,
+      "dma_bytes_per_s": 122880000.0
+    },
+    "notes": "Matisse piezo lock off, FALC off, free running",
+    "duration_s": 0.5461332682291666,
+    "center_hz": 1612589.5333935975,
+    "amplitude_percentiles": [
+      0,
+      0.1,
+      1,
+      50,
+      99
+    ],
+    "amplitude_counts": [
+      0.016105880960822105,
+      1.126904010772705,
+      3.5899202823638916,
+      29.853174209594727,
+      77.79096847534178
+    ],
+    "below_10percent_median_amplitude_fraction": 0.006970644828158,
+    "large_recentered_phase_step_fraction": 0.1316526250011027,
+    "field_spectrum_widths": {
+      "main_peak_fwhm_hz": 1647521.311393881,
+      "outer_half_height_span_hz": 2546953.125,
+      "central_50_percent_width_hz": 4768475.543095367,
+      "central_90_percent_width_hz": 13182264.369033925,
+      "spectral_median_hz": 64972.9116964376,
+      "peak_hz": 338789.0625,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "phase_only_spectrum_widths": {
+      "main_peak_fwhm_hz": 1807073.1864991102,
+      "outer_half_height_span_hz": 2543085.9375,
+      "central_50_percent_width_hz": 5580770.551259503,
+      "central_90_percent_width_hz": 13373001.405313585,
+      "spectral_median_hz": -27212.990180241333,
+      "peak_hz": 117.1875,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "monitor_boxcar_deembedded_widths": {
+      "main_peak_fwhm_hz": 1634535.7283342327,
+      "outer_half_height_span_hz": 9304570.3125,
+      "central_50_percent_width_hz": 6836192.195368078,
+      "central_90_percent_width_hz": 14020121.56756781,
+      "spectral_median_hz": 612731.3485499935,
+      "peak_hz": 338906.25,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "common_250ms_widths": [
+      {
+        "main_peak_fwhm_hz": 1573404.562574382,
+        "outer_half_height_span_hz": 2561953.125,
+        "central_50_percent_width_hz": 4962289.698742237,
+        "central_90_percent_width_hz": 13219627.823019302,
+        "spectral_median_hz": 29164.879752749,
+        "peak_hz": 398789.0625,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 1500234.63750671,
+        "outer_half_height_span_hz": 2475234.375,
+        "central_50_percent_width_hz": 4581726.016475117,
+        "central_90_percent_width_hz": 13149518.239659294,
+        "spectral_median_hz": 83543.3785320716,
+        "peak_hz": 333164.0625,
+        "smoothing_sigma_hz": 10000.0
+      }
+    ],
+    "frequency_1us_rms_hz": 927176.8738323735,
+    "frequency_10us_rms_hz": 392698.1854326908,
+    "frequency_10us_percentiles": [
+      0.5,
+      1,
+      5,
+      50,
+      95,
+      99,
+      99.5
+    ],
+    "frequency_10us_quantiles_hz": [
+      588344.4450495262,
+      713502.478531409,
+      971723.0319303798,
+      1532741.8381248754,
+      2194859.5403916985,
+      2692623.4511439116,
+      2899742.33568127
+    ],
+    "band_rms_hz": {
+      "10_1000_Hz": 260198.42540375987,
+      "1000_10000_Hz": 145793.3297072528,
+      "3000_10000_Hz": 107225.83719733256,
+      "10000_100000_Hz": 381649.53767747147,
+      "100000_400000_Hz": 697925.7873516484
+    },
+    "frequency_psd_bin_hz": 14.6484375,
+    "spectrum_fft_duration_s": 0.008533333333333334,
+    "spectrum_bin_hz": 117.1875,
+    "interpretation": "Exclude from actuator/linewidth claims: strong aliasing, monitor averaging loss, and deep fades."
+  },
+  {
+    "label": "free_D3",
+    "file": "/home/levlabcukomen/Downloads/FreeRunning_ch0_D3_20261206_235410_605645.npz",
+    "sha256": "7a3077eacb457c59ad2b5970b75302721c05338f632e726ce4b7dccd215567c3",
+    "archive_crc_verified": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-06T23:54:10.630885+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 2147483410,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          15
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          15
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 8388607,
+      "decimation_log2": 3,
+      "sample_rate_hz": 30720000.0,
+      "duration_s": 0.2730666341145833,
+      "dma_bytes": 67108856,
+      "dma_bytes_per_s": 245760000.0
+    },
+    "notes": "Matisse piezo lock off, FALC off, free running",
+    "duration_s": 0.2730666341145833,
+    "center_hz": 11163419.889792437,
+    "amplitude_percentiles": [
+      0,
+      0.1,
+      1,
+      50,
+      99
+    ],
+    "amplitude_counts": [
+      0.14704321324825287,
+      17.81557869338989,
+      37.379711608886716,
+      104.37147521972656,
+      173.16350219726553
+    ],
+    "below_10percent_median_amplitude_fraction": 0.00028193000339627307,
+    "large_recentered_phase_step_fraction": 0.00016021732335503658,
+    "field_spectrum_widths": {
+      "main_peak_fwhm_hz": 1610967.484580104,
+      "outer_half_height_span_hz": 1666289.0625,
+      "central_50_percent_width_hz": 1210585.8659792435,
+      "central_90_percent_width_hz": 11221655.766171046,
+      "spectral_median_hz": 22456.78247179977,
+      "peak_hz": 37265.625,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "phase_only_spectrum_widths": {
+      "main_peak_fwhm_hz": 1621569.8305632677,
+      "outer_half_height_span_hz": 1621406.25,
+      "central_50_percent_width_hz": 1135423.4558513816,
+      "central_90_percent_width_hz": 3637208.7722376203,
+      "spectral_median_hz": 3292.4502679367083,
+      "peak_hz": 37734.375,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "monitor_boxcar_deembedded_widths": {
+      "main_peak_fwhm_hz": 1640894.2716456992,
+      "outer_half_height_span_hz": 1640859.375,
+      "central_50_percent_width_hz": 4893594.0780156795,
+      "central_90_percent_width_hz": 16025316.13129828,
+      "spectral_median_hz": 389610.05998723896,
+      "peak_hz": 38789.0625,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "common_250ms_widths": [
+      {
+        "main_peak_fwhm_hz": 1580236.77697866,
+        "outer_half_height_span_hz": 1633828.125,
+        "central_50_percent_width_hz": 1178959.8761244365,
+        "central_90_percent_width_hz": 11150999.385305595,
+        "spectral_median_hz": 31153.50697471771,
+        "peak_hz": 24960.9375,
+        "smoothing_sigma_hz": 10000.0
+      }
+    ],
+    "frequency_1us_rms_hz": 752958.7492222181,
+    "frequency_10us_rms_hz": 744897.5759099993,
+    "frequency_10us_percentiles": [
+      0.5,
+      1,
+      5,
+      50,
+      95,
+      99,
+      99.5
+    ],
+    "frequency_10us_quantiles_hz": [
+      9237525.698288027,
+      9380478.404038846,
+      9941822.672519404,
+      11161682.982900493,
+      12413010.821474995,
+      12816993.684327804,
+      12942771.959447492
+    ],
+    "band_rms_hz": {
+      "10_1000_Hz": 686026.0303490747,
+      "1000_10000_Hz": 168022.36890657814,
+      "3000_10000_Hz": 32581.46522685555,
+      "10000_100000_Hz": 73308.06340874582,
+      "100000_400000_Hz": 86005.45539034867
+    },
+    "frequency_psd_bin_hz": 14.6484375,
+    "spectrum_fft_duration_s": 0.008533333333333334,
+    "spectrum_bin_hz": 117.1875,
+    "interpretation": "Approximate main-peak width is usable; weak signal and a broad pedestal prevent interpreting the 90-percent occupied bandwidth as laser linewidth. Full-span boxcar deembedding is ambiguous after recentering; use only its main-peak FWHM as a local robustness check. Frequency-noise PSD includes detector noise. Independent 3 MHz complex filtering changes 10 us frequency RMS by less than 0.1 percent."
+  },
+  {
+    "label": "unlabelled",
+    "file": "/home/levlabcukomen/Downloads/capture_ch0_20261206_233919_224284.npz",
+    "sha256": "28d1468709c98278365364d703467a1d32bf12accb8c5198182a291c179382dd",
+    "archive_crc_verified": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-06T23:39:19.246508+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 1966080018,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          0,
+          8
+        ],
+        "iir_feed": [
+          0,
+          0
+        ],
+        "iir_pole": [
+          0,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          0,
+          8
+        ],
+        "iir_feed": [
+          0,
+          0
+        ],
+        "iir_pole": [
+          0,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 7680000,
+      "decimation_log2": 5,
+      "sample_rate_hz": 7680000.0,
+      "duration_s": 1.0,
+      "dma_bytes": 61440000,
+      "dma_bytes_per_s": 61440000.0
+    },
+    "notes": "Enter FALC gain/filters, compensation settings, FPGA gain, physical beat/LO frequencies.",
+    "duration_s": 1.0,
+    "center_hz": 7233.325034879841,
+    "amplitude_percentiles": [
+      0,
+      0.1,
+      1,
+      50,
+      99
+    ],
+    "amplitude_counts": [
+      375.2556457519531,
+      579.9326781616211,
+      594.9575799560547,
+      648.2452392578125,
+      693.5719610595703
+    ],
+    "below_10percent_median_amplitude_fraction": 0.0,
+    "large_recentered_phase_step_fraction": 8.463542768690464e-06,
+    "field_spectrum_widths": {
+      "main_peak_fwhm_hz": 574030.8746880658,
+      "outer_half_height_span_hz": 573867.1875,
+      "central_50_percent_width_hz": 347291.536379277,
+      "central_90_percent_width_hz": 906915.0265183403,
+      "spectral_median_hz": 3565.741763095477,
+      "peak_hz": -15351.5625,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "phase_only_spectrum_widths": {
+      "main_peak_fwhm_hz": 575795.1563312775,
+      "outer_half_height_span_hz": 575625.0,
+      "central_50_percent_width_hz": 348462.3958555567,
+      "central_90_percent_width_hz": 910134.84843064,
+      "spectral_median_hz": 4013.631331985925,
+      "peak_hz": -15468.75,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "monitor_boxcar_deembedded_widths": {
+      "main_peak_fwhm_hz": 575824.2140705023,
+      "outer_half_height_span_hz": 575742.1875,
+      "central_50_percent_width_hz": 349324.7381117843,
+      "central_90_percent_width_hz": 915631.3895880752,
+      "spectral_median_hz": 3589.5649359044864,
+      "peak_hz": -15351.5625,
+      "smoothing_sigma_hz": 10000.0
+    },
+    "common_250ms_widths": [
+      {
+        "main_peak_fwhm_hz": 580736.6070126819,
+        "outer_half_height_span_hz": 580664.0625,
+        "central_50_percent_width_hz": 352934.6078639001,
+        "central_90_percent_width_hz": 914581.9030988328,
+        "spectral_median_hz": 2617.0503680139045,
+        "peak_hz": -15585.9375,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 565311.5799133612,
+        "outer_half_height_span_hz": 565195.3125,
+        "central_50_percent_width_hz": 344432.220271945,
+        "central_90_percent_width_hz": 904225.991891385,
+        "spectral_median_hz": 5390.728746509794,
+        "peak_hz": 55546.875,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 570012.4523764316,
+        "outer_half_height_span_hz": 569882.8125,
+        "central_50_percent_width_hz": 345214.719029011,
+        "central_90_percent_width_hz": 899172.9181893767,
+        "spectral_median_hz": 4325.831623661081,
+        "peak_hz": 16757.8125,
+        "smoothing_sigma_hz": 10000.0
+      },
+      {
+        "main_peak_fwhm_hz": 560068.311741367,
+        "outer_half_height_span_hz": 559921.875,
+        "central_50_percent_width_hz": 346597.3216277523,
+        "central_90_percent_width_hz": 908639.274627275,
+        "spectral_median_hz": 1878.4428043218697,
+        "peak_hz": -16289.0625,
+        "smoothing_sigma_hz": 10000.0
+      }
+    ],
+    "frequency_1us_rms_hz": 268928.96687716263,
+    "frequency_10us_rms_hz": 234822.81285184855,
+    "frequency_10us_percentiles": [
+      0.5,
+      1,
+      5,
+      50,
+      95,
+      99,
+      99.5
+    ],
+    "frequency_10us_quantiles_hz": [
+      -660552.0683602589,
+      -582856.8236752506,
+      -382889.2031742261,
+      12866.740301069052,
+      380371.56436853454,
+      540175.4646460622,
+      601097.4092728671
+    ],
+    "band_rms_hz": {
+      "10_1000_Hz": 44184.41147920887,
+      "1000_10000_Hz": 185086.97073761938,
+      "3000_10000_Hz": 179406.31884003142,
+      "10000_100000_Hz": 174088.03704298218,
+      "100000_400000_Hz": 67959.62022294822
+    },
+    "frequency_psd_bin_hz": 14.6484375,
+    "spectrum_fft_duration_s": 0.008533333333333334,
+    "spectrum_bin_hz": 117.1875,
+    "interpretation": "Operating state not supplied; no free/locked attribution."
+  }
+]

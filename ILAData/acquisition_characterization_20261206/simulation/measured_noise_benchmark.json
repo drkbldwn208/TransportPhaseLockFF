@@ -1,0 +1,541 @@
+{
+  "requested_integration_band_hz": [
+    20.0,
+    400000.0
+  ],
+  "actual_selected_bin_centres_hz": [
+    29.296875,
+    399990.234375
+  ],
+  "psd_frequency_bin_spacing_hz": 14.6484375,
+  "integration": "trapezoidal integration over available PSD bins; boundaries not extrapolated",
+  "limitations": [
+    "Optimistic ideal linear sensitivity; no amplifier pole, pure delay or voltage/slew limit",
+    "No nonlinear acquisition or probability of maintaining lock is calculated",
+    "Residual RMS >=1 rad is not self-consistent with the small-phase mixer model",
+    "Frequency-lock spectra are treated as external disturbances; existing loop interactions are omitted",
+    "Input PSD includes reference and measurement noise; weak free-running D3 I/Q raises measurement noise",
+    "Only the specified frequency band is included; no DC drift or noise above400kHz",
+    "The PI value F is its P coefficient scale, not its exact unity-gain frequency"
+  ],
+  "values": [
+    {
+      "record": "free_D3",
+      "F_hz": 50000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 198.45507592925586,
+      "phase_rms_rad": 14.087408417777056
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 50000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 29.896104273237025,
+      "phase_rms_rad": 5.467733010420043
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 50000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 3.6362869829512983,
+      "phase_rms_rad": 1.9069050796909892
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 50000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 2.496543738026035,
+      "phase_rms_rad": 1.5800454860623585
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 100000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 49.79797306645154,
+      "phase_rms_rad": 7.056767890929355
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 100000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 7.621008725020687,
+      "phase_rms_rad": 2.760617453581841
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 100000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 1.0632019223958444,
+      "phase_rms_rad": 1.031116832563529
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 100000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 0.7522597535961718,
+      "phase_rms_rad": 0.8673290918654648
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 12.503542837948041,
+      "phase_rms_rad": 3.536034903383738
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 200000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 1.9544327089641156,
+      "phase_rms_rad": 1.3980102678321484
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 200000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 0.3146437904154746,
+      "phase_rms_rad": 0.5609311815325251
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 0.2331213642702056,
+      "phase_rms_rad": 0.48282643286196086
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 300000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 5.573144671935409,
+      "phase_rms_rad": 2.360750870366335
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 300000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 0.8839180411467196,
+      "phase_rms_rad": 0.9401691556027136
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 300000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 0.1550261011664865,
+      "phase_rms_rad": 0.3937335408197865
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 300000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 0.11826812555215924,
+      "phase_rms_rad": 0.3439013311287981
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 50000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 23.361529329292438,
+      "phase_rms_rad": 4.833376597089496
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 50000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 19.794029855395447,
+      "phase_rms_rad": 4.449048196569177
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 50000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 12.69712455231955,
+      "phase_rms_rad": 3.563302478364635
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 50000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 7.59977313995273,
+      "phase_rms_rad": 2.756768604716894
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 100000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 6.069493003607183,
+      "phase_rms_rad": 2.4636341050584565
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 100000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 5.09246360574867,
+      "phase_rms_rad": 2.2566487555108505
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 100000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 3.1797400868111194,
+      "phase_rms_rad": 1.78318257248413
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 100000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 1.919218841187128,
+      "phase_rms_rad": 1.3853587409718566
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 1.561815758798742,
+      "phase_rms_rad": 1.2497262735490289
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 200000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 1.3064034747653963,
+      "phase_rms_rad": 1.1429800850257175
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 200000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 0.8123614015107558,
+      "phase_rms_rad": 0.9013109349779108
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 0.4996343061406955,
+      "phase_rms_rad": 0.706848149280095
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 300000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 0.7042933016588789,
+      "phase_rms_rad": 0.8392218429347981
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 300000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 0.5890870576469972,
+      "phase_rms_rad": 0.7675200698659268
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 300000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 0.36722210760917634,
+      "phase_rms_rad": 0.6059885375229274
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 300000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 0.22856168353721282,
+      "phase_rms_rad": 0.4780812520243947
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 50000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 7.261068986855643,
+      "phase_rms_rad": 2.6946370788764193
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 50000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 3.795657149709437,
+      "phase_rms_rad": 1.948244632922015
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 50000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 2.411610908341718,
+      "phase_rms_rad": 1.552936221594988
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 50000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 2.136023140948768,
+      "phase_rms_rad": 1.4615139893099784
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 100000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 1.9586598472874948,
+      "phase_rms_rad": 1.3995212921879734
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 100000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 1.0826949543134161,
+      "phase_rms_rad": 1.0405262871803942
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 100000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 0.7128635787382473,
+      "phase_rms_rad": 0.8443124887968005
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 100000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 0.621407522689283,
+      "phase_rms_rad": 0.7882940585145134
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 0.5235505054011217,
+      "phase_rms_rad": 0.7235678996480716
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 200000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 0.30294329465676445,
+      "phase_rms_rad": 0.5504028476096071
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 200000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 0.20635127786899668,
+      "phase_rms_rad": 0.45425904269369993
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 0.17998014254390257,
+      "phase_rms_rad": 0.42424066583002457
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 300000.0,
+      "fi_hz": 0,
+      "phase_variance_rad2": 0.24144344320796546,
+      "phase_rms_rad": 0.4913689481519619
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 300000.0,
+      "fi_hz": 1000.0,
+      "phase_variance_rad2": 0.14312404423953137,
+      "phase_rms_rad": 0.37831738558983957
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 300000.0,
+      "fi_hz": 5000.0,
+      "phase_variance_rad2": 0.09950589098521118,
+      "phase_rms_rad": 0.3154455436128575
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 300000.0,
+      "fi_hz": 10000.0,
+      "phase_variance_rad2": 0.0872452233943559,
+      "phase_rms_rad": 0.2953730241480354
+    }
+  ],
+  "variance_by_band_at_F200kHz": [
+    {
+      "record": "free_D3",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "band_requested_hz": [
+        20,
+        3000.0
+      ],
+      "phase_variance_rad2": 12.279125956404382
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "band_requested_hz": [
+        3000.0,
+        10000.0
+      ],
+      "phase_variance_rad2": 0.026480457413506
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "band_requested_hz": [
+        10000.0,
+        400000.0
+      ],
+      "phase_variance_rad2": 0.19793488974000958
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "band_requested_hz": [
+        20,
+        3000.0
+      ],
+      "phase_variance_rad2": 0.023283314886791636
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "band_requested_hz": [
+        3000.0,
+        10000.0
+      ],
+      "phase_variance_rad2": 0.013010452573338839
+    },
+    {
+      "record": "free_D3",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "band_requested_hz": [
+        10000.0,
+        400000.0
+      ],
+      "phase_variance_rad2": 0.1968271360680502
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "band_requested_hz": [
+        20,
+        3000.0
+      ],
+      "phase_variance_rad2": 0.4285905471059056
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "band_requested_hz": [
+        3000.0,
+        10000.0
+      ],
+      "phase_variance_rad2": 0.8271090489528605
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "band_requested_hz": [
+        10000.0,
+        400000.0
+      ],
+      "phase_variance_rad2": 0.3042052424804373
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "band_requested_hz": [
+        20,
+        3000.0
+      ],
+      "phase_variance_rad2": 0.007378493864404862
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "band_requested_hz": [
+        3000.0,
+        10000.0
+      ],
+      "phase_variance_rad2": 0.23592946894244302
+    },
+    {
+      "record": "frequency_lock_234303",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "band_requested_hz": [
+        10000.0,
+        400000.0
+      ],
+      "phase_variance_rad2": 0.2558553444732931
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "band_requested_hz": [
+        20,
+        3000.0
+      ],
+      "phase_variance_rad2": 0.3163443108367225
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "band_requested_hz": [
+        3000.0,
+        10000.0
+      ],
+      "phase_variance_rad2": 0.05371962025965949
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 200000.0,
+      "fi_hz": 0,
+      "band_requested_hz": [
+        10000.0,
+        400000.0
+      ],
+      "phase_variance_rad2": 0.15348570943584222
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "band_requested_hz": [
+        20,
+        3000.0
+      ],
+      "phase_variance_rad2": 0.0017430958088227805
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "band_requested_hz": [
+        3000.0,
+        10000.0
+      ],
+      "phase_variance_rad2": 0.026341859598605116
+    },
+    {
+      "record": "frequency_lock_234633",
+      "F_hz": 200000.0,
+      "fi_hz": 10000.0,
+      "band_requested_hz": [
+        10000.0,
+        400000.0
+      ],
+      "phase_variance_rad2": 0.1518949550467864
+    }
+  ]
+}

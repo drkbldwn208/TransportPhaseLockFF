@@ -1,0 +1,642 @@
+{
+  "EOMMod_ch0_D5_20261207_000009_022372": {
+    "fixed_50000_hz": {
+      "fit_peak_hz": 274.078004480968,
+      "confidence_radius_hz": 401.9985843319224,
+      "upper_95_peak_hz": 676.0765888128903,
+      "phasor_sem_hz": 180.11833015517917,
+      "gain_limit_Hz_per_V_if_delivered_500mVpp": 2704.3063552515614,
+      "gain_limit_Hz_per_V_if_delivered_1Vpp": 1352.1531776257807
+    },
+    "scan_49990_to_50010_hz": {
+      "grid_spacing_hz": 0.25,
+      "trial_count": 81,
+      "maximum_upper_bound_at_hz": 49996.0,
+      "fit_peak_hz": 320.76479162788127,
+      "confidence_radius_hz": 727.368646064126,
+      "upper_95_peak_hz": 1048.1334376920072,
+      "phasor_sem_hz": 182.54357052640736,
+      "gain_limit_Hz_per_V_if_delivered_500mVpp": 4192.533750768029,
+      "gain_limit_Hz_per_V_if_delivered_1Vpp": 2096.2668753840144
+    },
+    "block_count": 20,
+    "block_duration_s": 0.0546125
+  },
+  "EOMMod_ch0_D5_20261207_000149_247587": {
+    "fixed_50000_hz": {
+      "fit_peak_hz": 80.38183882597846,
+      "confidence_radius_hz": 372.7781773538106,
+      "upper_95_peak_hz": 453.16001617978907,
+      "phasor_sem_hz": 158.83932307142936,
+      "gain_limit_Hz_per_V_if_delivered_500mVpp": 1812.6400647191563,
+      "gain_limit_Hz_per_V_if_delivered_1Vpp": 906.3200323595781
+    },
+    "scan_49990_to_50010_hz": {
+      "grid_spacing_hz": 0.25,
+      "trial_count": 81,
+      "maximum_upper_bound_at_hz": 50008.0,
+      "fit_peak_hz": 306.6064461296314,
+      "confidence_radius_hz": 686.9658472801918,
+      "upper_95_peak_hz": 993.5722934098233,
+      "phasor_sem_hz": 161.75817404163382,
+      "gain_limit_Hz_per_V_if_delivered_500mVpp": 3974.289173639293,
+      "gain_limit_Hz_per_V_if_delivered_1Vpp": 1987.1445868196465
+    },
+    "block_count": 20,
+    "block_duration_s": 0.0546125
+  },
+  "EOMMod_ch0_D5_20261207_000308_201607": {
+    "fixed_50000_hz": {
+      "fit_peak_hz": 200.59826719123228,
+      "confidence_radius_hz": 395.930429796218,
+      "upper_95_peak_hz": 596.5286969874503,
+      "phasor_sem_hz": 174.37597899811823,
+      "gain_limit_Hz_per_V_if_delivered_500mVpp": 2386.114787949801,
+      "gain_limit_Hz_per_V_if_delivered_1Vpp": 1193.0573939749006
+    },
+    "scan_49990_to_50010_hz": {
+      "grid_spacing_hz": 0.25,
+      "trial_count": 81,
+      "maximum_upper_bound_at_hz": 50008.0,
+      "fit_peak_hz": 389.02450575400735,
+      "confidence_radius_hz": 701.1407355274443,
+      "upper_95_peak_hz": 1090.1652412814517,
+      "phasor_sem_hz": 167.76457075124335,
+      "gain_limit_Hz_per_V_if_delivered_500mVpp": 4360.660965125807,
+      "gain_limit_Hz_per_V_if_delivered_1Vpp": 2180.3304825629034
+    },
+    "block_count": 20,
+    "block_duration_s": 0.0546125
+  },
+  "prominent_line_neighborhoods": [
+    {
+      "center_hz": 1043.701171875,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 100772.69311159888,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 100814.63083558675,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 100796.78421863064,
+      "Baseline234303_equivalent_peak_hz": 104441.50317553375,
+      "Baseline234633_equivalent_peak_hz": 100680.3566590542,
+      "eom_to_baseline_variance_ratio": 0.9655294785813529
+    },
+    {
+      "center_hz": 9433.59375,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 64392.01920853451,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 65292.81710675443,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 65987.12821691124,
+      "Baseline234303_equivalent_peak_hz": 23252.245325307562,
+      "Baseline234633_equivalent_peak_hz": 55433.49468329981,
+      "eom_to_baseline_variance_ratio": 2.354807724826991
+    },
+    {
+      "center_hz": 366.2109375,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 95367.36810961943,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 74434.80564500872,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 78836.23503586331,
+      "Baseline234303_equivalent_peak_hz": 81974.29281605342,
+      "Baseline234633_equivalent_peak_hz": 87734.51018498941,
+      "eom_to_baseline_variance_ratio": 0.964159933364088
+    },
+    {
+      "center_hz": 18863.525390625,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 55187.07773723339,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 55244.8144685329,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 55962.66725391235,
+      "Baseline234303_equivalent_peak_hz": 8093.048898552538,
+      "Baseline234633_equivalent_peak_hz": 2193.156982058346,
+      "eom_to_baseline_variance_ratio": 87.51498027306134
+    },
+    {
+      "center_hz": 28297.119140625,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 48393.63357773805,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 49347.17077040773,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 49016.62208152576,
+      "Baseline234303_equivalent_peak_hz": 3875.506438970142,
+      "Baseline234633_equivalent_peak_hz": 4113.399232563463,
+      "eom_to_baseline_variance_ratio": 149.8602676882322
+    },
+    {
+      "center_hz": 37730.712890625,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 42935.22723243189,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 43683.701057399536,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 43560.02866462911,
+      "Baseline234303_equivalent_peak_hz": 3201.3500862997553,
+      "Baseline234633_equivalent_peak_hz": 4715.735160673382,
+      "eom_to_baseline_variance_ratio": 115.92760730005236
+    },
+    {
+      "center_hz": 505.37109375,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 43018.62669465228,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 34869.781406935435,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 35178.433438541215,
+      "Baseline234303_equivalent_peak_hz": 45589.034208862526,
+      "Baseline234633_equivalent_peak_hz": 36787.96434369515,
+      "eom_to_baseline_variance_ratio": 0.8361274909908646
+    },
+    {
+      "center_hz": 47149.658203125,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 22639.923674205304,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 23164.215525338466,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 22928.318418543946,
+      "Baseline234303_equivalent_peak_hz": 2844.5220012880936,
+      "Baseline234633_equivalent_peak_hz": 1871.128848710403,
+      "eom_to_baseline_variance_ratio": 90.56801163676644
+    },
+    {
+      "center_hz": 66027.83203125,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 21006.509488431715,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 22987.56633481149,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 22523.853275183144,
+      "Baseline234303_equivalent_peak_hz": 1839.0531121841018,
+      "Baseline234633_equivalent_peak_hz": 1668.9755239477113,
+      "eom_to_baseline_variance_ratio": 159.654393414873
+    },
+    {
+      "center_hz": 90571.2890625,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 10570.09493526001,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 10556.131557837132,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 10457.455674200612,
+      "Baseline234303_equivalent_peak_hz": 4638.552103887979,
+      "Baseline234633_equivalent_peak_hz": 10487.637475173131,
+      "eom_to_baseline_variance_ratio": 1.6856793144476327
+    },
+    {
+      "center_hz": 1706.54296875,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 6400.81755975019,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 6577.610644782991,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 6531.188038795393,
+      "Baseline234303_equivalent_peak_hz": 19379.329895192033,
+      "Baseline234633_equivalent_peak_hz": 6777.398661876083,
+      "eom_to_baseline_variance_ratio": 0.20070286339504975
+    },
+    {
+      "center_hz": 703.125,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 9684.592510784725,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 8538.298865411307,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 9246.742278174861,
+      "Baseline234303_equivalent_peak_hz": 15471.728705011083,
+      "Baseline234633_equivalent_peak_hz": 9262.550770441485,
+      "eom_to_baseline_variance_ratio": 0.5170561347410989
+    },
+    {
+      "center_hz": 81137.6953125,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 6571.4124071655915,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 6344.338445861325,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 6473.20898527646,
+      "Baseline234303_equivalent_peak_hz": 1911.5187825935413,
+      "Baseline234633_equivalent_peak_hz": 1424.0435253996952,
+      "eom_to_baseline_variance_ratio": 14.706189032093743
+    },
+    {
+      "center_hz": 50958.251953125,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 4469.411873511295,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 4174.24536060826,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 4423.454530349003,
+      "Baseline234303_equivalent_peak_hz": 4845.001612241253,
+      "Baseline234633_equivalent_peak_hz": 4431.51150940184,
+      "eom_to_baseline_variance_ratio": 0.880906697437497
+    },
+    {
+      "center_hz": 94324.951171875,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 8631.00845157008,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 9813.730122598254,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 9414.576394645082,
+      "Baseline234303_equivalent_peak_hz": 4549.942999250237,
+      "Baseline234633_equivalent_peak_hz": 1286.744153725614,
+      "eom_to_baseline_variance_ratio": 7.7359761065427755
+    },
+    {
+      "center_hz": 53045.654296875,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 4532.389815164376,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 4442.469572302435,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 4285.9918164719265,
+      "Baseline234303_equivalent_peak_hz": 4750.29025151638,
+      "Baseline234633_equivalent_peak_hz": 4357.890029959801,
+      "eom_to_baseline_variance_ratio": 0.9408535595987674
+    },
+    {
+      "center_hz": 49042.96875,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 4442.518213529892,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 4562.92548526318,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 4312.103696431253,
+      "Baseline234303_equivalent_peak_hz": 4846.5178312483995,
+      "Baseline234633_equivalent_peak_hz": 4267.171734340085,
+      "eom_to_baseline_variance_ratio": 0.9457083352407964
+    },
+    {
+      "center_hz": 46955.56640625,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 4512.647967302189,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 4476.409493055031,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 4426.117352104649,
+      "Baseline234303_equivalent_peak_hz": 5384.248089073419,
+      "Baseline234633_equivalent_peak_hz": 21337.152162627364,
+      "eom_to_baseline_variance_ratio": 0.08258955847195701
+    },
+    {
+      "center_hz": 101044.921875,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 3693.1187897574555,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 3476.8344232281397,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 3511.715537872538,
+      "Baseline234303_equivalent_peak_hz": 3837.2098534104994,
+      "Baseline234633_equivalent_peak_hz": 3623.1798218159743,
+      "eom_to_baseline_variance_ratio": 0.911010123480652
+    },
+    {
+      "center_hz": 5042.724609375,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 3332.803063440557,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 3317.027497799614,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 3290.8935784236887,
+      "Baseline234303_equivalent_peak_hz": 31539.9062236604,
+      "Baseline234633_equivalent_peak_hz": 3300.2850521471732,
+      "eom_to_baseline_variance_ratio": 0.021836610086952573
+    },
+    {
+      "center_hz": 98957.51953125,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 3175.638038149421,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 3297.1824666920274,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 3136.3349989053672,
+      "Baseline234303_equivalent_peak_hz": 3623.1308698220364,
+      "Baseline234633_equivalent_peak_hz": 3423.5001947500436,
+      "eom_to_baseline_variance_ratio": 0.826180287691735
+    },
+    {
+      "center_hz": 2087.40234375,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 2822.448938350567,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 2807.407318343005,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 2789.180456124687,
+      "Baseline234303_equivalent_peak_hz": 19158.565902882645,
+      "Baseline234633_equivalent_peak_hz": 2841.68927765566,
+      "eom_to_baseline_variance_ratio": 0.04198996464230675
+    },
+    {
+      "center_hz": 56594.23828125,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 5057.223432122707,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 5549.476664007284,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 5654.652292542459,
+      "Baseline234303_equivalent_peak_hz": 1821.476137885067,
+      "Baseline234633_equivalent_peak_hz": 1320.044011940744,
+      "eom_to_baseline_variance_ratio": 11.639288946875123
+    },
+    {
+      "center_hz": 99635.009765625,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 6180.836061136465,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 4651.49149996745,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 5059.712530910126,
+      "Baseline234303_equivalent_peak_hz": 5269.992710538332,
+      "Baseline234633_equivalent_peak_hz": 5670.500498032383,
+      "eom_to_baseline_variance_ratio": 0.9504811912871906
+    },
+    {
+      "center_hz": 100367.431640625,
+      "integration_half_width_hz": 40.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 6211.499928311693,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 5008.3819857947,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 4988.365138539404,
+      "Baseline234303_equivalent_peak_hz": 5529.01318817972,
+      "Baseline234633_equivalent_peak_hz": 5659.497804282862,
+      "eom_to_baseline_variance_ratio": 0.9430303144630748
+    }
+  ],
+  "alternative_nominal_frequencies": [
+    {
+      "nominal_hz": 50,
+      "integration_half_width_hz": 10.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 2495.4844852598426,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 2466.1799588339527,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 2369.0487335120706,
+      "Baseline234303_equivalent_peak_hz": 1297.620513097006,
+      "Baseline234633_equivalent_peak_hz": 1148.7721849871218,
+      "eom_to_baseline_variance_ratio": 3.9780032226168887
+    },
+    {
+      "nominal_hz": 500,
+      "integration_half_width_hz": 10.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 36040.11307974661,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 25391.052989496362,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 24914.015283757453,
+      "Baseline234303_equivalent_peak_hz": 33344.23188227061,
+      "Baseline234633_equivalent_peak_hz": 24396.97971347692,
+      "eom_to_baseline_variance_ratio": 1.001455864765945
+    },
+    {
+      "nominal_hz": 5000,
+      "integration_half_width_hz": 10.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 205.95278346043068,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 181.53614725170004,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 204.32418621822347,
+      "Baseline234303_equivalent_peak_hz": 16352.259701595665,
+      "Baseline234633_equivalent_peak_hz": 213.88362903651606,
+      "eom_to_baseline_variance_ratio": 0.000291951730296777
+    },
+    {
+      "nominal_hz": 50000,
+      "integration_half_width_hz": 50.0,
+      "EOMMod_ch0_D5_20261207_000009_022372_equivalent_peak_hz": 1530.869904779374,
+      "EOMMod_ch0_D5_20261207_000149_247587_equivalent_peak_hz": 1361.5233823386552,
+      "EOMMod_ch0_D5_20261207_000308_201607_equivalent_peak_hz": 1501.2693399924217,
+      "Baseline234303_equivalent_peak_hz": 2832.498074023707,
+      "Baseline234633_equivalent_peak_hz": 1433.086495668995,
+      "eom_to_baseline_variance_ratio": 0.42679750085432877
+    }
+  ],
+  "moving_9k_harmonic_family": {
+    "EOMMod_ch0_D5_20261207_000009_022372": {
+      "fundamental_hz": 9429.931640625,
+      "harmonics": [
+        {
+          "harmonic": 1,
+          "center_hz": 9429.931640625,
+          "equivalent_peak_hz": 64400.20627570708
+        },
+        {
+          "harmonic": 2,
+          "center_hz": 18859.86328125,
+          "equivalent_peak_hz": 55220.83139061656
+        },
+        {
+          "harmonic": 3,
+          "center_hz": 28289.794921875,
+          "equivalent_peak_hz": 48492.00501489032
+        },
+        {
+          "harmonic": 4,
+          "center_hz": 37719.7265625,
+          "equivalent_peak_hz": 43422.27504531728
+        },
+        {
+          "harmonic": 5,
+          "center_hz": 47149.658203125,
+          "equivalent_peak_hz": 22831.112256706107
+        },
+        {
+          "harmonic": 6,
+          "center_hz": 56579.58984375,
+          "equivalent_peak_hz": 5578.310455983192
+        },
+        {
+          "harmonic": 7,
+          "center_hz": 66009.521484375,
+          "equivalent_peak_hz": 23004.407439712515
+        },
+        {
+          "harmonic": 8,
+          "center_hz": 75439.453125,
+          "equivalent_peak_hz": 4658.343840914239
+        },
+        {
+          "harmonic": 9,
+          "center_hz": 84869.384765625,
+          "equivalent_peak_hz": 2766.3051084415
+        },
+        {
+          "harmonic": 10,
+          "center_hz": 94299.31640625,
+          "equivalent_peak_hz": 9989.11702959489
+        }
+      ]
+    },
+    "EOMMod_ch0_D5_20261207_000149_247587": {
+      "fundamental_hz": 9433.59375,
+      "harmonics": [
+        {
+          "harmonic": 1,
+          "center_hz": 9433.59375,
+          "equivalent_peak_hz": 65296.526525418834
+        },
+        {
+          "harmonic": 2,
+          "center_hz": 18867.1875,
+          "equivalent_peak_hz": 55261.701538120724
+        },
+        {
+          "harmonic": 3,
+          "center_hz": 28300.78125,
+          "equivalent_peak_hz": 49385.45394333877
+        },
+        {
+          "harmonic": 4,
+          "center_hz": 37734.375,
+          "equivalent_peak_hz": 43742.95799142407
+        },
+        {
+          "harmonic": 5,
+          "center_hz": 47167.96875,
+          "equivalent_peak_hz": 23254.911143926958
+        },
+        {
+          "harmonic": 6,
+          "center_hz": 56601.5625,
+          "equivalent_peak_hz": 5681.715161593302
+        },
+        {
+          "harmonic": 7,
+          "center_hz": 66035.15625,
+          "equivalent_peak_hz": 23082.45205655559
+        },
+        {
+          "harmonic": 8,
+          "center_hz": 75468.75,
+          "equivalent_peak_hz": 4879.580102622956
+        },
+        {
+          "harmonic": 9,
+          "center_hz": 84902.34375,
+          "equivalent_peak_hz": 2950.227307914449
+        },
+        {
+          "harmonic": 10,
+          "center_hz": 94335.9375,
+          "equivalent_peak_hz": 9967.482572260215
+        }
+      ]
+    },
+    "EOMMod_ch0_D5_20261207_000308_201607": {
+      "fundamental_hz": 9433.59375,
+      "harmonics": [
+        {
+          "harmonic": 1,
+          "center_hz": 9433.59375,
+          "equivalent_peak_hz": 65991.25263446035
+        },
+        {
+          "harmonic": 2,
+          "center_hz": 18867.1875,
+          "equivalent_peak_hz": 55982.308587339394
+        },
+        {
+          "harmonic": 3,
+          "center_hz": 28300.78125,
+          "equivalent_peak_hz": 49070.585220214205
+        },
+        {
+          "harmonic": 4,
+          "center_hz": 37734.375,
+          "equivalent_peak_hz": 43640.456430607956
+        },
+        {
+          "harmonic": 5,
+          "center_hz": 47167.96875,
+          "equivalent_peak_hz": 23271.74099642687
+        },
+        {
+          "harmonic": 6,
+          "center_hz": 56601.5625,
+          "equivalent_peak_hz": 5856.5559609639395
+        },
+        {
+          "harmonic": 7,
+          "center_hz": 66035.15625,
+          "equivalent_peak_hz": 22811.845197205417
+        },
+        {
+          "harmonic": 8,
+          "center_hz": 75468.75,
+          "equivalent_peak_hz": 5183.374522835527
+        },
+        {
+          "harmonic": 9,
+          "center_hz": 84902.34375,
+          "equivalent_peak_hz": 2562.8574348469515
+        },
+        {
+          "harmonic": 10,
+          "center_hz": 94335.9375,
+          "equivalent_peak_hz": 9879.76577855123
+        }
+      ]
+    },
+    "Baseline234303": {
+      "fundamental_hz": 9488.525390625,
+      "harmonics": [
+        {
+          "harmonic": 1,
+          "center_hz": 9488.525390625,
+          "equivalent_peak_hz": 33770.46178516688
+        },
+        {
+          "harmonic": 2,
+          "center_hz": 18977.05078125,
+          "equivalent_peak_hz": 10834.04157425815
+        },
+        {
+          "harmonic": 3,
+          "center_hz": 28465.576171875,
+          "equivalent_peak_hz": 6787.298380768326
+        },
+        {
+          "harmonic": 4,
+          "center_hz": 37954.1015625,
+          "equivalent_peak_hz": 5323.605636320996
+        },
+        {
+          "harmonic": 5,
+          "center_hz": 47442.626953125,
+          "equivalent_peak_hz": 3941.2285348280116
+        },
+        {
+          "harmonic": 6,
+          "center_hz": 56931.15234375,
+          "equivalent_peak_hz": 2962.030726558047
+        },
+        {
+          "harmonic": 7,
+          "center_hz": 66419.677734375,
+          "equivalent_peak_hz": 2771.8857219577
+        },
+        {
+          "harmonic": 8,
+          "center_hz": 75908.203125,
+          "equivalent_peak_hz": 2403.2725955871724
+        },
+        {
+          "harmonic": 9,
+          "center_hz": 85396.728515625,
+          "equivalent_peak_hz": 2714.881648980674
+        },
+        {
+          "harmonic": 10,
+          "center_hz": 94885.25390625,
+          "equivalent_peak_hz": 6964.074975479483
+        }
+      ]
+    },
+    "Baseline234633": {
+      "fundamental_hz": 9396.97265625,
+      "harmonics": [
+        {
+          "harmonic": 1,
+          "center_hz": 9396.97265625,
+          "equivalent_peak_hz": 65317.227298501806
+        },
+        {
+          "harmonic": 2,
+          "center_hz": 18793.9453125,
+          "equivalent_peak_hz": 51606.39757689875
+        },
+        {
+          "harmonic": 3,
+          "center_hz": 28190.91796875,
+          "equivalent_peak_hz": 46471.4890466039
+        },
+        {
+          "harmonic": 4,
+          "center_hz": 37587.890625,
+          "equivalent_peak_hz": 40998.4475931659
+        },
+        {
+          "harmonic": 5,
+          "center_hz": 46984.86328125,
+          "equivalent_peak_hz": 22433.47858552237
+        },
+        {
+          "harmonic": 6,
+          "center_hz": 56381.8359375,
+          "equivalent_peak_hz": 4872.332046607197
+        },
+        {
+          "harmonic": 7,
+          "center_hz": 65778.80859375,
+          "equivalent_peak_hz": 21540.750622109113
+        },
+        {
+          "harmonic": 8,
+          "center_hz": 75175.78125,
+          "equivalent_peak_hz": 4243.391574789845
+        },
+        {
+          "harmonic": 9,
+          "center_hz": 84572.75390625,
+          "equivalent_peak_hz": 2866.014106878878
+        },
+        {
+          "harmonic": 10,
+          "center_hz": 93969.7265625,
+          "equivalent_peak_hz": 8876.837369147886
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+STEMlab 125-14 v1.1 / xc7z010clg400-1 / Vivado 2024.1
+Post-route worst setup slack 0.132 ns, worst hold slack 0.030 ns.
+125 MHz DDS and equalizer, matched bypass delay 10 clocks, recorder 15.625 MS/s.
+Physical routing: IN1 -> equalizer -> OUT1, independent DDS -> OUT2.
+DMA int16 pair: physical IN1 response, physical IN2 reference. Convert both using their ADC range.
+eq_control channel 2: bit 3 high for this physical routing, bits 2:1 applied mode, bit 0 sticky clipping.
+fra_tone 0x40000000, fra_capture 0x40010000, fra_length 0x40020000, eq_control 0x40030000, fra_dma 0x40400000.

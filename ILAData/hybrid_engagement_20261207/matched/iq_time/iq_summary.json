@@ -1,0 +1,34 @@
+{
+  "file": "ScopeCaptureMatchedSettings_ch0_D2_20261207_202558_104297.npz",
+  "channel": "224/3",
+  "sample_rate_Hz": 61440000.0,
+  "geometry": "Signed beat minus programmed reference for expected RF image. Analog LO is unrecorded.",
+  "n_samples": 8388607,
+  "duration_s": 0.13653330078125,
+  "nco_alias_Hz": -800000000.0000024,
+  "settings_changed": false,
+  "net_turns": -469.3234639406164,
+  "whole_record_phase_span_turns": 537.9785068077063,
+  "mean_detuning_Hz": -3437.428533955638,
+  "max_raw_sample_increment_rad": 0.432783305644989,
+  "minimum_amplitude_counts": 570.1365966796875,
+  "amplitude_counts_p01_p05_p50_p95_p99": [
+    680.4681799316406,
+    709.1475219726562,
+    778.3673706054688,
+    847.6345458984374,
+    876.3264050292968
+  ],
+  "event_amplitude_counts_p01_p05_p50_p95_p99": [
+    676.9395947265625,
+    705.1763061523437,
+    775.0338134765625,
+    846.2060180664063,
+    879.0823974609375
+  ],
+  "resultant_length": 0.322984007104643,
+  "preferred_angle_rad": -2.880518939042284,
+  "fraction_at_exact_DDC_frequency": 0.10315347825601129,
+  "measured_phase_rms_10_to_25MHz_rad": 0.038961546145890466,
+  "receiver_floor_note": "Total measured phase in the band; electronics-only noise requires an independent calibration."
+}

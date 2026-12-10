@@ -1,0 +1,7 @@
+STEMlab 125-14 Gen 2 / xc7z010clg400-1, Vivado 2024.1
+Post-route worst setup slack 0.104 ns, worst hold slack 0.022 ns.
+Internal design timing is constrained. The inherited pin constraints lack external ADC minimum delay and DAC board delays. Bench verification is pending.
+Nominal AD9767 timing relative to each data slot: IQCLK +1.5 ns, IQWRT +2 ns, slot interval 4 ns.
+125 MHz ADC and DDS clock. ADC pairs after CIC8: 15.625 MS/s, 62.5 MB/s.
+DDR DMA: 64-bit HP0, 16-beat bursts, 26-bit byte count, 16384-pair AXIS FIFO.
+Register bases: fra_tone 0x40000000, fra_capture 0x40010000, fra_length 0x40020000, fra_dma 0x40400000.

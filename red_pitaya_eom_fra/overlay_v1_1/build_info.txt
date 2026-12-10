@@ -1,0 +1,10 @@
+STEMlab 125-14 original v1.1 / xc7z010clg400-1, Vivado 2024.1
+Post-route worst setup slack 0.083 ns, worst hold slack 0.041 ns.
+LTC2145-14 native 14-bit inputs and AD9767 outputs. 52 PL I/O locations, including LED0 (PLL locked).
+ADC data changes -0.2 to +0.8 ns from CLKOUT+ falling under the assumed +/-0.2 ns PCB skew; FPGA capture uses the rising edge.
+External DAC setup/hold and the assumed PCB skew await bench verification.
+Vendor Z10 DDR3 preset MT41J256M16 RE-125, x16, 533.333 MHz, 512 MiB.
+Nominal AD9767 timing relative to each data slot: IQCLK +1.5 ns, IQWRT +2 ns, slot interval 4 ns.
+125 MHz ADC and DDS clock. ADC pairs after CIC8: 15.625 MS/s, 62.5 MB/s.
+DDR DMA: 64-bit HP0, 16-beat bursts, 26-bit byte count, 16384-pair AXIS FIFO.
+Register bases: fra_tone 0x40000000, fra_capture 0x40010000, fra_length 0x40020000, fra_dma 0x40400000.

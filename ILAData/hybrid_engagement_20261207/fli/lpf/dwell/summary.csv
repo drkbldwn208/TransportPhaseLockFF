@@ -1,0 +1,3 @@
+setting,total_ms,coherent_fraction,mean_offset_khz,positive_slips,negative_slips,slips_per_ms,avg_amplitude_counts,min_amplitude_counts,median_amplitude_counts,slip_median_amplitude_counts,max_phase_step_rad
+Bypass,136.53330078125,0.22303072844871352,-3.2569051069993367,1940,2385,31.6772536461958,778.01636,531.2107,778.02313,776.70355,0.43085182
+50 kHz LPF,136.53330078125,0.26211344761122435,-13.348052030207976,1121,2944,29.77295631717594,777.45593,558.7181,777.4525,775.7207,0.4515909

@@ -180,7 +180,6 @@
       "axi_dma_7": "",
       "axi_gpio_16": "",
       "PhaseAccumulator_Wra_1": "",
-      "NCO_Wrapper_1": "",
       "xlconstant_2": "",
       "ssr4_fir_decimator_0": "",
       "ssr4_fir_decimator_1": "",
@@ -324,7 +323,9 @@
       "laser_iq_capture_0": "",
       "laser_iq_control": "",
       "laser_iq_dma": "",
-      "laser_iq_fifo": ""
+      "laser_iq_fifo": "",
+      "phaseTruncateExtendW_0": "",
+      "phase_mux_0": ""
     },
     "interface_ports": {
       "sysref_in": {
@@ -6989,7 +6990,16 @@
           "C_ALL_OUTPUTS": {
             "value": "1"
           },
+          "C_ALL_OUTPUTS_2": {
+            "value": "1"
+          },
+          "C_GPIO2_WIDTH": {
+            "value": "1"
+          },
           "C_GPIO_WIDTH": {
+            "value": "1"
+          },
+          "C_IS_DUAL": {
             "value": "1"
           }
         }
@@ -7748,8 +7758,8 @@
           "tier2_xbar_0": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_0_12",
-            "xci_path": "ip/design_1_tier2_xbar_0_12/design_1_tier2_xbar_0_12.xci",
+            "xci_name": "design_1_tier2_xbar_0_16",
+            "xci_path": "ip/design_1_tier2_xbar_0_16/design_1_tier2_xbar_0_16.xci",
             "inst_hier_path": "axi_interconnect_0/tier2_xbar_0",
             "parameters": {
               "NUM_MI": {
@@ -7779,8 +7789,8 @@
           "tier2_xbar_1": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_1_12",
-            "xci_path": "ip/design_1_tier2_xbar_1_12/design_1_tier2_xbar_1_12.xci",
+            "xci_name": "design_1_tier2_xbar_1_16",
+            "xci_path": "ip/design_1_tier2_xbar_1_16/design_1_tier2_xbar_1_16.xci",
             "inst_hier_path": "axi_interconnect_0/tier2_xbar_1",
             "parameters": {
               "NUM_MI": {
@@ -7810,8 +7820,8 @@
           "tier2_xbar_2": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_2_12",
-            "xci_path": "ip/design_1_tier2_xbar_2_12/design_1_tier2_xbar_2_12.xci",
+            "xci_name": "design_1_tier2_xbar_2_16",
+            "xci_path": "ip/design_1_tier2_xbar_2_16/design_1_tier2_xbar_2_16.xci",
             "inst_hier_path": "axi_interconnect_0/tier2_xbar_2",
             "parameters": {
               "NUM_MI": {
@@ -13745,114 +13755,6 @@
           }
         }
       },
-      "NCO_Wrapper_1": {
-        "vlnv": "xilinx.com:module_ref:NCO_Wrapper:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_NCO_Wrapper_1_0",
-        "xci_path": "ip/design_1_NCO_Wrapper_1_0/design_1_NCO_Wrapper_1_0.xci",
-        "inst_hier_path": "NCO_Wrapper_1",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "NCO_Wrapper",
-          "boundary_crc": "0x0"
-        },
-        "interface_ports": {
-          "m_axis": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
-            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
-            "parameters": {
-              "TDATA_NUM_BYTES": {
-                "value": "16",
-                "value_src": "auto"
-              },
-              "TDEST_WIDTH": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "TID_WIDTH": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "TUSER_WIDTH": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TREADY": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TSTRB": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TKEEP": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "HAS_TLAST": {
-                "value": "0",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "245760000",
-                "value_src": "user_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "design_1_usp_rf_data_converter_0_0_clk_adc1",
-                "value_src": "default_prop"
-              }
-            },
-            "port_maps": {
-              "TDATA": {
-                "physical_name": "m_axis_tdata",
-                "direction": "O",
-                "left": "127",
-                "right": "0"
-              },
-              "TVALID": {
-                "physical_name": "m_axis_tvalid",
-                "direction": "O"
-              }
-            }
-          }
-        },
-        "ports": {
-          "clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_BUSIF": {
-                "value": "m_axis",
-                "value_src": "constant"
-              },
-              "FREQ_HZ": {
-                "value": "245760000",
-                "value_src": "user_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "design_1_usp_rf_data_converter_0_0_clk_adc1",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "rst_n": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "constant"
-              }
-            }
-          },
-          "phase_in": {
-            "direction": "I",
-            "left": "255",
-            "right": "0"
-          }
-        }
-      },
       "xlconstant_2": {
         "vlnv": "xilinx.com:ip:xlconstant:1.1",
         "ip_revision": "9",
@@ -15116,8 +15018,8 @@
           "tier2_xbar_0": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_0_13",
-            "xci_path": "ip/design_1_tier2_xbar_0_13/design_1_tier2_xbar_0_13.xci",
+            "xci_name": "design_1_tier2_xbar_0_17",
+            "xci_path": "ip/design_1_tier2_xbar_0_17/design_1_tier2_xbar_0_17.xci",
             "inst_hier_path": "pll_extension_axi/tier2_xbar_0",
             "parameters": {
               "NUM_MI": {
@@ -15147,8 +15049,8 @@
           "tier2_xbar_1": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_1_13",
-            "xci_path": "ip/design_1_tier2_xbar_1_13/design_1_tier2_xbar_1_13.xci",
+            "xci_name": "design_1_tier2_xbar_1_17",
+            "xci_path": "ip/design_1_tier2_xbar_1_17/design_1_tier2_xbar_1_17.xci",
             "inst_hier_path": "pll_extension_axi/tier2_xbar_1",
             "parameters": {
               "NUM_MI": {
@@ -15178,8 +15080,8 @@
           "tier2_xbar_2": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "ip_revision": "32",
-            "xci_name": "design_1_tier2_xbar_2_13",
-            "xci_path": "ip/design_1_tier2_xbar_2_13/design_1_tier2_xbar_2_13.xci",
+            "xci_name": "design_1_tier2_xbar_2_17",
+            "xci_path": "ip/design_1_tier2_xbar_2_17/design_1_tier2_xbar_2_17.xci",
             "inst_hier_path": "pll_extension_axi/tier2_xbar_2",
             "parameters": {
               "NUM_MI": {
@@ -23336,6 +23238,90 @@
             ]
           }
         }
+      },
+      "phaseTruncateExtendW_0": {
+        "vlnv": "xilinx.com:module_ref:phaseTruncateExtendWrapper:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_phaseTruncateExtendW_0_0",
+        "xci_path": "ip/design_1_phaseTruncateExtendW_0_0/design_1_phaseTruncateExtendW_0_0.xci",
+        "inst_hier_path": "phaseTruncateExtendW_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "phaseTruncateExtendWrapper",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "din": {
+            "direction": "I",
+            "left": "255",
+            "right": "0"
+          },
+          "dout": {
+            "direction": "O",
+            "left": "95",
+            "right": "0"
+          }
+        }
+      },
+      "phase_mux_0": {
+        "vlnv": "xilinx.com:module_ref:phase_mux:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_phase_mux_0_0",
+        "xci_path": "ip/design_1_phase_mux_0_0/design_1_phase_mux_0_0.xci",
+        "inst_hier_path": "phase_mux_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "phase_mux",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "245760000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_usp_rf_data_converter_0_0_clk_adc1",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "ref_phase": {
+            "direction": "I",
+            "left": "95",
+            "right": "0"
+          },
+          "fpga_phase": {
+            "direction": "I",
+            "left": "95",
+            "right": "0"
+          },
+          "gpio_clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "99999001",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_zynq_ultra_ps_e_0_0_pl_clk0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "gpio_sel": {
+            "direction": "I"
+          },
+          "phase_out": {
+            "direction": "O",
+            "left": "95",
+            "right": "0"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -24433,14 +24419,14 @@
       "PhaseAccumulator_Wra_1_phase_out": {
         "ports": [
           "PhaseAccumulator_Wra_1/phase_out",
-          "NCO_Wrapper_1/phase_in"
+          "phaseTruncateExtendW_0/din"
         ]
       },
       "PhaseExtractor_Wrapp_0_phase_error_out": {
         "ports": [
           "PhaseExtractor_Wrapp_0/phase_error_out",
           "ErrorSignalSignExten_1/s_axis_tdata",
-          "ErrorSignal_Wrapper_0/phase_1_in"
+          "phase_mux_0/ref_phase"
         ]
       },
       "PhaseExtractor_Wrapp_0_tvalid_passthrough": {
@@ -24608,6 +24594,12 @@
         "ports": [
           "axi_gpio_6/gpio_io_o",
           "pmod_da2_trigger_0/trigger_in"
+        ]
+      },
+      "axi_gpio_7_gpio2_io_o": {
+        "ports": [
+          "axi_gpio_7/gpio2_io_o",
+          "phase_mux_0/gpio_sel"
         ]
       },
       "axi_gpio_7_gpio_io_o": {
@@ -25178,6 +25170,18 @@
           "pdh_control/gpio2_io_i"
         ]
       },
+      "phaseTruncateExtendW_0_dout": {
+        "ports": [
+          "phaseTruncateExtendW_0/dout",
+          "phase_mux_0/fpga_phase"
+        ]
+      },
+      "phase_mux_0_phase_out": {
+        "ports": [
+          "phase_mux_0/phase_out",
+          "ErrorSignal_Wrapper_0/phase_1_in"
+        ]
+      },
       "pll2_acquisition_gpio2_io_o": {
         "ports": [
           "pll2_acquisition/gpio2_io_o",
@@ -25526,7 +25530,6 @@
           "pmod_debounce_sync_1/rst_n",
           "dwell_fcw_streamer_64_1/ap_rst_n",
           "PhaseAccumulator_Wra_1/rst_n",
-          "NCO_Wrapper_1/rst_n",
           "ssr4_fir_decimator_1/ap_rst_n",
           "ssr4_fir_decimator_0/ap_rst_n",
           "pll_frequency/s_axi_aresetn",
@@ -25803,7 +25806,6 @@
           "dwell_fcw_streamer_64_1/ap_clk",
           "axi_dma_7/m_axi_mm2s_aclk",
           "PhaseAccumulator_Wra_1/clk",
-          "NCO_Wrapper_1/clk",
           "ssr4_fir_decimator_0/ap_clk",
           "ssr4_fir_decimator_1/ap_clk",
           "pll_frequency/s_axi_aclk",
@@ -25918,7 +25920,8 @@
           "pll_extension_axi/M29_ACLK",
           "pll_extension_axi/M30_ACLK",
           "laser_pll_0/clk",
-          "laser_pll_1/clk"
+          "laser_pll_1/clk",
+          "phase_mux_0/clk"
         ]
       },
       "xlconstant_0_dout": {
@@ -26023,7 +26026,8 @@
           "pll_extension_axi/M20_ACLK",
           "pll_extension_axi/M21_ACLK",
           "axi_gpio_17/s_axi_aclk",
-          "servo_mux_0/gpio_clk"
+          "servo_mux_0/gpio_clk",
+          "phase_mux_0/gpio_clk"
         ]
       },
       "zynq_ultra_ps_e_0_pl_resetn0": {

@@ -1,0 +1,16 @@
+{
+  "record": "ScopeCaptureMatchedSettings_ch0_D2_20261207_202558_104297.npz",
+  "source": "https://arxiv.org/pdf/physics/0507187",
+  "coherent_fraction": 0.10315345363948403,
+  "hann_ENBW_Hz": 99956.61605206074,
+  "central_filter_dBc": 6.420528014253955,
+  "offset_1MHz_filter_dBc": -24.567509409376484,
+  "left_1MHz_sideband_dBc_Hz": -74.49037479733951,
+  "right_1MHz_sideband_dBc_Hz": -74.55704754796382,
+  "phase_coordinate_L_dB_Hz": -85.30915020247996,
+  "paper_1MHz_sideband_dBc_Hz": -138.0,
+  "paper_1MHz_100kHz_filter_dBc_if_flat": -88.00188454974491,
+  "field_density_gap_dB": 63.44295245203618,
+  "paper_band_1Hz_to_10kHz_variance_first_loop_rad2": 1e-06,
+  "paper_band_1Hz_to_10kHz_variance_secondary_rad2": 2.5e-08
+}

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sun Dec  6 12:13:02 2026" VIVADOVERSION="2024.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Dec  9 14:52:37 2026" VIVADOVERSION="2024.1">
 
   <SYSTEMINFO ARCH="zynquplusRFSOC" BOARD="xilinx.com:zcu216:part0:2.0" DEVICE="xczu49dr" NAME="design_1" PACKAGE="ffvf1760" SPEEDGRADE="-2"/>
 
@@ -706,9 +706,9 @@
             <CONNECTION INSTANCE="perturbation_gen_0" PORT="perturb_err_out_TVALID"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="95" NAME="phase_1_in" RIGHT="0" SIGIS="undef" SIGNAME="PhaseExtractor_Wrapp_0_phase_error_out">
+        <PORT DIR="I" LEFT="95" NAME="phase_1_in" RIGHT="0" SIGIS="undef" SIGNAME="phase_mux_0_phase_out">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="PhaseExtractor_Wrapp_0" PORT="phase_error_out"/>
+            <CONNECTION INSTANCE="phase_mux_0" PORT="phase_out"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="95" NAME="phase_2_in" RIGHT="0" SIGIS="undef" SIGNAME="PhaseExtractor_Wrapp_1_phase_error_out">
@@ -857,55 +857,6 @@
       </PORTS>
       <BUSINTERFACES>
         <BUSINTERFACE BUSNAME="NCO_Wrapper_0_m_axis" NAME="m_axis" TYPE="INITIATOR" VLNV="xilinx.com:interface:axis:1.0">
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
-          <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
-          <PARAMETER NAME="HAS_TLAST" VALUE="0"/>
-          <PARAMETER NAME="HAS_TREADY" VALUE="0"/>
-          <PARAMETER NAME="HAS_TSTRB" VALUE="0"/>
-          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
-          <PARAMETER NAME="LAYERED_METADATA" VALUE="undef"/>
-          <PARAMETER NAME="PHASE" VALUE="0.0"/>
-          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="16"/>
-          <PARAMETER NAME="TDEST_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="TID_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
-          <PORTMAPS>
-            <PORTMAP LOGICAL="TDATA" PHYSICAL="m_axis_tdata"/>
-            <PORTMAP LOGICAL="TVALID" PHYSICAL="m_axis_tvalid"/>
-          </PORTMAPS>
-        </BUSINTERFACE>
-      </BUSINTERFACES>
-    </MODULE>
-    <MODULE COREREVISION="1" FULLNAME="/NCO_Wrapper_1" HWVERSION="1.0" INSTANCE="NCO_Wrapper_1" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="NCO_Wrapper" VLNV="xilinx.com:module_ref:NCO_Wrapper:1.0">
-      <DOCUMENTS/>
-      <PARAMETERS>
-        <PARAMETER NAME="OUT_WIDTH" VALUE="16"/>
-        <PARAMETER NAME="PHASE_WIDTH" VALUE="32"/>
-        <PARAMETER NAME="Component_Name" VALUE="design_1_NCO_Wrapper_1_0"/>
-        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
-      </PARAMETERS>
-      <PORTS>
-        <PORT CLKFREQUENCY="245760000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="usp_rf_data_converter_0_clk_adc1">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="clk_adc1"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="127" NAME="m_axis_tdata" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" NAME="m_axis_tvalid" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="255" NAME="phase_in" RIGHT="0" SIGIS="undef" SIGNAME="PhaseAccumulator_Wra_1_phase_out">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="PhaseAccumulator_Wra_1" PORT="phase_out"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="rst_n" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="proc_sys_reset_0_peripheral_aresetn">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="proc_sys_reset_0" PORT="peripheral_aresetn"/>
-          </CONNECTIONS>
-        </PORT>
-      </PORTS>
-      <BUSINTERFACES>
-        <BUSINTERFACE BUSNAME="__NOC__" NAME="m_axis" TYPE="INITIATOR" VLNV="xilinx.com:interface:axis:1.0">
           <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
@@ -1141,7 +1092,7 @@
         <PORT DIR="I" NAME="perturb_in_tvalid" SIGIS="undef"/>
         <PORT DIR="O" LEFT="255" NAME="phase_out" RIGHT="0" SIGIS="undef" SIGNAME="PhaseAccumulator_Wra_1_phase_out">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="NCO_Wrapper_1" PORT="phase_in"/>
+            <CONNECTION INSTANCE="phaseTruncateExtendW_0" PORT="din"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="255" NAME="pi_control_in" RIGHT="0" SIGIS="undef" SIGNAME="xlconstant_2_dout">
@@ -1223,7 +1174,7 @@
         <PORT DIR="O" LEFT="95" NAME="phase_error_out" RIGHT="0" SIGIS="undef" SIGNAME="PhaseExtractor_Wrapp_0_phase_error_out">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ErrorSignalSignExten_1" PORT="s_axis_tdata"/>
-            <CONNECTION INSTANCE="ErrorSignal_Wrapper_0" PORT="phase_1_in"/>
+            <CONNECTION INSTANCE="phase_mux_0" PORT="ref_phase"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="rst_n" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="proc_sys_reset_0_peripheral_aresetn">
@@ -15469,7 +15420,7 @@
             <REGISTER NAME="GPIO2_DATA">
               <PROPERTY NAME="DESCRIPTION" VALUE="Channel-2 AXI GPIO Data register"/>
               <PROPERTY NAME="ADDRESS_OFFSET" VALUE="0x8"/>
-              <PROPERTY NAME="SIZE" VALUE="32"/>
+              <PROPERTY NAME="SIZE" VALUE="1"/>
               <PROPERTY NAME="ACCESS" VALUE="read-write"/>
               <PROPERTY NAME="IS_ENABLED" VALUE="true"/>
               <PROPERTY NAME="RESET_VALUE" VALUE="0x0"/>
@@ -15482,14 +15433,14 @@
                   <PROPERTY NAME="WRITE_CONSTRAINT" VALUE="0"/>
                   <PROPERTY NAME="READ_ACTION" VALUE=""/>
                   <PROPERTY NAME="BIT_OFFSET" VALUE="0"/>
-                  <PROPERTY NAME="BIT_WIDTH" VALUE="32"/>
+                  <PROPERTY NAME="BIT_WIDTH" VALUE="1"/>
                 </FIELD>
               </FIELDS>
             </REGISTER>
             <REGISTER NAME="GPIO2_TRI">
               <PROPERTY NAME="DESCRIPTION" VALUE="Channel-2 AXI GPIO 3-State Control register"/>
               <PROPERTY NAME="ADDRESS_OFFSET" VALUE="0xC"/>
-              <PROPERTY NAME="SIZE" VALUE="32"/>
+              <PROPERTY NAME="SIZE" VALUE="1"/>
               <PROPERTY NAME="ACCESS" VALUE="read-write"/>
               <PROPERTY NAME="IS_ENABLED" VALUE="true"/>
               <PROPERTY NAME="RESET_VALUE" VALUE="0x0"/>
@@ -15502,7 +15453,7 @@
                   <PROPERTY NAME="WRITE_CONSTRAINT" VALUE="0"/>
                   <PROPERTY NAME="READ_ACTION" VALUE=""/>
                   <PROPERTY NAME="BIT_OFFSET" VALUE="0"/>
-                  <PROPERTY NAME="BIT_WIDTH" VALUE="32"/>
+                  <PROPERTY NAME="BIT_WIDTH" VALUE="1"/>
                 </FIELD>
               </FIELDS>
             </REGISTER>
@@ -15593,14 +15544,14 @@
         <PARAMETER NAME="C_ALL_INPUTS" VALUE="0"/>
         <PARAMETER NAME="C_ALL_INPUTS_2" VALUE="0"/>
         <PARAMETER NAME="C_ALL_OUTPUTS" VALUE="1"/>
-        <PARAMETER NAME="C_ALL_OUTPUTS_2" VALUE="0"/>
+        <PARAMETER NAME="C_ALL_OUTPUTS_2" VALUE="1"/>
         <PARAMETER NAME="C_DOUT_DEFAULT" VALUE="0x00000000"/>
         <PARAMETER NAME="C_DOUT_DEFAULT_2" VALUE="0x00000000"/>
         <PARAMETER NAME="C_FAMILY" VALUE="zynquplus"/>
-        <PARAMETER NAME="C_GPIO2_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="C_GPIO2_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_GPIO_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_INTERRUPT_PRESENT" VALUE="0"/>
-        <PARAMETER NAME="C_IS_DUAL" VALUE="0"/>
+        <PARAMETER NAME="C_IS_DUAL" VALUE="1"/>
         <PARAMETER NAME="C_S_AXI_ADDR_WIDTH" VALUE="9"/>
         <PARAMETER NAME="C_S_AXI_DATA_WIDTH" VALUE="32"/>
         <PARAMETER NAME="C_TRI_DEFAULT" VALUE="0xFFFFFFFF"/>
@@ -15614,6 +15565,11 @@
         <PARAMETER NAME="C_HIGHADDR" VALUE="0xA016FFFF"/>
       </PARAMETERS>
       <PORTS>
+        <PORT DIR="O" LEFT="0" NAME="gpio2_io_o" RIGHT="0" SIGIS="undef" SIGNAME="axi_gpio_7_gpio2_io_o">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="phase_mux_0" PORT="gpio_sel"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="0" NAME="gpio_io_o" RIGHT="0" SIGIS="undef" SIGNAME="axi_gpio_7_gpio_io_o">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ErrorSignal_Wrapper_0" PORT="unwrap_en"/>
@@ -15771,6 +15727,11 @@
         <BUSINTERFACE BUSNAME="__NOC__" NAME="GPIO" TYPE="INITIATOR" VLNV="xilinx.com:interface:gpio:1.0">
           <PORTMAPS>
             <PORTMAP LOGICAL="TRI_O" PHYSICAL="gpio_io_o"/>
+          </PORTMAPS>
+        </BUSINTERFACE>
+        <BUSINTERFACE BUSNAME="__NOC__" NAME="GPIO2" TYPE="INITIATOR" VLNV="xilinx.com:interface:gpio:1.0">
+          <PORTMAPS>
+            <PORTMAP LOGICAL="TRI_O" PHYSICAL="gpio2_io_o"/>
           </PORTMAPS>
         </BUSINTERFACE>
       </BUSINTERFACES>
@@ -38605,6 +38566,66 @@
         </BUSINTERFACE>
       </BUSINTERFACES>
     </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/phaseTruncateExtendW_0" HWVERSION="1.0" INSTANCE="phaseTruncateExtendW_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="phaseTruncateExtendWrapper" VLNV="xilinx.com:module_ref:phaseTruncateExtendWrapper:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_phaseTruncateExtendW_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="255" NAME="din" RIGHT="0" SIGIS="undef" SIGNAME="PhaseAccumulator_Wra_1_phase_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PhaseAccumulator_Wra_1" PORT="phase_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="95" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="phaseTruncateExtendW_0_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="phase_mux_0" PORT="fpga_phase"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/phase_mux_0" HWVERSION="1.0" INSTANCE="phase_mux_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="phase_mux" VLNV="xilinx.com:module_ref:phase_mux:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_phase_mux_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="245760000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="usp_rf_data_converter_0_clk_adc1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="clk_adc1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="95" NAME="fpga_phase" RIGHT="0" SIGIS="undef" SIGNAME="phaseTruncateExtendW_0_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="phaseTruncateExtendW_0" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="gpio_clk" SIGIS="clk" SIGNAME="zynq_ultra_ps_e_0_pl_clk0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zynq_ultra_ps_e_0" PORT="pl_clk0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="gpio_sel" SIGIS="undef" SIGNAME="axi_gpio_7_gpio2_io_o">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_gpio_7" PORT="gpio2_io_o"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="95" NAME="phase_out" RIGHT="0" SIGIS="undef" SIGNAME="phase_mux_0_phase_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ErrorSignal_Wrapper_0" PORT="phase_1_in"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="95" NAME="ref_phase" RIGHT="0" SIGIS="undef" SIGNAME="PhaseExtractor_Wrapp_0_phase_error_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PhaseExtractor_Wrapp_0" PORT="phase_error_out"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
     <MODULE COREREVISION="2114888229" FULLNAME="/photon_counter_contr_0" HWVERSION="1.0" INSTANCE="photon_counter_contr_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="photon_counter_controller" VLNV="xilinx.com:hls:photon_counter_controller:1.0">
       <DOCUMENTS/>
       <ADDRESSBLOCKS>
@@ -54463,7 +54484,6 @@
             <CONNECTION INSTANCE="pmod_debounce_sync_1" PORT="rst_n"/>
             <CONNECTION INSTANCE="dwell_fcw_streamer_64_1" PORT="ap_rst_n"/>
             <CONNECTION INSTANCE="PhaseAccumulator_Wra_1" PORT="rst_n"/>
-            <CONNECTION INSTANCE="NCO_Wrapper_1" PORT="rst_n"/>
             <CONNECTION INSTANCE="ssr4_fir_decimator_1" PORT="ap_rst_n"/>
             <CONNECTION INSTANCE="ssr4_fir_decimator_0" PORT="ap_rst_n"/>
             <CONNECTION INSTANCE="pll_frequency" PORT="s_axi_aresetn"/>
@@ -61162,7 +61182,6 @@
             <CONNECTION INSTANCE="dwell_fcw_streamer_64_1" PORT="ap_clk"/>
             <CONNECTION INSTANCE="axi_dma_7" PORT="m_axi_mm2s_aclk"/>
             <CONNECTION INSTANCE="PhaseAccumulator_Wra_1" PORT="clk"/>
-            <CONNECTION INSTANCE="NCO_Wrapper_1" PORT="clk"/>
             <CONNECTION INSTANCE="ssr4_fir_decimator_0" PORT="ap_clk"/>
             <CONNECTION INSTANCE="ssr4_fir_decimator_1" PORT="ap_clk"/>
             <CONNECTION INSTANCE="pll_frequency" PORT="s_axi_aclk"/>
@@ -61283,6 +61302,7 @@
             <CONNECTION INSTANCE="pll_extension_axi" PORT="M30_ACLK"/>
             <CONNECTION INSTANCE="laser_pll_0" PORT="clk"/>
             <CONNECTION INSTANCE="laser_pll_1" PORT="clk"/>
+            <CONNECTION INSTANCE="phase_mux_0" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="245760000" DIR="O" NAME="clk_adc2" SIGIS="clk"/>
@@ -64770,6 +64790,7 @@
             <CONNECTION INSTANCE="pll_extension_axi" PORT="M21_ACLK"/>
             <CONNECTION INSTANCE="axi_gpio_17" PORT="s_axi_aclk"/>
             <CONNECTION INSTANCE="servo_mux_0" PORT="gpio_clk"/>
+            <CONNECTION INSTANCE="phase_mux_0" PORT="gpio_clk"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="0" NAME="pl_ps_irq0" RIGHT="0" SENSITIVITY="LEVEL_HIGH" SIGIS="INTERRUPT"/>

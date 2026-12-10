@@ -1,0 +1,931 @@
+[
+  {
+    "file": "FastPiezoMod_ch0_D2_20261206_234951_394946.npz",
+    "sha256": "d7c04100c2f45c569f6ec8200f557a703cdfaddf798f8f0316fcb70758f3c9a8",
+    "notes": "Matisse piezo lock off, FALC off, 500 Hz 100 mVpp fast piezo ext mod",
+    "sample_rate_hz": 61440000.0,
+    "duration_s": 0.13653331705729166,
+    "drive_frequency_nominal_hz": 500.0,
+    "drive_peak_V": 0.05,
+    "refined_frequency_hz": 500.0291894845445,
+    "mean_center_hz": -20274122.50628307,
+    "frequency_fit_peak_hz": 1207406.6354479175,
+    "frequency_fit_gain_Hz_per_V": 24148132.70895835,
+    "phase_fit_peak_hz": 1195452.8662100611,
+    "phase_fit_gain_Hz_per_V": 23909057.324201223,
+    "nominal_frequency_fit_peak_hz": 1207373.1440237628,
+    "segment_frequency_peak_hz": [
+      1032005.1877684764,
+      1251112.8564299918,
+      898673.0611324632,
+      1222366.5474520104,
+      1435177.9561364194,
+      1496702.2238231522
+    ],
+    "segment_phase_peak_hz": [
+      1082648.8565918496,
+      1300642.2412576212,
+      867160.678197592,
+      1286250.9700850279,
+      1409721.9925003583,
+      1494802.7497956266
+    ],
+    "segment_frequency_peak_mean_hz": 1222672.9721237523,
+    "segment_frequency_peak_std_hz": 229080.5387831546,
+    "coherent_complex_sem_hz": 126164.26577616163,
+    "coherent_snr": 9.570115817026009,
+    "amplitude_quantile_probabilities_percent": [
+      0,
+      0.01,
+      0.1,
+      1,
+      50,
+      99,
+      100
+    ],
+    "amplitude_quantiles_counts": [
+      3.6751151084899902,
+      45.265401288604735,
+      70.70626695251465,
+      102.85578247070312,
+      203.0889434814453,
+      304.2009753417965,
+      417.0520324707031
+    ],
+    "low_amplitude_fraction": 6.079674491843521e-06,
+    "raw_large_phase_step_fraction": 0.08266391340825878,
+    "recentered_large_phase_step_fraction": 5.960465898624873e-07,
+    "frequency_quantiles_hz": [
+      -23328020.37804759,
+      -22503528.770546876,
+      -20138742.308100082,
+      -17710738.6827881,
+      -17400143.306469087
+    ],
+    "settings_unchanged": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-06T23:49:51.426957+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 2147483410,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          15
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          15
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 8388607,
+      "decimation_log2": 2,
+      "sample_rate_hz": 61440000.0,
+      "duration_s": 0.13653331705729166,
+      "dma_bytes": 67108856,
+      "dma_bytes_per_s": 491520000.0
+    },
+    "quality": "usable D2 magnitude; off-center, noisy amplitude, check against recentered repeat",
+    "drive_voltage_basis": "generator display; delivered voltage unverified; 2x displayed is also possible into high impedance",
+    "conditional_gain_Hz_per_V_if_delivered_equals_display": 24148132.70895835,
+    "conditional_gain_Hz_per_V_if_delivered_is_twice_display": 12074066.354479175,
+    "X_box_setting_note": "22.7 is a software setting, unchanged among EOM records, not a measured amplifier gain"
+  },
+  {
+    "file": "FastPiezoMod_ch0_D4_20261206_235107_700831.npz",
+    "sha256": "2649dc2dd145008826bb469ab3d9aff1303518593ec0ffe8ebf9c3c10adb175d",
+    "notes": "Matisse piezo lock off, FALC off, 500 Hz 100 mVpp fast piezo ext mod",
+    "sample_rate_hz": 15360000.0,
+    "duration_s": 0.5461332682291666,
+    "drive_frequency_nominal_hz": 500.0,
+    "drive_peak_V": 0.05,
+    "refined_frequency_hz": 500.015603144774,
+    "mean_center_hz": 2686143.342588844,
+    "frequency_fit_peak_hz": 523756.42452860205,
+    "frequency_fit_gain_Hz_per_V": 10475128.49057204,
+    "phase_fit_peak_hz": 529981.816265103,
+    "phase_fit_gain_Hz_per_V": 10599636.32530206,
+    "nominal_frequency_fit_peak_hz": 523700.00458269764,
+    "segment_frequency_peak_hz": [
+      639287.8216450287,
+      438625.1933558406,
+      549369.0686148385,
+      531255.2981370711,
+      534246.1091392987,
+      465081.16846476507
+    ],
+    "segment_phase_peak_hz": [
+      625180.807911803,
+      438052.36295224633,
+      571415.5582617712,
+      488140.10512972175,
+      564623.5217666031,
+      482327.05288167996
+    ],
+    "segment_frequency_peak_mean_hz": 526310.7765594737,
+    "segment_frequency_peak_std_hz": 70456.71260391113,
+    "coherent_complex_sem_hz": 37065.25665238642,
+    "coherent_snr": 14.130656896311558,
+    "amplitude_quantile_probabilities_percent": [
+      0,
+      0.01,
+      0.1,
+      1,
+      50,
+      99,
+      100
+    ],
+    "amplitude_quantiles_counts": [
+      0.024705294519662857,
+      0.5391658962130548,
+      1.723011982679367,
+      5.474735736846924,
+      46.11513137817383,
+      109.15776077270495,
+      176.45770263671875
+    ],
+    "low_amplitude_fraction": 0.00711619938805096,
+    "raw_large_phase_step_fraction": 0.06367780296273302,
+    "recentered_large_phase_step_fraction": 0.06133617432979925,
+    "frequency_quantiles_hz": [
+      -1453984.5968564202,
+      669902.795172164,
+      2173211.407229839,
+      4363314.581388648,
+      5092240.251740708
+    ],
+    "settings_unchanged": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-06T23:51:07.733831+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 2147483410,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          15
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          15
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 8388607,
+      "decimation_log2": 4,
+      "sample_rate_hz": 15360000.0,
+      "duration_s": 0.5461332682291666,
+      "dma_bytes": 67108856,
+      "dma_bytes_per_s": 122880000.0
+    },
+    "quality": "invalid absolute calibration: hardware averaging/aliasing/fades",
+    "drive_voltage_basis": "generator display; delivered voltage unverified; 2x displayed is also possible into high impedance",
+    "conditional_gain_Hz_per_V_if_delivered_equals_display": 10475128.49057204,
+    "conditional_gain_Hz_per_V_if_delivered_is_twice_display": 5237564.24528602,
+    "X_box_setting_note": "22.7 is a software setting, unchanged among EOM records, not a measured amplifier gain"
+  },
+  {
+    "file": "EOMMod_ch0_D5_20261207_000009_022372.npz",
+    "sha256": "35dc8115e7efd93acda284da850258d69fc429f5cf0bc25c86d6d6bfe58c5494",
+    "notes": "Matisse piezo lock gain 71, 10e3 kHz low pass, 0.5 controller gain, FALC out modulated 500 mVpp at 50 kHz",
+    "sample_rate_hz": 7680000.0,
+    "duration_s": 1.0922665364583333,
+    "drive_frequency_nominal_hz": 50000.0,
+    "drive_peak_V": 0.25,
+    "refined_frequency_hz": 49999.9487749031,
+    "mean_center_hz": 18246.589648974506,
+    "frequency_fit_peak_hz": 266.8613970310986,
+    "frequency_fit_gain_Hz_per_V": 1067.4455881243944,
+    "phase_fit_peak_hz": 243.7784633845261,
+    "phase_fit_gain_Hz_per_V": 975.1138535381044,
+    "nominal_frequency_fit_peak_hz": 265.45450508389814,
+    "segment_frequency_peak_hz": [
+      630.531691731692,
+      815.3514483166349,
+      885.6676926461884,
+      261.251035016658,
+      1003.8718157699282,
+      329.8841987074087,
+      864.6407066476605,
+      610.0757173103351,
+      356.6836917314666,
+      441.82394821000673,
+      302.84209122846704,
+      332.10811151710806,
+      626.3994172419574,
+      805.0333014605606,
+      538.9907739402139,
+      846.1344551885511,
+      164.26447620209538,
+      402.8116520742686,
+      685.5477429864844,
+      1334.4059955876573
+    ],
+    "segment_phase_peak_hz": [
+      3269.003144363225,
+      3500.246059160327,
+      2186.0677548312906,
+      1672.568245959697,
+      1304.1956081935791,
+      487.440036257483,
+      164.98828914357807,
+      4684.03602715719,
+      3321.7508139270763,
+      2113.9226994182063,
+      2772.235610509819,
+      3788.652394110862,
+      1582.2626143670293,
+      1755.1649648158168,
+      3734.7917762122893,
+      1284.9730011324584,
+      1247.7061216708325,
+      925.6477876390665,
+      447.33196952095415,
+      1760.6137961966274
+    ],
+    "segment_frequency_peak_mean_hz": 611.9159981757672,
+    "segment_frequency_peak_std_hz": 296.80644454824943,
+    "coherent_complex_sem_hz": 142.7078980236787,
+    "coherent_snr": 1.8699833767211667,
+    "amplitude_quantile_probabilities_percent": [
+      0,
+      0.01,
+      0.1,
+      1,
+      50,
+      99,
+      100
+    ],
+    "amplitude_quantiles_counts": [
+      512.6627197265625,
+      536.7705066894531,
+      548.3539816894531,
+      562.6996032714844,
+      614.971923828125,
+      667.0468103027343,
+      716.8994140625
+    ],
+    "low_amplitude_fraction": 0.0,
+    "raw_large_phase_step_fraction": 0.0,
+    "recentered_large_phase_step_fraction": 0.0,
+    "frequency_quantiles_hz": [
+      -650609.6250264962,
+      -333061.02417644166,
+      21294.98233420469,
+      344786.9852106484,
+      616457.3426697624
+    ],
+    "settings_unchanged": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-07T00:00:09.048027+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 2147483410,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 8388607,
+      "decimation_log2": 5,
+      "sample_rate_hz": 7680000.0,
+      "duration_s": 1.0922665364583333,
+      "dma_bytes": 67108856,
+      "dma_bytes_per_s": 61440000.0
+    },
+    "quality": "no resolved nominal 50 kHz drive line; fitting noise must not be reported as actuator gain",
+    "drive_voltage_basis": "generator display; delivered voltage unverified; 2x displayed is also possible into high impedance",
+    "conditional_gain_Hz_per_V_if_delivered_equals_display": 1067.4455881243944,
+    "conditional_gain_Hz_per_V_if_delivered_is_twice_display": 533.7227940621972,
+    "X_box_setting_note": "22.7 is a software setting, unchanged among EOM records, not a measured amplifier gain"
+  },
+  {
+    "file": "EOMMod_ch0_D5_20261207_000149_247587.npz",
+    "sha256": "4f14b754ff0af396350272846505857ef4f0d3314aa6f2e7d147f3d7ad9c31f4",
+    "notes": "Matisse piezo lock gain 71, 10e3 kHz low pass, 0.5 controller gain, FALC out modulated 500 mVpp at 50 kHz, X-box gain 22.7",
+    "sample_rate_hz": 7680000.0,
+    "duration_s": 1.0922665364583333,
+    "drive_frequency_nominal_hz": 50000.0,
+    "drive_peak_V": 0.25,
+    "refined_frequency_hz": 50004.97639320225,
+    "mean_center_hz": 18162.173124053723,
+    "frequency_fit_peak_hz": 273.48793670012816,
+    "frequency_fit_gain_Hz_per_V": 1093.9517468005126,
+    "phase_fit_peak_hz": 207.084879962867,
+    "phase_fit_gain_Hz_per_V": 828.339519851468,
+    "nominal_frequency_fit_peak_hz": 116.36582365188228,
+    "segment_frequency_peak_hz": [
+      252.75093411817014,
+      435.37529365461165,
+      600.0444663264643,
+      386.3350148415513,
+      270.4878440135052,
+      286.8226689691365,
+      810.0816182110216,
+      492.5182110628461,
+      695.1060154676901,
+      205.92430509456884,
+      271.08261052964514,
+      1047.1892634833437,
+      384.23427661287394,
+      201.87996084644203,
+      772.9721635317624,
+      499.2450713948225,
+      1212.8015466662468,
+      898.848684841318,
+      168.41951257190271,
+      128.81901432993382
+    ],
+    "segment_phase_peak_hz": [
+      1686.1282343445796,
+      1065.5419632594571,
+      1363.5538872935097,
+      499.9941902723485,
+      302.28274865169146,
+      3889.1332921155154,
+      1330.989852839543,
+      2407.988424767967,
+      241.18471463464357,
+      794.2901027078351,
+      2435.1008404088493,
+      2303.332638604401,
+      1692.308041028068,
+      951.9620533555675,
+      607.2552119233956,
+      929.9358159226584,
+      1276.066808348233,
+      814.7024979517709,
+      1038.9333555723845,
+      1405.7305317565394
+    ],
+    "segment_frequency_peak_mean_hz": 501.04692382839295,
+    "segment_frequency_peak_std_hz": 312.08864927281235,
+    "coherent_complex_sem_hz": 118.92959938975,
+    "coherent_snr": 2.2995783901017566,
+    "amplitude_quantile_probabilities_percent": [
+      0,
+      0.01,
+      0.1,
+      1,
+      50,
+      99,
+      100
+    ],
+    "amplitude_quantiles_counts": [
+      501.24847412109375,
+      524.4633607666016,
+      536.3861970214843,
+      551.5446240234374,
+      598.5833740234375,
+      640.1402551269531,
+      686.1021728515625
+    ],
+    "low_amplitude_fraction": 0.0,
+    "raw_large_phase_step_fraction": 0.0,
+    "recentered_large_phase_step_fraction": 0.0,
+    "frequency_quantiles_hz": [
+      -612662.9494728687,
+      -321050.7090928894,
+      21571.72871023443,
+      330671.9764935667,
+      630497.8006062927
+    ],
+    "settings_unchanged": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-07T00:01:49.269663+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 2147483410,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 8388607,
+      "decimation_log2": 5,
+      "sample_rate_hz": 7680000.0,
+      "duration_s": 1.0922665364583333,
+      "dma_bytes": 67108856,
+      "dma_bytes_per_s": 61440000.0
+    },
+    "quality": "no resolved nominal 50 kHz drive line; fitting noise must not be reported as actuator gain",
+    "drive_voltage_basis": "generator display; delivered voltage unverified; 2x displayed is also possible into high impedance",
+    "conditional_gain_Hz_per_V_if_delivered_equals_display": 1093.9517468005126,
+    "conditional_gain_Hz_per_V_if_delivered_is_twice_display": 546.9758734002563,
+    "X_box_setting_note": "22.7 is a software setting, unchanged among EOM records, not a measured amplifier gain"
+  },
+  {
+    "file": "EOMMod_ch0_D5_20261207_000308_201607.npz",
+    "sha256": "7c2e21bfa63399b0e423d171c81ae32ae6b1c667e4023afa97969050849420f1",
+    "notes": "Matisse piezo lock gain 71, 10e3 kHz low pass, 0.5 controller gain, FALC out modulated 500 mVpp at 50 kHz, X-box gain 22.7",
+    "sample_rate_hz": 7680000.0,
+    "duration_s": 1.0922665364583333,
+    "drive_frequency_nominal_hz": 50000.0,
+    "drive_peak_V": 0.25,
+    "refined_frequency_hz": 49996.39336934303,
+    "mean_center_hz": 18060.00458307822,
+    "frequency_fit_peak_hz": 226.4670304701538,
+    "frequency_fit_gain_Hz_per_V": 905.8681218806151,
+    "phase_fit_peak_hz": 316.39755680414424,
+    "phase_fit_gain_Hz_per_V": 1265.590227216577,
+    "nominal_frequency_fit_peak_hz": 165.43580860489635,
+    "segment_frequency_peak_hz": [
+      227.7916084185427,
+      460.9775933756684,
+      440.0681499840723,
+      733.7143760146558,
+      326.1135775769714,
+      554.7217231767808,
+      743.9127062594941,
+      686.4132115410249,
+      979.611029557732,
+      297.6749973149736,
+      772.1926816113059,
+      922.2419999499631,
+      272.444755868864,
+      918.501904447774,
+      318.60233670041595,
+      731.2421343827282,
+      533.0201269771039,
+      120.60883694357383,
+      1108.4452447433437,
+      595.6604921768544
+    ],
+    "segment_phase_peak_hz": [
+      2418.728316691759,
+      2602.835581130213,
+      1649.4092151613572,
+      2973.3210209601766,
+      339.7003303137346,
+      1624.7859570112823,
+      1451.8509855478562,
+      415.78097663345653,
+      536.0996953645933,
+      1801.6243883261934,
+      1878.1554764620832,
+      1795.4906891365524,
+      144.83190847300645,
+      1235.4592087534006,
+      3177.6955155466003,
+      4424.724829136436,
+      2065.088112680442,
+      2868.7207720571996,
+      6132.744319797812,
+      5121.971988226655
+    ],
+    "segment_frequency_peak_mean_hz": 587.1979743510922,
+    "segment_frequency_peak_std_hz": 278.1769613610357,
+    "coherent_complex_sem_hz": 138.98646577051483,
+    "coherent_snr": 1.6294178660825942,
+    "amplitude_quantile_probabilities_percent": [
+      0,
+      0.01,
+      0.1,
+      1,
+      50,
+      99,
+      100
+    ],
+    "amplitude_quantiles_counts": [
+      478.41387939453125,
+      507.9697975830078,
+      519.5573859863281,
+      534.6624792480469,
+      591.6384887695312,
+      635.4187585449218,
+      685.2320556640625
+    ],
+    "low_amplitude_fraction": 0.0,
+    "raw_large_phase_step_fraction": 0.0,
+    "recentered_large_phase_step_fraction": 0.0,
+    "frequency_quantiles_hz": [
+      -682859.3856792368,
+      -326023.9731609731,
+      21736.91767903532,
+      335682.3340239652,
+      608937.6024102925
+    ],
+    "settings_unchanged": true,
+    "metadata": {
+      "helper_version": "2026-12-06.IQ1",
+      "capture_start_utc": "2026-12-07T00:03:08.229324+00:00",
+      "channel": 0,
+      "adc": "224/3",
+      "monitor_status": 2147483410,
+      "reference_alias_hz": -800000000.0000024,
+      "settings_before": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_after": {
+        "frequency": [
+          1431655765,
+          235477
+        ],
+        "control": [
+          4194309,
+          4173634077
+        ],
+        "acquisition": [
+          2097217,
+          0
+        ],
+        "tracking": [
+          10,
+          0
+        ],
+        "scan": [
+          2184533,
+          2237
+        ],
+        "sweep": [
+          0,
+          1081344
+        ],
+        "direct": [
+          0,
+          0
+        ],
+        "iir": [
+          3,
+          11
+        ],
+        "iir_feed": [
+          34306,
+          34306
+        ],
+        "iir_pole": [
+          2146385856,
+          0
+        ]
+      },
+      "settings_changed": false,
+      "samples": 8388607,
+      "decimation_log2": 5,
+      "sample_rate_hz": 7680000.0,
+      "duration_s": 1.0922665364583333,
+      "dma_bytes": 67108856,
+      "dma_bytes_per_s": 61440000.0
+    },
+    "quality": "no resolved nominal 50 kHz drive line; fitting noise must not be reported as actuator gain",
+    "drive_voltage_basis": "generator display; delivered voltage unverified; 2x displayed is also possible into high impedance",
+    "conditional_gain_Hz_per_V_if_delivered_equals_display": 905.8681218806151,
+    "conditional_gain_Hz_per_V_if_delivered_is_twice_display": 452.9340609403076,
+    "X_box_setting_note": "22.7 is a software setting, unchanged among EOM records, not a measured amplifier gain"
+  }
+]
