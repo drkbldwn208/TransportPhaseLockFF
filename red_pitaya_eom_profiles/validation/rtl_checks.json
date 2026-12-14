@@ -1,0 +1,29 @@
+{
+  "balanced": {
+    "samples": 494240,
+    "tones": 214,
+    "state_peak_fraction": 0.1673772931098938,
+    "max_common_grid_complex_error": 6.762215554790343e-06,
+    "max_rtl_error_dB_gain_above_0p005": 0.03023111135027845,
+    "max_rtl_error_deg_gain_above_0p005": 0.10888834310430615,
+    "max_rtl_complex_error": 4.291039355170119e-05
+  },
+  "low": {
+    "samples": 494240,
+    "tones": 214,
+    "state_peak_fraction": 0.17649328708648682,
+    "max_common_grid_complex_error": 4.783371765076728e-06,
+    "max_rtl_error_dB_gain_above_0p005": 0.01622162436984982,
+    "max_rtl_error_deg_gain_above_0p005": 0.09659035028719275,
+    "max_rtl_complex_error": 4.140156566121803e-05
+  },
+  "upper": {
+    "samples": 494240,
+    "tones": 214,
+    "state_peak_fraction": 0.13898926973342896,
+    "max_common_grid_complex_error": 3.4489270188463707e-06,
+    "max_rtl_error_dB_gain_above_0p005": 0.03519516817094547,
+    "max_rtl_error_deg_gain_above_0p005": 0.16996675033100625,
+    "max_rtl_complex_error": 4.102402592517396e-05
+  }
+}

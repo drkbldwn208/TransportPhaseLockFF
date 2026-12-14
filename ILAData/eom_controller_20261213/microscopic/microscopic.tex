@@ -1,0 +1,368 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.82in,top=.70in,bottom=.80in]{geometry}
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\ifdefined\XeTeXversion
+\DeclareFontFamily{TU}{labsans}{}
+\DeclareFontShape{TU}{labsans}{m}{n}{<-> "[fonts/LiberationSans-Regular.ttf]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{labsans}{b}{n}{<-> "[fonts/LiberationSans-Bold.ttf]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{labsans}{bx}{n}{<-> ssub*labsans/b/n}{}
+\renewcommand{\sfdefault}{labsans}
+\fi
+\definecolor{ink}{HTML}{1C3649}
+\definecolor{sea}{HTML}{006F71}
+\definecolor{slate}{HTML}{40596B}
+\definecolor{mist}{HTML}{E9F3F3}
+\definecolor{rust}{HTML}{AD4815}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={From unit cells to zeros in the Matisse response},pdfauthor={Laboratory analysis},pdfsubject={Optical frequency actuation, mode interference and feedback limits}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.43em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\makeatletter
+\def\ps@lab{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\small\sffamily Matisse \enspace / \enspace Microscopic EOM model\hfil 13 December 2026 \quad\textbf{\thepage}}
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{lab}
+\newcommand{\pagehead}[3]{\pdfbookmark[1]{#3}{page#1}{\color{sea}\sffamily\bfseries\small #1 \enspace/\enspace #2\hfill EOM \quad OPTICAL RESPONSE\par}\vspace{4pt}{\color{sea}\hrule height .7pt}\vspace{10pt}{\sffamily\color{ink}\bfseries\fontsize{19}{22}\selectfont #3\par}\vspace{1pt}}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{sea}#1\par}\vspace{-2pt}}
+\newcommand{\captext}[1]{{\color{slate}\small #1\par}}
+\newcommand{\graphic}[1]{\par\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\us}{\,\mu\mathrm{s}}
+\newcommand{\khz}{\,\mathrm{kHz}}
+\newcommand{\MHV}{\,\mathrm{MHz/V}}
+\newcommand{\Eq}{\mathcal{H}}
+\newcommand{\lab}[1]{\textsf{\bfseries\color{sea}#1}}
+\renewcommand{\arraystretch}{1.10}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pagehead{01}{EXPERIMENT}{From crystal motion to optical phase winding}
+The optical beat keeps oscillating near \textbf{219.36 kHz} after the drive stops. A separate effect occurs almost at the same frequency. The laser can have very little optical response to a drive even while vibrations build up inside it. The measured delay through the electronics alone cannot explain either observation.
+
+\boxnote{\lab{The distinction that matters for control.} Two broad modes near \textbf{212.92 and 225.65 kHz} already produce a right-half-plane zero in the fitted model. The narrow 219.36 kHz mode accounts for the long tail. Removing that narrow mode barely moves the right-half-plane zero.}
+
+\par\noindent\includegraphics[width=\linewidth]{wide/joint.pdf}\par
+\captext{\textbf{One fit to three resonance groups.} The measured quantity is beat frequency per volt at the custom preamp input. The fast loop was open and the slow frequency lock was on. The shaded region marks the frequency range of the six-mode fit. The phase points are displayed on the branch nearest the prediction. All fits use real and imaginary data directly.}
+
+\subhead{What the measurements support}
+Ten damped oscillators with real signed couplings, one prompt term of $1.033\MHV$ and one effective lag of 240 ns fit 151--313 kHz. Training on the first three passes of the 11 December sweep gives a complex RMS error of $0.215\MHV$ on the fourth, comparable with the repeat scatter of $0.225\MHV$. The same parameters give $0.167\MHV$ on the earlier 10 December averages, concentrated in the central region.
+
+The oscillators describe motion visible to the light. Piezoelectric excitation and strain-dependent optical path are a plausible microscopic realization. We lack the crystal material, cut, dimensions, electrodes and mount. Those missing inputs prevent assigning a particular displacement pattern to each peak.
+
+\vfill\captext{Pages 2--4 derive the material and elastic model. Pages 5--8 identify each central pole and zero and check the time response. Pages 9--12 cover the other bands, electrode geometry and discriminating experiments.}
+\newpage
+\pagehead{02}{UNIT CELL}{What does the electric field move?}
+Consider a noncentrosymmetric insulating crystal with a linear electro-optic response. There are three relevant degrees of freedom. The field distorts electron clouds, changes the relative positions of ions \emph{inside} a unit cell, and can change the dimensions of the crystal. Only the last process requires sound to travel across the device.
+
+\subhead{A minimal microscopic model}
+Use a single field component $E$, one strain component $S$ and one projection $B$ of the optical impermeability tensor $\epsilon_{\rm opt,r}^{-1}$. Indices have been suppressed to show how the couplings arise. Choose internal coordinates $Q_m$ normalized to kinetic energy density $\sum_m\dot Q_m^2/2$. A quadratic electric enthalpy density at fixed applied field is
+\[
+ {\cal F}=\tfrac12 C_b S^2-e_b ES-\tfrac12\epsilon_b E^2+
+ \sum_m\left[\tfrac12\Omega_m^2 Q_m^2-Q_m(Z_m E+\Lambda_m S)\right].
+\]
+$Z_m$ is a mode effective charge in this normalization. $\Lambda_m$ describes how a strain shifts the equilibrium ionic positions. The subscript $b$ holds these coordinates fixed. The first-order optical response and the damped equations for the ions are
+\[
+ \delta B=r_{\rm el} E+p_b S+\sum_m R_m Q_m,\qquad
+ \ddot Q_m+\Gamma_m\dot Q_m+\Omega_m^2 Q_m=Z_m E+\Lambda_m S .
+\]
+$R_m=\partial B/\partial Q_m$ is an optical Raman derivative. A strong ionic contribution needs both electrical activity and an effect on the optical polarizability. At fixed strain,
+\[
+ r^S(s)=r_{\rm el}+\sum_m\frac{R_m Z_m}{s^2+\Gamma_m s+\Omega_m^2}.
+\]
+
+\subhead{What counts as prompt at 210 kHz}
+For optical phonons with $\Omega_m/2\pi$ in THz, the ions follow the drive essentially instantaneously. Eliminating $Q_m$ at its equilibrium value gives
+\[
+ e=e_b+\sum_m\frac{Z_m\Lambda_m}{\Omega_m^2},\qquad
+ p^E=p_b+\sum_m\frac{R_m\Lambda_m}{\Omega_m^2},\qquad
+ C^E=C_b-\sum_m\frac{\Lambda_m^2}{\Omega_m^2}.
+\]
+Thus $\delta B=r^S E+p^E S$ already includes the relaxed internal coordinates. For a uniform stress-free sample $S=dE$ and $r^{\sigma}=r^S+p^E d$. Using the stress-free coefficient as the prompt term and adding the strain contribution again would double count it.
+
+\boxnote{\lab{Illustrative material only.} A calculation for LiNbO$_3$ gives clamped $r_{33}=4.0+22.9=26.9$ pm/V from electrons and ions, versus 27.0 free. For $r_{51}$ the contrast is 14.9 versus 28.6 pm/V. Even the same material can show very different strain contributions depending on crystal cut and polarization.}
+
+\vfill\captext{\href{https://arxiv.org/pdf/cond-mat/0311240\#page=3}{Veithen, Gonze and Ghosez, Eqs. 2--4 and Table I}. These are calculated coefficients. The material in the Matisse has not been identified.}
+\newpage
+\pagehead{03}{ELASTICITY AND OPTICS}{How a displacement reaches the beat note}
+Let $\mathbf u$ be displacement and $\mathbf S$ its symmetrized gradient. With the fast internal coordinates absorbed into material tensors, the low-frequency equations are
+\[
+ \mathbf T=C^E:\mathbf S-e^{\mathrm T}\mathbf E,\quad
+ \mathbf D=e:\mathbf S+\epsilon^S\mathbf E,\quad
+ \rho\ddot{\mathbf u}=\nabla\!\cdot\mathbf T,\quad \nabla\!\cdot\mathbf D=0 .
+\]
+Here $\mathbf T$ is stress. Electrode potentials set the electrical boundary conditions. Free surfaces have zero traction. Bonds, clamps and the mount supply other boundary conditions and possible loss. Their motion can hybridize with the crystal.
+
+\subhead{Electrical overlap}
+Write $\mathbf u=\sum_j q_j\mathbf U_j$ with dimensionless shapes $\mathbf U_j$, lengths $q_j$ and drive field per electrode volt $\mathcal E$. Virtual work gives
+\[
+ M_j=\int \rho|\mathbf U_j|^2d^3x,\qquad
+ \Theta_j=\int\mathbf S[\mathbf U_j]:e^{\mathrm T}\mathcal E\,d^3x,
+ \qquad M_j(\ddot q_j+2\pi B_j\dot q_j+(2\pi f_j)^2q_j)=\Theta_j V_{\rm el}.
+\]
+$M_j$ is modal mass, $\Theta_j$ is force per volt, $B_j$ and $f_j$ are in Hz. This assumes linear response, voltage drive and approximately independent modal damping. The modes can incorporate the field generated by strain at fixed terminal voltage.
+
+\subhead{Optical overlap}
+At a principal polarization $\hat a$, $\delta n=-n^3\hat a^{\mathrm T}\delta\mathbf B\,\hat a/2$. For a normally incident beam with fixed external endpoints, the change in round-trip optical path includes
+\[
+ \delta{\rm OPL}=\int\langle\delta n\rangle_{\rm beam}\,dl+(n-n_{\rm ext})\,\delta L,\qquad
+ \delta\nu_{\rm laser}=-\frac{\delta\Phi_{\rm ext}}{2\pi T_g}
+ =-\frac{\nu\,\delta{\rm OPL}}{cT_g}.
+\]
+$T_g=\partial_\nu\Phi/(2\pi)$ is the round-trip group delay. This follows by keeping the longitudinal mode index fixed. Include each crystal passage. The second term represents displaced faces replacing external material. It depends on the actual ray geometry.
+
+For example, if the strain-induced electric field is negligible and $\eta=\pm1$ denotes beat sign, the optical readout in Hz per metre is
+\[
+ c_j=-\frac{\eta\nu}{cT_g}\left[-\int\frac{n^3}{2}
+ \left\langle\hat a^{\mathrm T}(p^E:\mathbf S[\mathbf U_j])\hat a\right\rangle_{\rm beam}dl+
+ (n-n_{\rm ext})\frac{\partial L}{\partial q_j}\right].
+\]
+An internal field induced by the mode adds a term through $r^S$.
+\subhead{The measured transfer function}
+Absorb the beat sign into $D_\nu$ and $c_j$ in $\delta\nu_{\rm beat}=D_\nu V_{\rm el}+\sum c_j q_j$. Approximate the electronics by $A e^{-s t_e}$. Writing $p=s/(2\pi)$ gives
+\[
+ H_\nu(s)=e^{-s t_e}\left[G_0+\sum_j\frac{G_j f_jB_j}{p^2+B_jp+f_j^2}\right],\quad
+ G_0=A D_\nu,\qquad G_j=\frac{A c_j\Theta_j}{(2\pi)^2 M_j f_jB_j}.
+\]
+\captext{The optical overlap $c_j$ includes both strain and moving faces. Reversing a mode's coordinate changes both $c_j$ and $\Theta_j$ in sign. Their product is invariant. Optical phase in radians per volt follows by dividing $H_\nu(\ii2\pi f)$ by $\ii f$ for $H_\nu$ in Hz/V.}
+\newpage
+\pagehead{04}{SPATIAL STRUCTURE}{How one voltage can produce either sign}
+Consider a free piezoelectric rod, $-L/2<x<L/2$, driven by a spatially uniform field. In one dimension $T=Y(u'-dE)$ with $Y$ the effective modulus. For sinusoidal drive the interior obeys $u''+k^2u=0$, $k=2\pi f/v$, $v=\sqrt{Y/\rho}$. Free ends require $u'(\pm L/2)=dE$. The driven solution with $y=kL/2$ gives
+\[
+ u(x)=\frac{dE\sin(kx)}{k\cos y},\qquad
+ \frac{u'(0)}{dE}=\sec y,\qquad
+ \frac{u(L/2)-u(-L/2)}{LdE}=\frac{\tan y}{y}.
+\]
+\graphic{rod}
+\captext{\textbf{The blue strip represents a narrow transverse beam.} Each strain shape has positive spatial average. For $n=3$ the center compresses as the rod extends. A broad measurement of the end displacement and a narrow optical measurement of the strain will report opposite signs.}
+
+\subhead{A solvable example of signed couplings}
+For $n=1,3,5,\ldots$ let $f_n=nv/(2L)$. The uniform field excites the modes with nonzero end separation. Expanding the two functions in partial fractions gives
+\[
+ \sec y=\sum_{n\,\mathrm{odd}}\frac{4\sin(n\pi/2)}{n\pi}\frac{1}{1-(f/f_n)^2},
+ \qquad
+ \frac{\tan y}{y}=\sum_{n\,\mathrm{odd}}\frac{8}{(n\pi)^2}\frac{1}{1-(f/f_n)^2}.
+\]
+Both give unity at zero frequency. The center has alternating signs, while all average weights are positive. In three dimensions, tensor projections, the beam profile and the motion of interfaces determine the corresponding signs. This example explains a mechanism without assigning $n=1,3,5$ to the measured triplet.
+
+\subhead{Does the size make sense?}
+Using illustrative LiNbO$_3$ elastic scales $\sqrt{c_{44}/\rho}=3.58$ and $\sqrt{c_{33}/\rho}=7.12$ km/s, a 219 kHz half wave spans \textbf{8.2 or 16.2 mm}. A 1 mm thickness instead gives 1.79 or 3.56 MHz. A bending mode can lie lower. The free beam estimate $f_1\simeq4.73^2v_E t/(2\pi\sqrt{12}L^2)$ with $v_E=6$ km/s, $t=1$ mm gives $L\simeq5.3$ mm at 219 kHz. At that aspect ratio this is only an order-of-magnitude check.
+
+\vfill\captext{\href{https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=851242}{Ogi et al., J. Appl. Phys. 92, Tables II--III}. A roughly 5 mm LiNbO$_3$ block had distinct modes at 548.699 and 549.011 kHz. Adjacent harmonics of one mm-scale rod cannot account for our 2--3 kHz spacing. Distinct mode families or coupled bodies could.}
+\newpage
+\pagehead{05}{POLE INVENTORY}{Six ways to store energy}
+For the 192--251 kHz fit, $G_0=1.07886\MHV$ and $t_e=185$ ns. This local delay was fixed. The wider fit on page 1 allows a smooth slope to absorb electronics and omitted modes. Neither number measures the Red Pitaya feedthrough, which this sweep bypassed by sensing the drive and optical IF simultaneously.
+
+For one oscillator the poles in $p=s/(2\pi)$ are $-B_j/2\pm\ii\sqrt{f_j^2-B_j^2/4}$. Its amplitude lifetime is $1/(\pi B_j)$, its quality factor is $Q_j=f_j/B_j$, and its contribution at $f_j$ before the common lag is $-\ii G_j$. These are the parameters of the individual oscillators. Interference shifts the extrema of the sum.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & $f_j$ (kHz)& $B_j$ (kHz)& $Q_j$ &$\tau$ (µs)&$G_j$ (MHz/V)&Static / prompt& Omit RMS\\
+\midrule
+P1&207.743&1.793&116&178&$+2.670$&$+2.14\%$&0.417\\
+P2&209.957&1.466&143&217&$+2.062$&$+1.33\%$&0.417\\
+P3&212.917&3.072&69&104&$+2.709$&$+3.62\%$&0.435\\
+P4&219.363&0.754&291&422&$-1.565$&$-0.50\%$&0.320\\
+P5&225.646&2.559&88&124&$-3.291$&$-3.46\%$&0.738\\
+P6&239.287&3.228&74&99&$-0.968$&$-1.21\%$&0.258\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Last column shows repeat-4 complex RMS error in MHz/V after omitting the indicated mode and refitting the remaining modes in their windows. The full fit scores 0.213. Digits identify the numerical fit, not measurement precision.}
+\graphic{couplings}
+\captext{Each static contribution $G_j/(Q_jG_0)$ is an extrapolation of a local fit. They sum to just $+1.92\%$ of prompt tuning. Measuring the static tuning coefficient alone would miss the large resonant effects.}
+
+\lab{P1 and P2} produce the first two peaks and their interference minima. \lab{P3} supplies the broad low-frequency side of the winding. \lab{P4} is a small static correction amplified by a $Q$ of 291, making it the most persistent oscillation. \lab{P5} supplies the opposite side of the winding and matters most in the omission test. \lab{P6} mainly sets the final recovery shoulder and is least well constrained.
+
+\subhead{How much optical path is moving?}
+For 741 nm and the measured amplifier gain near 210 kHz, $G_0/43.18\simeq25.0$ kHz per electrode volt. This corresponds to $|\delta{\rm OPL}|/(cT_g)\simeq6.2\times10^{-11}$ per volt. For a one-metre group path, that would be 62 pm/V. Both the prompt and the modal signals can be large optically even for tiny changes of length.
+
+\vfill\captext{A nonnegative-weight model gives 0.980 MHz/V on the same test. An unconstrained complex-residue fit gives 0.169 MHz/V. The signed model captures most, but not all, of the measured shape.}
+\newpage
+\pagehead{06}{ZERO INVENTORY}{Six ways to cancel the optical response}
+A pole is a free oscillation. A zero $p_z$ specifies a drive proportional to $\exp(2\pi p_z t)$ for which the prompt response and forced modal responses cancel, given appropriate initial conditions. Only a zero exactly on the imaginary axis would cancel a steady sinusoid perfectly. Several modes generally contribute to each zero.
+
+\graphic{rootmap}
+\captext{Each marker has a partner at negative oscillation frequency. All poles decay. The orange right-half-plane zero Z3 is the positive-frequency growing exponential that gives zero optical response in this fit. No free vibration grows.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrp{.655\linewidth}@{}}
+\toprule
+ & $\Re p$ (kHz)&$\Im p$ (kHz)& Main cancellation at this complex frequency\\
+\midrule
+Z1&$-0.897$&208.603&P1 against prompt, P2 and P3. First valley.\\[3pt]
+Z2&$-0.960$&210.778&P1 and P2 oppose P3 and prompt. Second valley.\\[3pt]
+Z3&$+4.429$&219.281&P3 and P5 oppose prompt in phase while their quadratures nearly cancel. Other tails complete the cancellation.\\[3pt]
+Z4&$-6.981$&219.605&The decaying solution of the same broad interference, with reversed P3 and P5 quadratures.\\[3pt]
+Z5&$-0.421$&220.266&P4 adds to prompt and opposes the other modes. This zero lies closest to the deep minimum in the sine sweep.\\[3pt]
+Z6&$-1.606$&237.931&P6 cancels the remaining background on the low side of its own resonance.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subhead{Why the signs matter}
+With $p=x+\ii y$, the imaginary part of the response after removal of the common lag is
+\[
+ -y\sum_j\frac{G_j f_jB_j(2x+B_j)}
+ {|p^2+B_jp+f_j^2|^2}.
+\]
+For $x>0$ and $y>0$ this cannot vanish if all nonzero $G_j$ share a sign. In this model opposite overlaps are necessary for Z3. They do not guarantee it. Additional electrical delays or complex couplings would change this argument.
+
+\vfill\captext{Every contribution at each complex zero and at selected real drive frequencies is listed in \textsf{cancellations.csv}. The finite zeros exclude the pure delay, which contributes phase without any finite zeros.}
+\newpage
+\pagehead{07}{TWO-MODE CALCULATION}{Where the extra turn comes from}
+Between P3 and P5 the lower mode is driven \emph{above} resonance and has positive weight. The upper mode is driven \emph{below} resonance and has negative weight. Their real parts therefore \textbf{both oppose the prompt response}. Their imaginary parts have opposite signs. At Z3 their contributions are $-0.338-0.326\ii$ and $-0.376+0.329\ii$ MHz/V. The other four modes supply most of the missing negative real part.
+
+\graphic{interference}
+\captext{\textbf{A.} Keep the original prompt term and switch on selected oscillators with no refitting. The delay is removed. \textbf{B.} Increase the indicated widths by a common factor while holding $G_j B_j$ fixed. This changes the damping without changing the static coupling.}
+
+\subhead{The smallest model that reproduces the winding}
+Set $\xi=-\ii p$ so a sinusoidal drive has $\xi=f$ real. Near the two positive-frequency poles replace $f_j^2-\xi^2$ by $-2 f_j(\xi-f_j)$ and use their mean half width $b$. Put $a=G_3 B_3/(2G_0)$, $d=-G_5 B_5/(2G_0)$, $\Delta=f_5-f_3$. Before the common lag,
+\[
+ \frac{H}{G_0}\simeq 1-\frac{a}{\xi-f_3-\ii b}+\frac{d}{\xi-f_5-\ii b},
+ \qquad
+ \xi_{\pm}=\frac{f_3+f_5+a-d}{2}+\ii b
+ \pm\frac{\sqrt{(\Delta-a-d)^2-4ad}}{2}.
+\]
+Here $(a,d,b,\Delta)=(3.857,3.903,1.408,12.729)$ kHz. The last term is $\pm\ii\,2.979$ kHz. It exceeds the damping, so one solution has $\Im\xi<0$, hence $\Re p>0$. The exact two-mode calculation gives $p=+1.574+\ii\,219.361$ and $-4.390+\ii\,219.147$ kHz.
+
+\boxnote{\lab{How much does P4 matter?} Removing P4 alone leaves the rightmost zero at $+4.289$ kHz in real part. Even ten times its damping leaves $+4.36$ kHz. In this artificial test the zero crosses left only after increasing P3 and P5 damping together by $8.87\times$, or all six by $5.29\times$. These are sensitivity tests, not measured material properties.}
+
+\subhead{Counting the phase}
+A stable conjugate pole pair contributes $-180^\circ$ as the positive frequency increases from zero to infinity. Each left-half-plane conjugate zero pair gives $+180^\circ$. A right-half-plane pair gives $-180^\circ$. Removing the smooth delay, the six-mode model therefore gives $-6(180^\circ)+5(180^\circ)-180^\circ=-360^\circ$. This count follows from the fitted complex response without tracing a noisy phase through the dip.
+
+\vfill\captext{The full model puts an exact inverse pole at $+2\pi(4429)\,\mathrm{s^{-1}}$ in real part, a 36 µs growth time. A stable controller can trade rejection in this band for rejection elsewhere. Returning to the same wrapped phase by itself gives no closed-loop stability guarantee.}
+\newpage
+\pagehead{08}{TIME-DOMAIN CHECK}{What survived after the voltage stopped?}
+The sweep predicts the long tail and the cancellation separately. In the 13 December data the preamp input was switched off after 2 ms at each of ten drive frequencies. The optical beat was recorded 16 times per frequency. The prediction used the actual drive waveform and the 11 December optical fit.
+
+\graphic{burst}
+\captext{The points show the magnitude of the complex mean. Shading around the measurement gives the standard error of the complex mean. The vertical scales differ. The drive monitor was upstream of the amplifier.}
+
+\subhead{A weak driven signal hid a large excitation}
+At 220.44 kHz the model gives $1.079+(-1.214+0.234\ii)=-0.135+0.234\ii$ MHz/V before common lag. For 0.159 V peak this is about \textbf{43 kHz peak} predicted and \textbf{31 kHz} measured. When the prompt term disappeared, the remaining oscillations reached \textbf{180 kHz peak} about 64 µs later. The modal phases continue evolving after switch-off.
+
+\begin{center}\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Drive (kHz)&Observed late frequency (kHz)&Amplitude lifetime (µs)\\
+\midrule
+218.86 & $219.406\pm0.049$ & $438\pm64$\\
+219.36 & $219.396\pm0.067$ & $380\pm32$\\
+219.86 & $219.344\pm0.052$ & $401\pm58$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Fits over 250--1,400 µs with a complex exponential and constant. Errors are leave-one-record-out standard errors. P4 predicts 219.363 kHz and 422 µs.}
+
+\subhead{Do the data actually require the extra phase?}
+Reflecting Z3 and its conjugate across the imaginary axis preserves the sine-response magnitude. Match both models to each pre-switch phasor, then predict the complex free response. Over 25--1,000 µs the RMS error is \textbf{135 kHz/V} for the signed model and \textbf{246 kHz/V} after reflection. The time data favor the original phase even though the deepest sweep point, $0.050\pm0.08\MHV$ at 220.625 kHz, has little usable phase information.
+
+\vfill\captext{This tests two competing zero placements. Other physical models can share the same input-output transfer. The observation establishes memory downstream of the drive monitor.}
+\newpage
+\pagehead{09}{WIDER SWEEP}{Which other features deserve a mode?}
+The table uses separate complex fits with a sloped background on each frequency interval. Entries are positive imaginary parts of $s/(2\pi)$ in kHz. The last column gives repeat-4 complex RMS error in MHz/V for a straight background and then the modal fit. Each row lists the group as a whole. A one-to-one pairing by column order would be arbitrary.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Band (kHz)& Pole frequencies & In-band zeros & Test RMS\\
+\midrule
+30--67 &55.48&43.52&$0.138\to0.103$\\
+67--99 &77.58, 81.62, 90.06&77.23, 79.73, 89.61&$0.480\to0.172$\\
+151--191&172.10, 174.21&167.80, 173.65&$1.631\to0.147$\\
+280--313&294.42, 297.97&294.08, 296.18&$0.910\to0.327$\\
+309--349&325.94&326.35&$0.598\to0.560$\\
+355--450&379.03, 404.82, 433.77&379.17, 404.61, 432.54&$0.494\to0.477$\\
+503--582&528.63, 531.87, 534.84,&528.97, 532.08, 535.52,&$0.403\to0.150$\\
+&541.56, 548.10, 555.31,&541.15, 548.02, 555.73,&\\
+&569.22&568.87&\\
+805--910&854.12, 881.83&856.59, 884.31&$0.260\to0.092$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lab{Below 100 kHz.} The 55 kHz coefficient shifts to 45 kHz with a different background. Electronics, omitted modes and residual slow feedback could all contribute. The 78--90 kHz structure is more credible, especially the cancellation on the low side of the 81.6 kHz mode.
+
+\lab{172--174 and 294--298 kHz.} Both groups survive the joint fit. The electrical and optical overlaps have a negative product relative to prompt tuning in all four modes. For a single oscillator the numerator has squared natural frequency $f_z^2=f_j^2+G_j f_jB_j/G_0$. A negative sign shifts the zero to the low side. The strong doublet and dominant 298 kHz term do this. The weaker 294 kHz term barely improves the test error.
+
+\lab{326--434 kHz.} The 326 kHz mode is unstable under changes of fit window. The 379 and 405 kHz terms each have only one sample within their width and fail the omission test. The 434 kHz term gives a weak improvement. There is no strong evidence here for a sharp mechanical mode causing a 359 kHz servo bump.
+
+\lab{Above 500 kHz.} The magnitude rises from $0.46\pm0.04$ at 541 kHz to $1.84\pm0.03\MHV$ at 555 kHz. Multiple terms improve prediction. The 548 kHz term has only one sample within its width. The number of modes remains uncertain. Near 854 and 882 kHz there are only two samples per fitted width. Similar frequency ratios alone cannot identify overtones.
+
+\subhead{Which zeros have the troublesome sign?}
+All 21 in-band zeros in the table lie in the left half-plane of their nominal local fits. The evidence for a right-half-plane zero is specific to the central cluster. In the wider 151--313 kHz fit that zero is $p=4.431+219.336\ii$ kHz, versus $4.429+219.281\ii$ kHz locally. Varying the assumed local delay from 145 to 225 ns moves the real part from 4.48 to 4.39 kHz. These are model checks, not confidence intervals.
+
+\vfill\captext{For real parts and fit quality see \textsf{wide/root\_inventory.csv} and \textsf{wide/README.md}. An affine background can create an additional distant zero. Such roots have no assigned physical meaning. Local fits cannot be cascaded to make a broadband plant.}
+\newpage
+\pagehead{10}{ELECTRODE COMPARISON}{Do the two inputs drive different modes?}
+A simple geometry would explain why the same resonances recur on both inputs. Suppose two terminals predominantly change one differential field. Then an optical transfer $F(s)$ per differential volt gives
+\[
+ \delta\nu=F(s)(V_{150}-V_{15}),\quad H_{150}=A(s)F(s),\quad
+ H_{15}=-F(s),\qquad \frac{H_{15}}{H_{150}}\simeq-\frac{1}{A(s)} .
+\]
+Here $H_{150}$ is measured per volt \emph{before} the custom preamp. $H_{15}$ is per volt of direct drive. $A$ is the loaded gain through the preamp and large amplifier. The hypothesis makes an absolute prediction using a separate electrical measurement.
+
+\graphic{electrodes}
+\captext{Green shading marks the 34 frequencies used to fit one complex multiplier $a$ in $H_{15}\simeq aH_{150}$. Outside that interval the prediction uses the measured custom path without changing the multiplier. The bars give combined scatter of the complex means.}
+
+\subhead{One complex number works across the triplet}
+The 13 December optical sweeps give $a=-0.02266\,\exp(+\ii\,10.25^\circ)$. For the other 53 frequencies in 195--235 kHz the complex RMS discrepancy is 2.96 kHz/V. The repeat scatter predicts 2.93 kHz/V. The weaker direct response is consistent with the same shape.
+
+Six loaded electrical measurements from 8 December at 200--213 kHz give $A=43.18\,\exp(-\ii\,14.34^\circ)$. Thus $-Aa=0.978\,\exp(-\ii\,4.10^\circ)$, close to unity. This check is limited by different dates, cables and frequency coverage. The high-voltage electronics remained attached during direct excitation. A similar test on the Sirah path gives 125 kHz/V discrepancy versus 64 kHz/V scatter, so its smooth response also matters.
+
+\boxnote{\lab{Practical consequence.} If the fields are proportional, an electronic combination that cancels the vibration also cancels the prompt response. The fast port can still help with amplifier bandwidth elsewhere. A different spatial field would be needed to change the relative strain overlaps electrically.}
+
+\vfill\captext{\href{https://arxiv.org/pdf/physics/0507187\#page=2}{Müller et al., p. 2} describe driving opposite electrodes in their Ti:sapphire system. That is a precedent for the hypothesis. The construction of this Matisse is still unknown.}
+\newpage
+\pagehead{11}{EXPERIMENTAL TESTS}{What would identify the actual motion?}
+\subhead{1. Measure a second observable of the same modes}
+The mechanical model predicts charge as well as optical phase. In a reciprocal, linear, voltage-driven device with the other terminal fixed,
+\[
+ Q_{\rm term}= C^S V_{\rm el}+\sum_j\Theta_j q_j,\qquad
+ Y(s)=sC^S+\sum_j\frac{s\,\Theta_j^2/M_j}
+ {s^2+2\pi B_j s+(2\pi f_j)^2}.
+\]
+Here $C^S$ denotes clamped terminal capacitance. The motional current senses $\Theta_j^2$ while the optical response senses $c_j\Theta_j$. Consequently both signs in the optics can correspond to positive electrical loss. A strong optical mode could be faint electrically if $c_j$ is large. An electrical antiresonance need not coincide with Z3 or Z5.
+
+The most informative vendor data would be complex admittance and a displacement map near \textbf{212.9, 219.4 and 225.6 kHz}, with the same mounting and terminal conditions. Look for shared poles and lifetimes. A map of surface motion can discriminate bending, shear, extension and mount motion. The optical transfer alone loses the spatial information.
+
+\subhead{2. Separate electrical memory from optical memory}
+A finite source impedance $Z_s$ gives $V_{\rm el}/V_{\rm oc}=1/(1+Z_sY)$. The motional current can therefore modify the applied voltage. The existing loaded tee check was flat at six frequencies and ends at 213 kHz. It cannot establish the terminal voltage during the 219 kHz decay. A simultaneous, calibrated terminal-voltage and optical ringdown would distinguish a persistent electrical drive from a free optical tail. Account for the monitor load.
+
+\subhead{3. Predict another frequency before measuring it}
+The joint fit predicts free amplitude lifetimes of \textbf{285 and 430 µs} at 172.07 and 174.27 kHz and \textbf{246 µs} at 297.93 kHz. A burst just off each feature should decay at its own fitted pole frequency. Reversing the drive should reverse the linear optical response. A predominantly quadratic heating or electrostrictive force at zero bias would also create a DC component and a second harmonic. A static bias can restore a linear response.
+
+\boxnote{\lab{When the manual turns up,} the useful inputs are the crystal material and axes, dimensions along all three axes, optical polarization and beam position, electrode coverage and polarity, and the mechanical contact surfaces. They would allow a test of the signed overlaps predicted here with a coupled piezoelectric eigenmode calculation.}
+
+\vfill\captext{\href{https://10m.aei.mpg.de/2021/09/02/damping-electro-optic-modulator-acoustic-resonances-with-epoxy/}{AEI 10 m prototype, acoustic resonances in an EOM}. An independent example of a modulator resonance limiting a feedback loop. It motivates the mechanical hypothesis without establishing the origin of these specific modes.}
+
+\newpage
+\pagehead{12}{APPENDIX}{What cancels at every other fitted zero?}
+For each band on page 9, define $\xi=-\ii s/(2\pi)$ and write the fitted response as $H(\xi)=b(\xi)+\sum_j r_j/(\xi-\xi_j)$ with a smooth affine background $b$. At every complex zero $\xi_z$, divide each term by $b(\xi_z)$. The background then equals 1, and all modal terms sum to $-1$.
+\[
+ w_j=\frac{r_j}{(\xi_z-\xi_j)b(\xi_z)},\qquad 1+\sum_j w_j=0 .
+\]
+The table gives the largest contribution by magnitude. The other contributions sum to $-1-w_j$. The first two columns use $p=s/(2\pi)=\ii\xi$, as on page 6. The evidence column concerns the presence of a response feature in this band. It does not grade a particular microscopic assignment.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrl@{}}
+\toprule
+$\Im p_z$ (kHz)&$\Re p_z$ (kHz)& Leading pole (kHz)& Its term $w_j$ & Evidence\\
+\midrule
+\csname @@input\endcsname wide/terms.tex 
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lab{At 79.73 kHz}, the 81.62 kHz pole almost cancels the entire background on its own. \lab{At 173.65 kHz}, the 174.21 kHz term contributes $-2.96-0.25\ii$ and the 172.10 kHz term gives $+1.96+0.25\ii$. The background cancels the remainder. \lab{At 294.08 kHz}, the two modes carry almost equal weight even though their distances from the zero are very different.
+
+\vfill\captext{The numbers describe an analytic continuation of local fits. They are not the contributions at a real sinusoidal drive. The full calculation is in \textsf{wide/zero\_contributions.csv}. The corresponding six-mode calculation on page 6 uses a real second-order oscillator for each mode.}
+\end{document}

@@ -1,0 +1,3 @@
+controller,frequency_kHz,direction
+new notch,354.8842,up
+new notch,355.0339,down

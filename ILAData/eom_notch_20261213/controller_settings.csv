@@ -1,0 +1,2 @@
+notch_center_kHz,notch_damping_bandwidth_kHz,notch_depth_dB,lead_zero_kHz,lead_pole_zero_ratio,rolloff_kHz,low_recovery_pole_kHz,low_recovery_dc_ratio,aux_notch_center_kHz,aux_notch_damping_width_kHz,aux_notch_depth_dB,falc_gain_200_V_V
+212.059,188.738,18.528,30.678,53.989,3007.857,8.578,2.682,95.615,25.62,-13.073,2.493

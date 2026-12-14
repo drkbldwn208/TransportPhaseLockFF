@@ -1,5 +1,39 @@
 # Tunable PDH tones and photon histograms
 
+## PDH5 board connections
+
+The combined EOM drive stays on DAC230/0. Connect the demodulator to **DAC230/2** and the separate **85 MHz LP drive to DAC228/2** on PDH5. Software that changes the LP mixer frequency or gain must now address `ol.usp_rf_data_converter_0.dac_tiles[0].blocks[2]`. Check the running image with `hex(ol.pdh_version.read(0))` before selecting a channel. [PDH5 startup notebook](../pynq_overlays/20261211_transport_arm_pdh5/pdh_tones.ipynb)
+
+| Loaded image | PDH sum | PDH demodulator LO | Separate 85 MHz LP drive |
+|---|---|---|---|
+| PDH5, `0x50444805` | DAC230/0 | DAC230/2 | DAC228/2 |
+| PDH4, `0x50444804` | DAC230/0 | DAC230/1 | DAC230/2 |
+| PDH3, `0x50444803` | DAC230/0 | DAC228/2 | DAC230/2 on builds with the LP drive |
+
+PDH4 and PDH5 use the same oscillator phase for each pair of 60 MHz samples across the two outputs. Both channels receive 14 real samples per 245.76 MHz clock with equal pipeline latency and the same DAC tile clock, ×2 interpolation and real mixer bypass. Their relative phase setting includes a fixed analog-path delay. Moving a cable changes this offset, so calibrate it once with the new wiring and verify repeatability with the bench check below. PDH3 uses separate tiles whose FIFO latency can vary between startups. [AMD RF-DAC synchronization](https://docs.amd.com/r/en-US/pg269-rf-data-converter/Synchronization)
+
+### Startup on the board
+
+Complete board clock initialization and load the matching overlay before running the PDH startup cell. The helper mutes the tones, clears sticky FIFO flags, and checks whether either FIFO faults again. PDH5 permits one recovery restart of tile 230 by default. Its 85 MHz LP drive is on tile 228. For PDH3 and PDH4, a recovery restart also interrupts their LP drive on tile 230, so the helper requires explicit permission. Use `recover_tile230=False` to inspect and report a recurring FIFO fault without restarting a running tile.
+
+```python
+import importlib
+import pdh_tones as pdh
+
+pdh = importlib.reload(pdh)
+print("Helper", pdh.HELPER_VERSION, "PDH ID", hex(ol.pdh_version.read(0)))
+pdh.configure(ol, recover_tile230=True)  # Board startup, both PDH outputs muted
+print(pdh.fifo_status(ol))               # Both PDH paths should report healthy=True
+```
+
+Apply the saved `reference_phase_deg` through `pdh.set_levels` after each download. The original helper accepted tile state 15 with active FIFO flags. On the affected board both underflow and overflow returned immediately after clearing. A tile restart cleared the recurring faults and restored the spectrum. The initial clock or reset transition responsible has not been identified.
+
+### Bench check
+
+With both PDH amplitudes low, set the carrier amplitude to zero and use equal modulation and reference amplitudes (e.g. 0.1 each). Both output connectors then carry only the same 60 MHz tone. Trigger a two-channel scope on the combined-output channel, record the time difference between like-slope crossings, and repeat the normal overlay download and startup several times without changing the programmed phase. At 60 MHz, 1 ns is 21.6° and a half-turn is 8.33 ns. Restore the operating levels and saved optical demodulation phase after this check. Digital simulation covers phase and sample timing; this measurement covers the DACs and analog paths.
+
+## PDH3 · historical two-tile implementation
+
 This build replaces the fixed-period PDH waveforms with two direct DDSs. It also
 finishes the saved photon-counter block design. The transport PLL, both laser
 PLLs, intensity servo, converter rates and their signal paths are preserved.

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Dec  9 14:52:37 2026" VIVADOVERSION="2024.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Mon Dec 14 11:04:07 2026" VIVADOVERSION="2024.1">
 
   <SYSTEMINFO ARCH="zynquplusRFSOC" BOARD="xilinx.com:zcu216:part0:2.0" DEVICE="xczu49dr" NAME="design_1" PACKAGE="ffvf1760" SPEEDGRADE="-2"/>
 
@@ -301,11 +301,19 @@
             <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="clk_adc1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="127" NAME="m_axis_tdata" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" NAME="m_axis_tvalid" SIGIS="undef"/>
+        <PORT DIR="O" LEFT="127" NAME="m_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="AXISConstant_1_m_axis_tdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="s02_axis_tdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="m_axis_tvalid" SIGIS="undef" SIGNAME="AXISConstant_1_m_axis_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="s02_axis_tvalid"/>
+          </CONNECTIONS>
+        </PORT>
       </PORTS>
       <BUSINTERFACES>
-        <BUSINTERFACE BUSNAME="__NOC__" NAME="m_axis" TYPE="INITIATOR" VLNV="xilinx.com:interface:axis:1.0">
+        <BUSINTERFACE BUSNAME="AXISConstant_1_m_axis" NAME="m_axis" TYPE="INITIATOR" VLNV="xilinx.com:interface:axis:1.0">
           <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
@@ -351,51 +359,6 @@
       </PORTS>
       <BUSINTERFACES>
         <BUSINTERFACE BUSNAME="AxisConstant14Samples_0_m_axis" NAME="m_axis" TYPE="INITIATOR" VLNV="xilinx.com:interface:axis:1.0">
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
-          <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
-          <PARAMETER NAME="HAS_TLAST" VALUE="0"/>
-          <PARAMETER NAME="HAS_TREADY" VALUE="0"/>
-          <PARAMETER NAME="HAS_TSTRB" VALUE="0"/>
-          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
-          <PARAMETER NAME="LAYERED_METADATA" VALUE="undef"/>
-          <PARAMETER NAME="PHASE" VALUE="0.0"/>
-          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="28"/>
-          <PARAMETER NAME="TDEST_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="TID_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
-          <PORTMAPS>
-            <PORTMAP LOGICAL="TDATA" PHYSICAL="m_axis_tdata"/>
-            <PORTMAP LOGICAL="TVALID" PHYSICAL="m_axis_tvalid"/>
-          </PORTMAPS>
-        </BUSINTERFACE>
-      </BUSINTERFACES>
-    </MODULE>
-    <MODULE COREREVISION="1" FULLNAME="/AxisConstant14Samples_1" HWVERSION="1.0" INSTANCE="AxisConstant14Samples_1" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="AxisConstant14Samples" VLNV="xilinx.com:module_ref:AxisConstant14Samples:1.0">
-      <DOCUMENTS/>
-      <PARAMETERS>
-        <PARAMETER NAME="Component_Name" VALUE="design_1_AxisConstant14Samples_1_0"/>
-        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
-      </PARAMETERS>
-      <PORTS>
-        <PORT CLKFREQUENCY="245760000" DIR="I" NAME="aclk" SIGIS="clk" SIGNAME="usp_rf_data_converter_0_clk_adc1">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="clk_adc1"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="223" NAME="m_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="AxisConstant14Samples_1_m_axis_tdata">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="s22_axis_tdata"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="m_axis_tvalid" SIGIS="undef" SIGNAME="AxisConstant14Samples_1_m_axis_tvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="s22_axis_tvalid"/>
-          </CONNECTIONS>
-        </PORT>
-      </PORTS>
-      <BUSINTERFACES>
-        <BUSINTERFACE BUSNAME="AxisConstant14Samples_1_m_axis" NAME="m_axis" TYPE="INITIATOR" VLNV="xilinx.com:interface:axis:1.0">
           <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
@@ -12315,7 +12278,11 @@
         <PARAMETER NAME="C_HIGHADDR" VALUE="0xA00DFFFF"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="O" LEFT="0" NAME="gpio2_io_o" RIGHT="0" SIGIS="undef"/>
+        <PORT DIR="O" LEFT="0" NAME="gpio2_io_o" RIGHT="0" SIGIS="undef" SIGNAME="axi_gpio_14_gpio2_io_o">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="transport_arm_0" PORT="gpio_arm"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="0" NAME="gpio_io_o" RIGHT="0" SIGIS="undef" SIGNAME="axi_gpio_14_gpio_io_o">
           <CONNECTIONS>
             <CONNECTION INSTANCE="dwell_fcw_streamer_64_0" PORT="start_r"/>
@@ -12888,7 +12855,7 @@
             <REGISTER NAME="GPIO2_DATA">
               <PROPERTY NAME="DESCRIPTION" VALUE="Channel-2 AXI GPIO Data register"/>
               <PROPERTY NAME="ADDRESS_OFFSET" VALUE="0x8"/>
-              <PROPERTY NAME="SIZE" VALUE="32"/>
+              <PROPERTY NAME="SIZE" VALUE="1"/>
               <PROPERTY NAME="ACCESS" VALUE="read-write"/>
               <PROPERTY NAME="IS_ENABLED" VALUE="true"/>
               <PROPERTY NAME="RESET_VALUE" VALUE="0x0"/>
@@ -12901,14 +12868,14 @@
                   <PROPERTY NAME="WRITE_CONSTRAINT" VALUE="0"/>
                   <PROPERTY NAME="READ_ACTION" VALUE=""/>
                   <PROPERTY NAME="BIT_OFFSET" VALUE="0"/>
-                  <PROPERTY NAME="BIT_WIDTH" VALUE="32"/>
+                  <PROPERTY NAME="BIT_WIDTH" VALUE="1"/>
                 </FIELD>
               </FIELDS>
             </REGISTER>
             <REGISTER NAME="GPIO2_TRI">
               <PROPERTY NAME="DESCRIPTION" VALUE="Channel-2 AXI GPIO 3-State Control register"/>
               <PROPERTY NAME="ADDRESS_OFFSET" VALUE="0xC"/>
-              <PROPERTY NAME="SIZE" VALUE="32"/>
+              <PROPERTY NAME="SIZE" VALUE="1"/>
               <PROPERTY NAME="ACCESS" VALUE="read-write"/>
               <PROPERTY NAME="IS_ENABLED" VALUE="true"/>
               <PROPERTY NAME="RESET_VALUE" VALUE="0x0"/>
@@ -12921,7 +12888,7 @@
                   <PROPERTY NAME="WRITE_CONSTRAINT" VALUE="0"/>
                   <PROPERTY NAME="READ_ACTION" VALUE=""/>
                   <PROPERTY NAME="BIT_OFFSET" VALUE="0"/>
-                  <PROPERTY NAME="BIT_WIDTH" VALUE="32"/>
+                  <PROPERTY NAME="BIT_WIDTH" VALUE="1"/>
                 </FIELD>
               </FIELDS>
             </REGISTER>
@@ -13010,16 +12977,16 @@
       </ADDRESSBLOCKS>
       <PARAMETERS>
         <PARAMETER NAME="C_ALL_INPUTS" VALUE="0"/>
-        <PARAMETER NAME="C_ALL_INPUTS_2" VALUE="0"/>
+        <PARAMETER NAME="C_ALL_INPUTS_2" VALUE="1"/>
         <PARAMETER NAME="C_ALL_OUTPUTS" VALUE="1"/>
         <PARAMETER NAME="C_ALL_OUTPUTS_2" VALUE="0"/>
         <PARAMETER NAME="C_DOUT_DEFAULT" VALUE="0x00000000"/>
         <PARAMETER NAME="C_DOUT_DEFAULT_2" VALUE="0x00000000"/>
         <PARAMETER NAME="C_FAMILY" VALUE="zynquplus"/>
-        <PARAMETER NAME="C_GPIO2_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="C_GPIO2_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_GPIO_WIDTH" VALUE="32"/>
         <PARAMETER NAME="C_INTERRUPT_PRESENT" VALUE="0"/>
-        <PARAMETER NAME="C_IS_DUAL" VALUE="0"/>
+        <PARAMETER NAME="C_IS_DUAL" VALUE="1"/>
         <PARAMETER NAME="C_S_AXI_ADDR_WIDTH" VALUE="9"/>
         <PARAMETER NAME="C_S_AXI_DATA_WIDTH" VALUE="32"/>
         <PARAMETER NAME="C_TRI_DEFAULT" VALUE="0xFFFFFFFF"/>
@@ -13033,6 +13000,11 @@
         <PARAMETER NAME="C_HIGHADDR" VALUE="0xA00FFFFF"/>
       </PARAMETERS>
       <PORTS>
+        <PORT DIR="I" LEFT="0" NAME="gpio2_io_i" RIGHT="0" SIGIS="undef" SIGNAME="transport_arm_0_gpio_done">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="transport_arm_0" PORT="gpio_done"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="31" NAME="gpio_io_o" RIGHT="0" SIGIS="undef" SIGNAME="axi_gpio_16_gpio_io_o">
           <CONNECTIONS>
             <CONNECTION INSTANCE="PhaseAccumulator_Wra_1" PORT="center_freq_word"/>
@@ -13190,6 +13162,11 @@
         <BUSINTERFACE BUSNAME="__NOC__" NAME="GPIO" TYPE="INITIATOR" VLNV="xilinx.com:interface:gpio:1.0">
           <PORTMAPS>
             <PORTMAP LOGICAL="TRI_O" PHYSICAL="gpio_io_o"/>
+          </PORTMAPS>
+        </BUSINTERFACE>
+        <BUSINTERFACE BUSNAME="__NOC__" NAME="GPIO2" TYPE="INITIATOR" VLNV="xilinx.com:interface:gpio:1.0">
+          <PORTMAPS>
+            <PORTMAP LOGICAL="TRI_I" PHYSICAL="gpio2_io_i"/>
           </PORTMAPS>
         </BUSINTERFACE>
       </BUSINTERFACES>
@@ -19747,14 +19724,20 @@
             <CONNECTION INSTANCE="proc_sys_reset_0" PORT="peripheral_aresetn"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="255" NAME="m_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="PhaseExtractor_Wrapp_1_I_tdata">
+        <PORT DIR="O" LEFT="255" NAME="m_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="axis_broadcaster_2_m_axis_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="PhaseExtractor_Wrapp_1" PORT="I_tdata"/>
           </CONNECTIONS>
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="transport_power_0" PORT="I_tdata"/>
+          </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="1" NAME="m_axis_tvalid" RIGHT="0" SIGIS="undef" SIGNAME="PhaseExtractor_Wrapp_1_I_tvalid">
+        <PORT DIR="O" LEFT="1" NAME="m_axis_tvalid" RIGHT="0" SIGIS="undef" SIGNAME="axis_broadcaster_2_m_axis_tvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="PhaseExtractor_Wrapp_1" PORT="I_tvalid"/>
+          </CONNECTIONS>
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="transport_power_0" PORT="I_tvalid"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="127" NAME="s_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="axis_broadcaster_2_s_axis_tdata">
@@ -19807,7 +19790,7 @@
             <PORTMAP LOGICAL="TVALID" PHYSICAL="m_axis_tvalid"/>
           </PORTMAPS>
         </BUSINTERFACE>
-        <BUSINTERFACE BUSNAME="__NOC__" NAME="M01_AXIS" TYPE="MASTER" VLNV="xilinx.com:interface:axis:1.0">
+        <BUSINTERFACE BUSNAME="axis_broadcaster_2_M01_AXIS" NAME="M01_AXIS" TYPE="MASTER" VLNV="xilinx.com:interface:axis:1.0">
           <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
@@ -19903,14 +19886,20 @@
             <CONNECTION INSTANCE="proc_sys_reset_0" PORT="peripheral_aresetn"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="255" NAME="m_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="PhaseExtractor_Wrapp_1_Q_tdata">
+        <PORT DIR="O" LEFT="255" NAME="m_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="axis_broadcaster_3_m_axis_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="PhaseExtractor_Wrapp_1" PORT="Q_tdata"/>
           </CONNECTIONS>
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="transport_power_0" PORT="Q_tdata"/>
+          </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="1" NAME="m_axis_tvalid" RIGHT="0" SIGIS="undef" SIGNAME="PhaseExtractor_Wrapp_1_Q_tvalid">
+        <PORT DIR="O" LEFT="1" NAME="m_axis_tvalid" RIGHT="0" SIGIS="undef" SIGNAME="axis_broadcaster_3_m_axis_tvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="PhaseExtractor_Wrapp_1" PORT="Q_tvalid"/>
+          </CONNECTIONS>
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="transport_power_0" PORT="Q_tvalid"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="127" NAME="s_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="axis_broadcaster_3_s_axis_tdata">
@@ -19963,7 +19952,7 @@
             <PORTMAP LOGICAL="TVALID" PHYSICAL="m_axis_tvalid"/>
           </PORTMAPS>
         </BUSINTERFACE>
-        <BUSINTERFACE BUSNAME="__NOC__" NAME="M01_AXIS" TYPE="MASTER" VLNV="xilinx.com:interface:axis:1.0">
+        <BUSINTERFACE BUSNAME="axis_broadcaster_3_M01_AXIS" NAME="M01_AXIS" TYPE="MASTER" VLNV="xilinx.com:interface:axis:1.0">
           <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
@@ -24171,6 +24160,7 @@
         <PORT DIR="O" LEFT="0" NAME="active_r" RIGHT="0" SIGIS="data" SIGNAME="dwell_fcw_streamer_64_1_active_r">
           <CONNECTIONS>
             <CONNECTION INSTANCE="PhaseAccumulator_Wra_1" PORT="active_in"/>
+            <CONNECTION INSTANCE="transport_arm_0" PORT="streamer_active"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="245760000" DIR="I" NAME="ap_clk" SIGIS="clk" SIGNAME="usp_rf_data_converter_0_clk_adc1">
@@ -24214,9 +24204,9 @@
             <CONNECTION INSTANCE="axi_dma_7" PORT="m_axis_mm2s_tvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="start_r" SIGIS="data" SIGNAME="pmod_debounce_sync_1_event_pulse">
+        <PORT DIR="I" NAME="start_r" SIGIS="data" SIGNAME="transport_arm_0_start">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="pmod_debounce_sync_1" PORT="event_pulse"/>
+            <CONNECTION INSTANCE="transport_arm_0" PORT="start"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -37573,19 +37563,19 @@
             <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="clk_adc1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="127" NAME="m_ref_tdata" RIGHT="0" SIGIS="undef" SIGNAME="pdh_tones_0_m_ref_tdata">
+        <PORT DIR="O" LEFT="223" NAME="m_ref_tdata" RIGHT="0" SIGIS="undef" SIGNAME="pdh_tones_0_m_ref_tdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="s02_axis_tdata"/>
+            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="s22_axis_tdata"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="m_ref_tready" SIGIS="undef" SIGNAME="pdh_tones_0_m_ref_tready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="s02_axis_tready"/>
+            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="s22_axis_tready"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="m_ref_tvalid" SIGIS="undef" SIGNAME="pdh_tones_0_m_ref_tvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="s02_axis_tvalid"/>
+            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="s22_axis_tvalid"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="223" NAME="m_sum_tdata" RIGHT="0" SIGIS="undef" SIGNAME="pdh_tones_0_m_sum_tdata">
@@ -37660,7 +37650,7 @@
           <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
           <PARAMETER NAME="LAYERED_METADATA" VALUE="undef"/>
           <PARAMETER NAME="PHASE" VALUE="0.0"/>
-          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="16"/>
+          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="28"/>
           <PARAMETER NAME="TDEST_WIDTH" VALUE="0"/>
           <PARAMETER NAME="TID_WIDTH" VALUE="0"/>
           <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
@@ -37844,7 +37834,7 @@
       </ADDRESSBLOCKS>
       <PARAMETERS>
         <PARAMETER NAME="C_ALL_INPUTS" VALUE="1"/>
-        <PARAMETER NAME="C_ALL_INPUTS_2" VALUE="0"/>
+        <PARAMETER NAME="C_ALL_INPUTS_2" VALUE="1"/>
         <PARAMETER NAME="C_ALL_OUTPUTS" VALUE="0"/>
         <PARAMETER NAME="C_ALL_OUTPUTS_2" VALUE="0"/>
         <PARAMETER NAME="C_DOUT_DEFAULT" VALUE="0x00000000"/>
@@ -37853,7 +37843,7 @@
         <PARAMETER NAME="C_GPIO2_WIDTH" VALUE="32"/>
         <PARAMETER NAME="C_GPIO_WIDTH" VALUE="32"/>
         <PARAMETER NAME="C_INTERRUPT_PRESENT" VALUE="0"/>
-        <PARAMETER NAME="C_IS_DUAL" VALUE="0"/>
+        <PARAMETER NAME="C_IS_DUAL" VALUE="1"/>
         <PARAMETER NAME="C_S_AXI_ADDR_WIDTH" VALUE="9"/>
         <PARAMETER NAME="C_S_AXI_DATA_WIDTH" VALUE="32"/>
         <PARAMETER NAME="C_TRI_DEFAULT" VALUE="0xFFFFFFFF"/>
@@ -37867,6 +37857,11 @@
         <PARAMETER NAME="C_HIGHADDR" VALUE="0xA028FFFF"/>
       </PARAMETERS>
       <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="gpio2_io_i" RIGHT="0" SIGIS="undef" SIGNAME="transport_power_0_power">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="transport_power_0" PORT="power"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" LEFT="31" NAME="gpio_io_i" RIGHT="0" SIGIS="undef" SIGNAME="pdh_tones_0_feature_version">
           <CONNECTIONS>
             <CONNECTION INSTANCE="pdh_tones_0" PORT="feature_version"/>
@@ -38024,6 +38019,11 @@
         <BUSINTERFACE BUSNAME="__NOC__" NAME="GPIO" TYPE="INITIATOR" VLNV="xilinx.com:interface:gpio:1.0">
           <PORTMAPS>
             <PORTMAP LOGICAL="TRI_I" PHYSICAL="gpio_io_i"/>
+          </PORTMAPS>
+        </BUSINTERFACE>
+        <BUSINTERFACE BUSNAME="__NOC__" NAME="GPIO2" TYPE="INITIATOR" VLNV="xilinx.com:interface:gpio:1.0">
+          <PORTMAPS>
+            <PORTMAP LOGICAL="TRI_I" PHYSICAL="gpio2_io_i"/>
           </PORTMAPS>
         </BUSINTERFACE>
       </BUSINTERFACES>
@@ -54398,7 +54398,7 @@
         <PORT DIR="O" NAME="event_latched" SIGIS="undef"/>
         <PORT DIR="O" NAME="event_pulse" SIGIS="undef" SIGNAME="pmod_debounce_sync_1_event_pulse">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="dwell_fcw_streamer_64_1" PORT="start_r"/>
+            <CONNECTION INSTANCE="transport_arm_0" PORT="trigger"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="rst_n" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="proc_sys_reset_0_peripheral_aresetn">
@@ -54567,7 +54567,6 @@
             <CONNECTION INSTANCE="photon_counting_pmod_sync_edge_0" PORT="rst_n"/>
             <CONNECTION INSTANCE="photon_counting_counts_average_0" PORT="rst_n"/>
             <CONNECTION INSTANCE="photon_counting_hist_counter_0" PORT="rst_n"/>
-            <CONNECTION INSTANCE="pdh_tones_0" PORT="rst_n"/>
             <CONNECTION INSTANCE="pdh_carrier_frequency" PORT="s_axi_aresetn"/>
             <CONNECTION INSTANCE="intensity_servo_axi" PORT="M09_ARESETN"/>
             <CONNECTION INSTANCE="pdh_modulation_frequency" PORT="s_axi_aresetn"/>
@@ -54594,6 +54593,9 @@
             <CONNECTION INSTANCE="pll_extension_axi" PORT="M30_ARESETN"/>
             <CONNECTION INSTANCE="laser_pll_0" PORT="rst_n"/>
             <CONNECTION INSTANCE="laser_pll_1" PORT="rst_n"/>
+            <CONNECTION INSTANCE="pdh_tones_0" PORT="rst_n"/>
+            <CONNECTION INSTANCE="transport_arm_0" PORT="rst_n"/>
+            <CONNECTION INSTANCE="transport_power_0" PORT="rst_n"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="0" NAME="peripheral_reset" POLARITY="ACTIVE_HIGH" RIGHT="0" SIGIS="rst"/>
@@ -59448,6 +59450,140 @@
         </BUSINTERFACE>
       </BUSINTERFACES>
     </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/transport_arm_0" HWVERSION="1.0" INSTANCE="transport_arm_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="transport_streamer_arm" VLNV="xilinx.com:module_ref:transport_streamer_arm:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_transport_arm_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="245760000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="usp_rf_data_converter_0_clk_adc1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="clk_adc1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="gpio_arm" SIGIS="undef" SIGNAME="axi_gpio_14_gpio2_io_o">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_gpio_14" PORT="gpio2_io_o"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="gpio_clk" SIGIS="clk" SIGNAME="zynq_ultra_ps_e_0_pl_clk0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="zynq_ultra_ps_e_0" PORT="pl_clk0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="gpio_done" SIGIS="undef" SIGNAME="transport_arm_0_gpio_done">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_gpio_16" PORT="gpio2_io_i"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst_n" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="proc_sys_reset_0_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="proc_sys_reset_0" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="start" SIGIS="undef" SIGNAME="transport_arm_0_start">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="dwell_fcw_streamer_64_1" PORT="start_r"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="streamer_active" SIGIS="undef" SIGNAME="dwell_fcw_streamer_64_1_active_r">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="dwell_fcw_streamer_64_1" PORT="active_r"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="trigger" SIGIS="undef" SIGNAME="pmod_debounce_sync_1_event_pulse">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="pmod_debounce_sync_1" PORT="event_pulse"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/transport_power_0" HWVERSION="1.0" INSTANCE="transport_power_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="beat_power_monitor" VLNV="xilinx.com:module_ref:beat_power_monitor:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_transport_power_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="127" NAME="I_tdata" RIGHT="0" SIGIS="undef" SIGNAME="axis_broadcaster_2_m_axis_tdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axis_broadcaster_2" PORT="m_axis_tdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="I_tvalid" SIGIS="undef" SIGNAME="axis_broadcaster_2_m_axis_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axis_broadcaster_2" PORT="m_axis_tvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="127" NAME="Q_tdata" RIGHT="0" SIGIS="undef" SIGNAME="axis_broadcaster_3_m_axis_tdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axis_broadcaster_3" PORT="m_axis_tdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Q_tvalid" SIGIS="undef" SIGNAME="axis_broadcaster_3_m_axis_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axis_broadcaster_3" PORT="m_axis_tvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="245760000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="usp_rf_data_converter_0_clk_adc1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="usp_rf_data_converter_0" PORT="clk_adc1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="power" RIGHT="0" SIGIS="undef" SIGNAME="transport_power_0_power">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="pdh_version" PORT="gpio2_io_i"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst_n" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="proc_sys_reset_0_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="proc_sys_reset_0" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES>
+        <BUSINTERFACE BUSNAME="axis_broadcaster_2_M01_AXIS" NAME="I" TYPE="SLAVE" VLNV="xilinx.com:interface:axis:1.0">
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
+          <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
+          <PARAMETER NAME="HAS_TLAST" VALUE="0"/>
+          <PARAMETER NAME="HAS_TREADY" VALUE="0"/>
+          <PARAMETER NAME="HAS_TSTRB" VALUE="0"/>
+          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
+          <PARAMETER NAME="LAYERED_METADATA" VALUE="undef"/>
+          <PARAMETER NAME="PHASE" VALUE="0.0"/>
+          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="16"/>
+          <PARAMETER NAME="TDEST_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="TID_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
+          <PORTMAPS>
+            <PORTMAP LOGICAL="TDATA" PHYSICAL="I_tdata"/>
+            <PORTMAP LOGICAL="TVALID" PHYSICAL="I_tvalid"/>
+          </PORTMAPS>
+        </BUSINTERFACE>
+        <BUSINTERFACE BUSNAME="axis_broadcaster_3_M01_AXIS" NAME="Q" TYPE="SLAVE" VLNV="xilinx.com:interface:axis:1.0">
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
+          <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
+          <PARAMETER NAME="HAS_TLAST" VALUE="0"/>
+          <PARAMETER NAME="HAS_TREADY" VALUE="0"/>
+          <PARAMETER NAME="HAS_TSTRB" VALUE="0"/>
+          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
+          <PARAMETER NAME="LAYERED_METADATA" VALUE="undef"/>
+          <PARAMETER NAME="PHASE" VALUE="0.0"/>
+          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="16"/>
+          <PARAMETER NAME="TDEST_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="TID_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
+          <PORTMAPS>
+            <PORTMAP LOGICAL="TDATA" PHYSICAL="Q_tdata"/>
+            <PORTMAP LOGICAL="TVALID" PHYSICAL="Q_tvalid"/>
+          </PORTMAPS>
+        </BUSINTERFACE>
+      </BUSINTERFACES>
+    </MODULE>
     <MODULE COREREVISION="9" FULLNAME="/usp_rf_data_converter_0" HWVERSION="2.6" INSTANCE="usp_rf_data_converter_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="usp_rf_data_converter" VLNV="xilinx.com:ip:usp_rf_data_converter:2.6">
       <DOCUMENTS>
         <DOCUMENT SOURCE="http://www.xilinx.com/cgi-bin/docs/ipdoc?c=usp_rf_data_converter;v=v2_6;d=pg269-rf-data-converter.pdf"/>
@@ -59918,7 +60054,7 @@
         <PARAMETER NAME="C_DAC2_FBDIV" VALUE="28"/>
         <PARAMETER NAME="C_DAC2_Fabric_Freq" VALUE="245.760"/>
         <PARAMETER NAME="C_DAC2_Fs_Max" VALUE="7.000"/>
-        <PARAMETER NAME="C_DAC2_Interpolation" VALUE="-1"/>
+        <PARAMETER NAME="C_DAC2_Interpolation" VALUE="2"/>
         <PARAMETER NAME="C_DAC2_Link_Coupling" VALUE="0"/>
         <PARAMETER NAME="C_DAC2_Multi_Tile_Sync" VALUE="false"/>
         <PARAMETER NAME="C_DAC2_OutDiv" VALUE="2"/>
@@ -60017,7 +60153,7 @@
         <PARAMETER NAME="C_DAC_Decoder_Mode33" VALUE="0"/>
         <PARAMETER NAME="C_DAC_Interpolation_Mode00" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Interpolation_Mode01" VALUE="4"/>
-        <PARAMETER NAME="C_DAC_Interpolation_Mode02" VALUE="2"/>
+        <PARAMETER NAME="C_DAC_Interpolation_Mode02" VALUE="4"/>
         <PARAMETER NAME="C_DAC_Interpolation_Mode03" VALUE="4"/>
         <PARAMETER NAME="C_DAC_Interpolation_Mode10" VALUE="4"/>
         <PARAMETER NAME="C_DAC_Interpolation_Mode11" VALUE="4"/>
@@ -60025,7 +60161,7 @@
         <PARAMETER NAME="C_DAC_Interpolation_Mode13" VALUE="4"/>
         <PARAMETER NAME="C_DAC_Interpolation_Mode20" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Interpolation_Mode21" VALUE="0"/>
-        <PARAMETER NAME="C_DAC_Interpolation_Mode22" VALUE="4"/>
+        <PARAMETER NAME="C_DAC_Interpolation_Mode22" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Interpolation_Mode23" VALUE="0"/>
         <PARAMETER NAME="C_DAC_Interpolation_Mode30" VALUE="0"/>
         <PARAMETER NAME="C_DAC_Interpolation_Mode31" VALUE="0"/>
@@ -60050,7 +60186,7 @@
         <PARAMETER NAME="C_DAC_MTS_Variable_Fabric_Width" VALUE="false"/>
         <PARAMETER NAME="C_DAC_Mixer_Mode00" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Mixer_Mode01" VALUE="0"/>
-        <PARAMETER NAME="C_DAC_Mixer_Mode02" VALUE="2"/>
+        <PARAMETER NAME="C_DAC_Mixer_Mode02" VALUE="0"/>
         <PARAMETER NAME="C_DAC_Mixer_Mode03" VALUE="0"/>
         <PARAMETER NAME="C_DAC_Mixer_Mode10" VALUE="0"/>
         <PARAMETER NAME="C_DAC_Mixer_Mode11" VALUE="0"/>
@@ -60058,7 +60194,7 @@
         <PARAMETER NAME="C_DAC_Mixer_Mode13" VALUE="0"/>
         <PARAMETER NAME="C_DAC_Mixer_Mode20" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Mixer_Mode21" VALUE="2"/>
-        <PARAMETER NAME="C_DAC_Mixer_Mode22" VALUE="0"/>
+        <PARAMETER NAME="C_DAC_Mixer_Mode22" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Mixer_Mode23" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Mixer_Mode30" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Mixer_Mode31" VALUE="2"/>
@@ -60066,7 +60202,7 @@
         <PARAMETER NAME="C_DAC_Mixer_Mode33" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Mixer_Type00" VALUE="1"/>
         <PARAMETER NAME="C_DAC_Mixer_Type01" VALUE="2"/>
-        <PARAMETER NAME="C_DAC_Mixer_Type02" VALUE="1"/>
+        <PARAMETER NAME="C_DAC_Mixer_Type02" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Mixer_Type03" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Mixer_Type10" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Mixer_Type11" VALUE="2"/>
@@ -60074,7 +60210,7 @@
         <PARAMETER NAME="C_DAC_Mixer_Type13" VALUE="2"/>
         <PARAMETER NAME="C_DAC_Mixer_Type20" VALUE="1"/>
         <PARAMETER NAME="C_DAC_Mixer_Type21" VALUE="3"/>
-        <PARAMETER NAME="C_DAC_Mixer_Type22" VALUE="2"/>
+        <PARAMETER NAME="C_DAC_Mixer_Type22" VALUE="1"/>
         <PARAMETER NAME="C_DAC_Mixer_Type23" VALUE="3"/>
         <PARAMETER NAME="C_DAC_Mixer_Type30" VALUE="3"/>
         <PARAMETER NAME="C_DAC_Mixer_Type31" VALUE="3"/>
@@ -60098,7 +60234,7 @@
         <PARAMETER NAME="C_DAC_Mode33" VALUE="0"/>
         <PARAMETER NAME="C_DAC_NCO_Freq00" VALUE="0.0"/>
         <PARAMETER NAME="C_DAC_NCO_Freq01" VALUE="0.09"/>
-        <PARAMETER NAME="C_DAC_NCO_Freq02" VALUE="0.0"/>
+        <PARAMETER NAME="C_DAC_NCO_Freq02" VALUE="0.085"/>
         <PARAMETER NAME="C_DAC_NCO_Freq03" VALUE="0.08"/>
         <PARAMETER NAME="C_DAC_NCO_Freq10" VALUE="0.0"/>
         <PARAMETER NAME="C_DAC_NCO_Freq11" VALUE="0"/>
@@ -60734,7 +60870,7 @@
         <PARAMETER NAME="DAC_Decoder_Mode33" VALUE="0"/>
         <PARAMETER NAME="DAC_Interpolation_Mode00" VALUE="2"/>
         <PARAMETER NAME="DAC_Interpolation_Mode01" VALUE="4"/>
-        <PARAMETER NAME="DAC_Interpolation_Mode02" VALUE="2"/>
+        <PARAMETER NAME="DAC_Interpolation_Mode02" VALUE="4"/>
         <PARAMETER NAME="DAC_Interpolation_Mode03" VALUE="4"/>
         <PARAMETER NAME="DAC_Interpolation_Mode10" VALUE="4"/>
         <PARAMETER NAME="DAC_Interpolation_Mode11" VALUE="4"/>
@@ -60742,7 +60878,7 @@
         <PARAMETER NAME="DAC_Interpolation_Mode13" VALUE="4"/>
         <PARAMETER NAME="DAC_Interpolation_Mode20" VALUE="2"/>
         <PARAMETER NAME="DAC_Interpolation_Mode21" VALUE="0"/>
-        <PARAMETER NAME="DAC_Interpolation_Mode22" VALUE="4"/>
+        <PARAMETER NAME="DAC_Interpolation_Mode22" VALUE="2"/>
         <PARAMETER NAME="DAC_Interpolation_Mode23" VALUE="0"/>
         <PARAMETER NAME="DAC_Interpolation_Mode30" VALUE="0"/>
         <PARAMETER NAME="DAC_Interpolation_Mode31" VALUE="0"/>
@@ -60767,7 +60903,7 @@
         <PARAMETER NAME="DAC_MTS_Variable_Fabric_Width" VALUE="false"/>
         <PARAMETER NAME="DAC_Mixer_Mode00" VALUE="2"/>
         <PARAMETER NAME="DAC_Mixer_Mode01" VALUE="0"/>
-        <PARAMETER NAME="DAC_Mixer_Mode02" VALUE="2"/>
+        <PARAMETER NAME="DAC_Mixer_Mode02" VALUE="0"/>
         <PARAMETER NAME="DAC_Mixer_Mode03" VALUE="0"/>
         <PARAMETER NAME="DAC_Mixer_Mode10" VALUE="0"/>
         <PARAMETER NAME="DAC_Mixer_Mode11" VALUE="0"/>
@@ -60775,7 +60911,7 @@
         <PARAMETER NAME="DAC_Mixer_Mode13" VALUE="0"/>
         <PARAMETER NAME="DAC_Mixer_Mode20" VALUE="2"/>
         <PARAMETER NAME="DAC_Mixer_Mode21" VALUE="2"/>
-        <PARAMETER NAME="DAC_Mixer_Mode22" VALUE="0"/>
+        <PARAMETER NAME="DAC_Mixer_Mode22" VALUE="2"/>
         <PARAMETER NAME="DAC_Mixer_Mode23" VALUE="2"/>
         <PARAMETER NAME="DAC_Mixer_Mode30" VALUE="2"/>
         <PARAMETER NAME="DAC_Mixer_Mode31" VALUE="2"/>
@@ -60783,7 +60919,7 @@
         <PARAMETER NAME="DAC_Mixer_Mode33" VALUE="2"/>
         <PARAMETER NAME="DAC_Mixer_Type00" VALUE="1"/>
         <PARAMETER NAME="DAC_Mixer_Type01" VALUE="2"/>
-        <PARAMETER NAME="DAC_Mixer_Type02" VALUE="1"/>
+        <PARAMETER NAME="DAC_Mixer_Type02" VALUE="2"/>
         <PARAMETER NAME="DAC_Mixer_Type03" VALUE="2"/>
         <PARAMETER NAME="DAC_Mixer_Type10" VALUE="2"/>
         <PARAMETER NAME="DAC_Mixer_Type11" VALUE="2"/>
@@ -60791,7 +60927,7 @@
         <PARAMETER NAME="DAC_Mixer_Type13" VALUE="2"/>
         <PARAMETER NAME="DAC_Mixer_Type20" VALUE="1"/>
         <PARAMETER NAME="DAC_Mixer_Type21" VALUE="3"/>
-        <PARAMETER NAME="DAC_Mixer_Type22" VALUE="2"/>
+        <PARAMETER NAME="DAC_Mixer_Type22" VALUE="1"/>
         <PARAMETER NAME="DAC_Mixer_Type23" VALUE="3"/>
         <PARAMETER NAME="DAC_Mixer_Type30" VALUE="3"/>
         <PARAMETER NAME="DAC_Mixer_Type31" VALUE="3"/>
@@ -60815,7 +60951,7 @@
         <PARAMETER NAME="DAC_Mode33" VALUE="0"/>
         <PARAMETER NAME="DAC_NCO_Freq00" VALUE="0.0"/>
         <PARAMETER NAME="DAC_NCO_Freq01" VALUE="0.09"/>
-        <PARAMETER NAME="DAC_NCO_Freq02" VALUE="0.0"/>
+        <PARAMETER NAME="DAC_NCO_Freq02" VALUE="0.085"/>
         <PARAMETER NAME="DAC_NCO_Freq03" VALUE="0.08"/>
         <PARAMETER NAME="DAC_NCO_Freq10" VALUE="0.0"/>
         <PARAMETER NAME="DAC_NCO_Freq11" VALUE="0"/>
@@ -61271,8 +61407,6 @@
             <CONNECTION INSTANCE="photon_counting_pmod_sync_edge_0" PORT="clk"/>
             <CONNECTION INSTANCE="photon_counting_counts_average_0" PORT="clk"/>
             <CONNECTION INSTANCE="photon_counting_hist_counter_0" PORT="clk"/>
-            <CONNECTION INSTANCE="pdh_tones_0" PORT="clk"/>
-            <CONNECTION INSTANCE="pdh_tones_0" PORT="gpio_clk"/>
             <CONNECTION INSTANCE="pdh_carrier_frequency" PORT="s_axi_aclk"/>
             <CONNECTION INSTANCE="intensity_servo_axi" PORT="M09_ACLK"/>
             <CONNECTION INSTANCE="pdh_modulation_frequency" PORT="s_axi_aclk"/>
@@ -61280,7 +61414,6 @@
             <CONNECTION INSTANCE="pll_extension_axi" PORT="M22_ACLK"/>
             <CONNECTION INSTANCE="photon_counter_contr_0" PORT="ap_clk"/>
             <CONNECTION INSTANCE="servo_mux_0" PORT="clk"/>
-            <CONNECTION INSTANCE="AxisConstant14Samples_1" PORT="aclk"/>
             <CONNECTION INSTANCE="pll_scan" PORT="s_axi_aclk"/>
             <CONNECTION INSTANCE="pll_extension_axi" PORT="M23_ACLK"/>
             <CONNECTION INSTANCE="pll_sweep" PORT="s_axi_aclk"/>
@@ -61303,6 +61436,10 @@
             <CONNECTION INSTANCE="laser_pll_0" PORT="clk"/>
             <CONNECTION INSTANCE="laser_pll_1" PORT="clk"/>
             <CONNECTION INSTANCE="phase_mux_0" PORT="clk"/>
+            <CONNECTION INSTANCE="pdh_tones_0" PORT="clk"/>
+            <CONNECTION INSTANCE="pdh_tones_0" PORT="gpio_clk"/>
+            <CONNECTION INSTANCE="transport_arm_0" PORT="clk"/>
+            <CONNECTION INSTANCE="transport_power_0" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="245760000" DIR="O" NAME="clk_adc2" SIGIS="clk"/>
@@ -61463,19 +61600,14 @@
             <CONNECTION INSTANCE="PostCordicExtension_0" PORT="m_axis_tvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="127" NAME="s02_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="pdh_tones_0_m_ref_tdata">
+        <PORT DIR="I" LEFT="127" NAME="s02_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="AXISConstant_1_m_axis_tdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="pdh_tones_0" PORT="m_ref_tdata"/>
+            <CONNECTION INSTANCE="AXISConstant_1" PORT="m_axis_tdata"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="s02_axis_tready" SIGIS="undef" SIGNAME="pdh_tones_0_m_ref_tready">
+        <PORT DIR="I" NAME="s02_axis_tvalid" SIGIS="undef" SIGNAME="AXISConstant_1_m_axis_tvalid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="pdh_tones_0" PORT="m_ref_tready"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="s02_axis_tvalid" SIGIS="undef" SIGNAME="pdh_tones_0_m_ref_tvalid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="pdh_tones_0" PORT="m_ref_tvalid"/>
+            <CONNECTION INSTANCE="AXISConstant_1" PORT="m_axis_tvalid"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="127" NAME="s03_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="sync_axis_power_mod_0_m_axis_tdata">
@@ -61574,14 +61706,19 @@
             <CONNECTION INSTANCE="pdh_tones_0" PORT="m_sum_tvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="223" NAME="s22_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="AxisConstant14Samples_1_m_axis_tdata">
+        <PORT DIR="I" LEFT="223" NAME="s22_axis_tdata" RIGHT="0" SIGIS="undef" SIGNAME="pdh_tones_0_m_ref_tdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="AxisConstant14Samples_1" PORT="m_axis_tdata"/>
+            <CONNECTION INSTANCE="pdh_tones_0" PORT="m_ref_tdata"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="s22_axis_tvalid" SIGIS="undef" SIGNAME="AxisConstant14Samples_1_m_axis_tvalid">
+        <PORT DIR="O" NAME="s22_axis_tready" SIGIS="undef" SIGNAME="pdh_tones_0_m_ref_tready">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="AxisConstant14Samples_1" PORT="m_axis_tvalid"/>
+            <CONNECTION INSTANCE="pdh_tones_0" PORT="m_ref_tready"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="s22_axis_tvalid" SIGIS="undef" SIGNAME="pdh_tones_0_m_ref_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="pdh_tones_0" PORT="m_ref_tvalid"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="245760000" DIR="I" NAME="s2_axis_aclk" SIGIS="clk" SIGNAME="usp_rf_data_converter_0_clk_adc1">
@@ -62040,7 +62177,7 @@
             <PORTMAP LOGICAL="TVALID" PHYSICAL="s01_axis_tvalid"/>
           </PORTMAPS>
         </BUSINTERFACE>
-        <BUSINTERFACE BUSNAME="pdh_tones_0_m_ref" NAME="s02_axis" TYPE="TARGET" VLNV="xilinx.com:interface:axis:1.0">
+        <BUSINTERFACE BUSNAME="AXISConstant_1_m_axis" NAME="s02_axis" TYPE="TARGET" VLNV="xilinx.com:interface:axis:1.0">
           <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
@@ -62056,7 +62193,6 @@
           <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
           <PORTMAPS>
             <PORTMAP LOGICAL="TDATA" PHYSICAL="s02_axis_tdata"/>
-            <PORTMAP LOGICAL="TREADY" PHYSICAL="s02_axis_tready"/>
             <PORTMAP LOGICAL="TVALID" PHYSICAL="s02_axis_tvalid"/>
           </PORTMAPS>
         </BUSINTERFACE>
@@ -62178,7 +62314,7 @@
             <PORTMAP LOGICAL="TVALID" PHYSICAL="s20_axis_tvalid"/>
           </PORTMAPS>
         </BUSINTERFACE>
-        <BUSINTERFACE BUSNAME="AxisConstant14Samples_1_m_axis" NAME="s22_axis" TYPE="TARGET" VLNV="xilinx.com:interface:axis:1.0">
+        <BUSINTERFACE BUSNAME="pdh_tones_0_m_ref" NAME="s22_axis" TYPE="TARGET" VLNV="xilinx.com:interface:axis:1.0">
           <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_usp_rf_data_converter_0_0_clk_adc1"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="245760000"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
@@ -62194,6 +62330,7 @@
           <PARAMETER NAME="TUSER_WIDTH" VALUE="0"/>
           <PORTMAPS>
             <PORTMAP LOGICAL="TDATA" PHYSICAL="s22_axis_tdata"/>
+            <PORTMAP LOGICAL="TREADY" PHYSICAL="s22_axis_tready"/>
             <PORTMAP LOGICAL="TVALID" PHYSICAL="s22_axis_tvalid"/>
           </PORTMAPS>
         </BUSINTERFACE>
@@ -64791,6 +64928,7 @@
             <CONNECTION INSTANCE="axi_gpio_17" PORT="s_axi_aclk"/>
             <CONNECTION INSTANCE="servo_mux_0" PORT="gpio_clk"/>
             <CONNECTION INSTANCE="phase_mux_0" PORT="gpio_clk"/>
+            <CONNECTION INSTANCE="transport_arm_0" PORT="gpio_clk"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="0" NAME="pl_ps_irq0" RIGHT="0" SENSITIVITY="LEVEL_HIGH" SIGIS="INTERRUPT"/>

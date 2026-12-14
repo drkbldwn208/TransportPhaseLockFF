@@ -1,0 +1,32 @@
+{
+  "restored": {
+    "state_bound_fraction": 0.6130784297406997,
+    "samples": 494240,
+    "tones": 214,
+    "state_peak_fraction": 0.4373106360435486,
+    "max_common_grid_complex_error": 7.74658039202901e-05,
+    "max_rtl_error_dB_gain_above_0p005": 0.0012641406058501847,
+    "max_rtl_error_deg_gain_above_0p005": 0.0066664143479589055,
+    "max_rtl_complex_error": 3.882179458467253e-05
+  },
+  "legacy": {
+    "state_bound_fraction": 0.7276290509145372,
+    "samples": 494240,
+    "tones": 214,
+    "state_peak_fraction": 0.029032886028289795,
+    "max_common_grid_complex_error": 0.0,
+    "max_rtl_error_dB_gain_above_0p005": 0.0009836369872872658,
+    "max_rtl_error_deg_gain_above_0p005": 0.004654238814809496,
+    "max_rtl_complex_error": 6.447648275681853e-05
+  },
+  "damped": {
+    "state_bound_fraction": 0.5822434693685534,
+    "samples": 494240,
+    "tones": 214,
+    "state_peak_fraction": 0.5822433829307556,
+    "max_common_grid_complex_error": 7.330311214411291e-05,
+    "max_rtl_error_dB_gain_above_0p005": 0.0011410814149847796,
+    "max_rtl_error_deg_gain_above_0p005": 0.00984160119914046,
+    "max_rtl_complex_error": 4.0878311915786206e-05
+  }
+}

@@ -1,0 +1,6 @@
+STEMlab 125-14 v1.1 / xc7z010clg400-1 / Vivado 2024.1
+Post-route worst setup slack 0.047 ns, worst hold slack 0.019 ns.
+125 MHz IN1 -> loop FRA equalizer -> OUT1 (10 clocks in bypass); independent phase-reset DDS burst on OUT2. DMA 15.625 MS/s, signed int16 IN1 then IN2.
+eq_control 0x40040000: CH1 mode (0 mute, 1 bypass, 2 filter), CH2 routing bit 3, mode bits 2:1, clipped bit 0.
+rd_tone: FCW and peak codes; rd_control: arm and status 0x52440200|flags; rd_length: total samples.
+rd_window: pre and burst lengths in sample periods; DMA rd_dma length width 26.

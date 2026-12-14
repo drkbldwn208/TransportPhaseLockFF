@@ -1,0 +1,15 @@
+controller,frequency_kHz,return_gain_dB,disturbance_rejection_dB
+new notch,50,0.6144508,5.37887
+new notch,100,-2.262038,1.563201
+new notch,150,-10.2446,-2.944433
+new notch,175,-12.65084,-2.016037
+new notch,190,-10.17315,-1.92532
+new notch,207.925,-35.03826,-0.12022
+new notch,209.75,-22.83927,-0.06752112
+new notch,213.05,-16.17975,1.129283
+new notch,220,-32.27728,-0.1126946
+new notch,225,-36.38241,-0.06903633
+new notch,250,-11.28187,2.083536
+new notch,275,-12.13044,-0.8561557
+new notch,300,-10.32193,2.310346
+new notch,400,-4.863748,0.9742732

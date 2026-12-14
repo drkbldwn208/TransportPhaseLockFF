@@ -1,0 +1,5 @@
+Drive path: custom_150V_electrode
+Notes: 
+Slow frequency lock on, fast loop open. LO below beat by 2e+06 Hz.
+IN1=mixer IF, IN2=drive at amplifier input. ADC ranges: (1.0, 1.0) V peak.
+OUT2=150 peak codes, capture=0.008 s, settle=0.08 s.

@@ -1,0 +1,91 @@
+controller,dataset,extra_delay_error_ns,cap_V_V,limiting_kHz
+legacy,Dec 11 fitted grid,0,0.05261237,30
+legacy,Dec 11 fitted grid,20,0.05252271,30
+legacy,Dec 10 rep 1,0,0.08672898,90
+legacy,Dec 10 rep 1,20,0.08562132,90
+legacy,Dec 10 rep 2,0,0.09168694,90
+legacy,Dec 10 rep 2,20,0.09084224,90
+legacy,Dec 10 rep 3,0,0.1043936,90
+legacy,Dec 10 rep 3,20,0.1016922,90
+legacy,Dec 10 rep 4,0,0.09236534,90
+legacy,Dec 10 rep 4,20,0.09190833,90
+legacy,Dec 11 rep 1,0,0.05306712,30
+legacy,Dec 11 rep 1,20,0.05299093,30
+legacy,Dec 11 rep 2,0,0.05457219,30
+legacy,Dec 11 rep 2,20,0.05444939,30
+legacy,Dec 11 rep 3,0,0.05050989,30
+legacy,Dec 11 rep 3,20,0.05043463,30
+legacy,Dec 11 rep 4,0,0.05029963,30
+legacy,Dec 11 rep 4,20,0.05023181,30
+legacy,Dec 13 down rep 1,0,0.155084,213
+legacy,Dec 13 down rep 1,20,0.1521266,213
+legacy,Dec 13 down rep 2,0,0.1590552,212.5
+legacy,Dec 13 down rep 2,20,0.1569006,213
+legacy,Dec 13 up rep 1,0,0.1589291,212.75
+legacy,Dec 13 up rep 1,20,0.1578021,212.75
+legacy,Dec 13 up rep 2,0,0.1537911,213
+legacy,Dec 13 up rep 2,20,0.1509939,213
+legacy,cluster shifted -500 Hz,0,0.1748071,212.175
+legacy,cluster shifted -500 Hz,20,0.1727784,212.2
+legacy,cluster shifted +500 Hz,0,0.1736455,213.05
+legacy,cluster shifted +500 Hz,20,0.1713076,213.075
+balanced,Dec 11 fitted grid,0,1.213389,207.65
+balanced,Dec 11 fitted grid,20,1.208271,207.625
+balanced,Dec 10 rep 1,0,1.115073,300.2
+balanced,Dec 10 rep 1,20,1.065988,300.2
+balanced,Dec 10 rep 2,0,1.151577,207.475
+balanced,Dec 10 rep 2,20,1.124139,300.6
+balanced,Dec 10 rep 3,0,1.212846,207.525
+balanced,Dec 10 rep 3,20,1.201898,207.325
+balanced,Dec 10 rep 4,0,1.204956,207.6
+balanced,Dec 10 rep 4,20,1.159402,300.6
+balanced,Dec 11 rep 1,0,1.14542,179.5
+balanced,Dec 11 rep 1,20,1.074562,179.5
+balanced,Dec 11 rep 2,0,1.132965,383
+balanced,Dec 11 rep 2,20,1.050306,383
+balanced,Dec 11 rep 3,0,1.138537,588
+balanced,Dec 11 rep 3,20,1.109529,588
+balanced,Dec 11 rep 4,0,1.157237,207.6
+balanced,Dec 11 rep 4,20,1.101359,179
+balanced,Dec 13 down rep 1,0,1.415481,207.5
+balanced,Dec 13 down rep 1,20,1.392795,207.5
+balanced,Dec 13 down rep 2,0,1.336675,207.5
+balanced,Dec 13 down rep 2,20,1.315097,207.5
+balanced,Dec 13 up rep 1,0,1.31164,207.75
+balanced,Dec 13 up rep 1,20,1.305518,207.75
+balanced,Dec 13 up rep 2,0,1.264641,207.75
+balanced,Dec 13 up rep 2,20,1.260714,207.75
+balanced,cluster shifted -500 Hz,0,1.193851,207.125
+balanced,cluster shifted -500 Hz,20,1.189812,207.125
+balanced,cluster shifted +500 Hz,0,1.232626,208.175
+balanced,cluster shifted +500 Hz,20,1.226155,208.15
+new notch,Dec 11 fitted grid,0,3.058299,125
+new notch,Dec 11 fitted grid,20,2.925141,125
+new notch,Dec 10 rep 1,0,3.348403,135
+new notch,Dec 10 rep 1,20,3.27674,135
+new notch,Dec 10 rep 2,0,3.175244,125
+new notch,Dec 10 rep 2,20,2.984216,125
+new notch,Dec 10 rep 3,0,4.396129,180
+new notch,Dec 10 rep 3,20,4.304993,180
+new notch,Dec 10 rep 4,0,3.194398,130
+new notch,Dec 10 rep 4,20,3.086236,130
+new notch,Dec 11 rep 1,0,2.805766,176
+new notch,Dec 11 rep 1,20,2.689084,175.5
+new notch,Dec 11 rep 2,0,2.806135,176
+new notch,Dec 11 rep 2,20,2.699869,176
+new notch,Dec 11 rep 3,0,2.785495,588
+new notch,Dec 11 rep 3,20,2.732954,175.75
+new notch,Dec 11 rep 4,0,2.631666,176
+new notch,Dec 11 rep 4,20,2.543983,176
+new notch,Dec 13 down rep 1,0,6.840658,207.5
+new notch,Dec 13 down rep 1,20,6.743257,207.5
+new notch,Dec 13 down rep 2,0,6.45913,207.5
+new notch,Dec 13 down rep 2,20,6.366475,207.5
+new notch,Dec 13 up rep 1,0,6.42624,207.75
+new notch,Dec 13 up rep 1,20,6.403956,207.75
+new notch,Dec 13 up rep 2,0,6.204289,207.75
+new notch,Dec 13 up rep 2,20,6.192324,207.75
+new notch,cluster shifted -500 Hz,0,5.806285,207.1
+new notch,cluster shifted -500 Hz,20,5.78871,207.1
+new notch,cluster shifted +500 Hz,0,6.072443,208.15
+new notch,cluster shifted +500 Hz,20,6.043373,208.15

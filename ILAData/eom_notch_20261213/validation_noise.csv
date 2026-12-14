@@ -1,0 +1,55 @@
+controller,noise_record,low_kHz,high_kHz,fast_open_rad_rms,closed_rad_rms
+legacy,slow_train,30,50,0.9884819,1.278326
+legacy,slow_train,50,100,0.5759304,0.6267538
+legacy,slow_train,100,175,0.2348907,0.2467547
+legacy,slow_train,175,200,0.08842709,0.09482612
+legacy,slow_train,200,225,0.08106891,0.0840271
+legacy,slow_train,225,300,0.1301076,0.1341194
+legacy,slow_train,50,300,0.6466753,0.6983901
+legacy,slow_train,30,300,1.181222,1.456663
+legacy,slow_train,300,580,0.1770718,0.1815183
+legacy,slow_holdout,30,50,0.9420997,1.144347
+legacy,slow_holdout,50,100,0.4321039,0.4695137
+legacy,slow_holdout,100,175,0.2126891,0.2226955
+legacy,slow_holdout,175,200,0.08756654,0.09390651
+legacy,slow_holdout,200,225,0.07945419,0.08224004
+legacy,slow_holdout,225,300,0.1290753,0.1330599
+legacy,slow_holdout,50,300,0.5124371,0.5507478
+legacy,slow_holdout,30,300,1.072447,1.269982
+legacy,slow_holdout,300,580,0.1724467,0.1767797
+balanced,slow_train,30,50,0.9884819,0.9373357
+balanced,slow_train,50,100,0.5759304,0.4603259
+balanced,slow_train,100,175,0.2348907,0.2277171
+balanced,slow_train,175,200,0.08842709,0.1129283
+balanced,slow_train,200,225,0.08106891,0.09259499
+balanced,slow_train,225,300,0.1301076,0.1266998
+balanced,slow_train,50,300,0.6466753,0.5487572
+balanced,slow_train,30,300,1.181222,1.086155
+balanced,slow_train,300,580,0.1770718,0.1928428
+balanced,slow_holdout,30,50,0.9420997,0.8466777
+balanced,slow_holdout,50,100,0.4321039,0.3524981
+balanced,slow_holdout,100,175,0.2126891,0.2093123
+balanced,slow_holdout,175,200,0.08756654,0.1119293
+balanced,slow_holdout,200,225,0.07945419,0.09047498
+balanced,slow_holdout,225,300,0.1290753,0.1256258
+balanced,slow_holdout,50,300,0.5124371,0.4522856
+balanced,slow_holdout,30,300,1.072447,0.9599091
+balanced,slow_holdout,300,580,0.1724467,0.1881811
+new notch,slow_train,30,50,0.9884819,0.9885159
+new notch,slow_train,50,100,0.5759304,0.3920732
+new notch,slow_train,100,175,0.2348907,0.2695371
+new notch,slow_train,175,200,0.08842709,0.105863
+new notch,slow_train,200,225,0.08106891,0.08633904
+new notch,slow_train,225,300,0.1301076,0.1193806
+new notch,slow_train,50,300,0.6466753,0.5092001
+new notch,slow_train,30,300,1.181222,1.111957
+new notch,slow_train,300,580,0.1770718,0.1765085
+new notch,slow_holdout,30,50,0.9420997,0.8839201
+new notch,slow_holdout,50,100,0.4321039,0.310062
+new notch,slow_holdout,100,175,0.2126891,0.2486141
+new notch,slow_holdout,175,200,0.08756654,0.1049041
+new notch,slow_holdout,200,225,0.07945419,0.08449959
+new notch,slow_holdout,225,300,0.1290753,0.1184303
+new notch,slow_holdout,50,300,0.5124371,0.4360255
+new notch,slow_holdout,30,300,1.072447,0.985613
+new notch,slow_holdout,300,580,0.1724467,0.1719279

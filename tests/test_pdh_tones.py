@@ -1,6 +1,6 @@
-"""Current PDH3 DDS and photon-counter simulation entry point.
+"""Current PDH4 DDS and photon-counter simulation entry point.
 
-The earlier fixed-period PDH2 testbench is historical. PDH3 is checked against
+The earlier fixed-period PDH2 testbench is historical. PDH4 is checked against
 frequency-word arithmetic and direct cosine evaluation by the following test.
 """
 from pathlib import Path

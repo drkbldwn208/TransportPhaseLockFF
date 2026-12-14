@@ -52,7 +52,7 @@
         "m_sum_tdata": [ { "direction": "out", "size_left": "223", "size_right": "0" } ],
         "m_sum_tvalid": [ { "direction": "out" } ],
         "m_sum_tready": [ { "direction": "in", "driver_value": "1" } ],
-        "m_ref_tdata": [ { "direction": "out", "size_left": "127", "size_right": "0" } ],
+        "m_ref_tdata": [ { "direction": "out", "size_left": "223", "size_right": "0" } ],
         "m_ref_tvalid": [ { "direction": "out" } ],
         "m_ref_tready": [ { "direction": "in", "driver_value": "1" } ]
       },
@@ -87,7 +87,7 @@
           "abstraction_type": "xilinx.com:interface:axis_rtl:1.0",
           "mode": "master",
           "parameters": {
-            "TDATA_NUM_BYTES": [ { "value": "16", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
+            "TDATA_NUM_BYTES": [ { "value": "28", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
             "TDEST_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
             "TID_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],
             "TUSER_WIDTH": [ { "value": "0", "value_src": "constant", "value_permission": "bd_and_user", "resolve_type": "generated", "format": "long", "is_ips_inferred": true, "is_static_object": false } ],

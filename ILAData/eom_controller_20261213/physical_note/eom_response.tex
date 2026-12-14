@@ -1,0 +1,229 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.82in,top=.70in,bottom=.80in]{geometry}
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\ifdefined\XeTeXversion
+\DeclareFontFamily{TU}{labsans}{}
+\DeclareFontShape{TU}{labsans}{m}{n}{<-> "[fonts/LiberationSans-Regular.ttf]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{labsans}{b}{n}{<-> "[fonts/LiberationSans-Bold.ttf]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{labsans}{bx}{n}{<-> ssub*labsans/b/n}{}
+\renewcommand{\sfdefault}{labsans}
+\fi
+\definecolor{ink}{HTML}{1C3649}
+\definecolor{sea}{HTML}{006F71}
+\definecolor{slate}{HTML}{40596B}
+\definecolor{mist}{HTML}{E9F3F3}
+\definecolor{rust}{HTML}{AD4815}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Why the Matisse optical beat rings after the EOM drive stops},pdfauthor={Laboratory analysis},pdfsubject={Optical frequency actuation, mode interference and feedback limits}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.43em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\makeatletter
+\def\ps@lab{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\small\sffamily Matisse \enspace / \enspace Intracavity electro-optic tuning\hfil 13 December 2026 \quad\textbf{\thepage}}
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{lab}
+\newcommand{\pagehead}[3]{\pdfbookmark[1]{#3}{page#1}{\color{sea}\sffamily\bfseries\small #1 \enspace/\enspace #2\hfill EOM \quad 195--245 kHz\par}\vspace{4pt}{\color{sea}\hrule height .7pt}\vspace{10pt}{\sffamily\color{ink}\bfseries\fontsize{19}{22}\selectfont #3\par}\vspace{1pt}}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{sea}#1\par}\vspace{-2pt}}
+\newcommand{\captext}[1]{{\color{slate}\small #1\par}}
+\newcommand{\graphic}[1]{\par\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\us}{\,\mu\mathrm{s}}
+\newcommand{\khz}{\,\mathrm{kHz}}
+\newcommand{\MHV}{\,\mathrm{MHz/V}}
+\newcommand{\Eq}{\mathcal{H}}
+\newcommand{\lab}[1]{\textsf{\bfseries\color{sea}#1}}
+\renewcommand{\arraystretch}{1.10}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pagehead{01}{OBSERVATION}{Why the beat moves more after drive switch-off}
+At a drive frequency of \textbf{220.44 kHz}, the optical beat oscillated by only \textbf{31 kHz peak} while the voltage was on. About \textbf{64 µs} after switch-off, the oscillation reached \textbf{180 kHz peak}. An independently fitted model predicted this increase.
+
+\graphic{burst}
+\captext{\textbf{Fig. 1.} The gray region shows the end of a 2 ms burst. Each point is the magnitude of a coherent mean over 16 repetitions, with the standard error of the complex mean shaded. The orange prediction uses the measured voltage waveform and the optical sweep from two days earlier. The vertical scales differ.}
+
+\subhead{How a minimum can conceal a strong response}
+An electric field changes the optical path promptly. It may also excite vibrations of the crystal or its mount. The vibrations change the optical path again, with their own phase. At 220.44 kHz these contributions nearly cancel. Turning off the voltage removes the prompt contribution first. The remaining vibrations beat against each other as they decay. A weak driven signal can therefore coexist with a large stored excitation.
+
+For example, just before switch-off at 220.44 kHz, the fitted steady-state phasors in MHz/V are
+\[
+\underbrace{+1.079}_{\rm prompt}+\underbrace{(-1.214+0.234\,\ii)}_{\rm six\ modes}
+=-0.135+0.234\,\ii .
+\]
+We omit a common phase delay here. At 0.159 V peak, the prompt term alone would produce 172 kHz peak. The sum gives 43 kHz, close to the observed 31 kHz. The remaining modes have different frequencies once the drive stops, so the largest excursion can happen later.
+
+At 219.36 kHz the driven signal is already large. Both records reveal motion persisting for hundreds of microseconds. A model with prompt tuning and six damped modes accounts for about 92\% of the squared error left by a prompt-only prediction of the post-burst signals across all ten drive frequencies.
+
+\boxnote{\lab{What the experiment establishes.} The optical response has a long memory after the \emph{preamp input} goes quiet. Measurements with two electrodes and two amplifier paths favor a common electromechanical origin. A measurement of the loaded output voltage during the decay is still needed to separate electrical ringing from strain in the optical assembly.}
+
+\vfill
+\captext{\textbf{Scope.} This note concerns the Matisse optical beat with the fast optical feedback open. All frequencies of modulation are offsets from the beat carrier. All voltages refer to the stated input connection.}
+\newpage
+\pagehead{02}{PHYSICAL MODEL}{Two routes from voltage to optical frequency}
+For a fixed longitudinal mode the round-trip phase obeys $\Phi(\nu,q,V)=2\pi m$. Linearizing this condition gives $\delta\nu=-\delta\Phi_{\rm ext}/(2\pi T_g)$, where $T_g=(\partial\Phi/\partial\nu)/(2\pi)$ is the round-trip group delay. The external phase perturbation can come from a field-induced index change, a strain-induced index change, or a change in geometric path length.
+
+\graphic{paths}
+\captext{\textbf{Fig. 2.} The field-to-strain conversion could be inverse piezoelectric coupling. Strain can affect the light through the photoelastic response and displacement of surfaces. The detected beat sees their signed sum.}
+
+\subhead{A local linear model}
+Let $V$ be the input to the preamplifier and $u(t)=V(t-t_e)$, with a smooth local lag represented by $t_e=185$ ns. The amplifier gain and the choice of beat sign are absorbed into the constants. With one generalized displacement $q_j$ per mechanical mode,
+\[
+\ddot q_j+\gamma_j\dot q_j+\omega_j^2 q_j=b_j u,\qquad
+\delta\nu_{\rm beat}=G_0u+\sum_j c_j q_j .
+\]
+The fitted frequency response uses $p=s/(2\pi)$, so $p=\ii f$ for a sinusoid at $f$ Hz. Put $f_j=\omega_j/(2\pi)$, $B_j=\gamma_j/(2\pi)$ and $G_j=b_jc_j/(\omega_j\gamma_j)$. Then
+\[
+\boxed{\displaystyle H_\nu(s)=\frac{\delta\nu_{\rm beat}(s)}{V(s)}
+=e^{-s t_e}\left[G_0+\sum_{j=1}^6\frac{G_j f_j B_j}{p^2+B_jp+f_j^2}\right] .}
+\]
+At $f=f_j$, mode $j$ alone contributes $-\ii G_j$ before the delay. The excitation overlap $b_j$ and optical readout overlap $c_j$ can have opposite signs. A negative weight is compatible with positive damping. Only their product is identifiable here.
+
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$f_j$ (kHz) & $B_j$ (kHz) & $G_j$ (MHz/V) & $Q_j=f_j/B_j$ & $\tau_j$ (µs)\\
+\midrule
+207.743&1.793&$+2.670$&116&178\\
+209.957&1.466&$+2.062$&143&217\\
+212.917&3.072&$+2.709$&69&104\\
+219.363&0.754&$-1.565$&291&422\\
+225.646&2.559&$-3.291$&88&124\\
+239.287&3.228&$-0.968$&74&99\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{The fitted prompt term is $G_0=1.079\MHV$. For each isolated mode $B_j$ approximates the full width at half power. Its amplitude decays as $\exp(-\pi B_j t)$, giving $\tau_j=1/(\pi B_j)$ for $B_j$ in Hz. The measured peak of the sum can shift away from the individual mode center.}
+\newpage
+\pagehead{03}{FREQUENCY SWEEP}{Does the phase really turn through a full cycle?}
+The December 11 optical sweep supplied 377 frequencies in the local fit window, with four accepted records each. The fit uses both quadratures of the mean of repeats 1--3 and real, signed mode weights. The fourth repeat tests the fit. No zero locations were specified.
+
+\par\centerline{\includegraphics[width=.95\linewidth]{figures/sweep.pdf}}\par
+\captext{\textbf{Fig. 3.} The points are the complex means of all four repeats, unwrapped in frequency order. The two model magnitudes coincide. The dashed phase is an alternative obtained by reflecting one zero pair, as described on page 5. The shaded interval contains the optical minimum.}
+
+\subhead{Which parts of the fit matter?}
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Model & Dec 11, repeat 4 & Dec 10, separate sweep\\
+\midrule
+Smooth complex background & 1.842 & 1.739\\
+Six modes, nonnegative weights & 0.980 & 0.387\\
+\textbf{Six modes, signed weights} & \textbf{0.213} & \textbf{0.183}\\
+Empirical fit with complex residues & 0.169 & 0.137\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Entries are complex RMS errors in MHz/V. The older sweep samples fewer points near the minimum. The empirical fit has extra freedom in the background and residues.}
+
+Near 220.625 kHz the mean is only 0.050 MHz/V with a complex standard error of about 0.08 MHz/V. Phase at that point is poorly determined. Resampling the four repeats at each frequency gave one negative turn in 954 of 1,000 trials over 195--235 kHz. The independent burst test supplies stronger evidence than the angle of the weakest point.
+With $D_j=p^2+B_jp+f_j^2$, the numerator of the sum on page 2 is
+\[
+N(p)=G_0\prod_jD_j+\sum_j G_j f_j B_j\prod_{k\ne j}D_k .
+\]
+Its six pairs of roots give the zeros. They require no additional physical oscillators.
+\newpage
+\pagehead{04}{HARDWARE CHECKS}{The same pattern appears through three paths}
+The December 13 sweeps used the custom preamp and high-voltage amplifier on the $\pm150$ V electrode, the Red Pitaya directly on the $\pm15$ V electrode, and the Sirah electronics at an X-box setting of 50.6. The lower-voltage electrode test kept the intermediate electronics attached with the FALC off.
+
+\graphic{electrodes}
+\captext{\textbf{Fig. 4.} Each trace averages the two upward and two downward records at 87 frequencies. To compare shapes, the magnitude is divided by its median ratio to the custom path in 205--215 kHz. The phase is unwrapped independently and set to zero at 195 kHz for display.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Configuration & Median input (mVpp) & Gain ratio & Net phase change\\
+\midrule
+Custom, $\pm150$ V & 39.8 & 1.000 & $-353^\circ$\\
+Direct, $\pm15$ V & 1592 & 0.0228 & $-366^\circ$\\
+Sirah, final scan & 264 & 0.742 & $-362^\circ$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The ratio compares response per volt at each \emph{input}. It includes electronics. After reversing their relative polarity for comparison, the direct and Sirah paths respectively lead by $10^\circ$ and lag by $62^\circ$ relative to the custom path in 205--215 kHz. Check the actual feedback sign separately.
+
+The final Sirah scan at 21:36 had 348 accepted records. Earlier runs were less repeatable, including a reported upstream unlock. This comparison characterizes one Sirah setting. The common turn in phase survives changes in amplifier, electrode and drive amplitude, although the gains and smooth delays differ.
+
+\subhead{An independent check of the amplifier}
+Six loaded voltage measurements at 200, 205, 207.9, 209, 209.7 and 213 kHz gave 43.08--43.29 V/V and $-14.67^\circ$ to $-14.03^\circ$. At the sampled points, these small changes cannot explain the optical triplet. The measurements stop at 213 kHz and used a tee and an extra coaxial cable. They leave the 219--226 kHz electrical response unresolved.
+\newpage
+\pagehead{05}{TRANSIENT TEST}{Can a different zero explain the same magnitude?}
+The fitted numerator has a conjugate pair in the right half-plane, $z/(2\pi)=(4.43+\ii\,219.28)\khz$ and its conjugate. Reflecting just this pair produces a causal comparison model with the same poles and the same gain at every real frequency,
+\[
+ H_{\rm mirror}(s)=H_\nu(s)\,\frac{(s+z)(s+z^*)}{(s-z)(s-z^*)}.
+\]
+The denominator cancels the original pair algebraically. For a stringent test, multiply each model by a separate complex constant at each drive frequency so both reproduce the pre-switch phasor. Predict the free decay without further adjustment.
+
+\graphic{quadratures}
+\captext{\textbf{Fig. 5.} The I and Q axes rotate at the burst frequency, with phase referenced to the measured preamp drive. Over 25--1,000 µs across all ten bursts, the matched predictions have complex RMS errors of 135 kHz/V for the signed model and 246 kHz/V for the reflected pair.}
+
+\subhead{An independent test of the 219.36 kHz pole}
+After the other modes have mostly decayed, the complex envelope should be $A\exp[-t/\tau+\ii\,2\pi(f_{\rm ring}-f_{\rm drive})t]+C$. Fitting this expression over 250--1,400 µs gives the same free frequency for three different drives.
+
+\begin{center}\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Drive (kHz) & Fitted free frequency (kHz) & Amplitude lifetime (µs)\\
+\midrule
+218.86 & $219.406\pm0.049$ & $438\pm64$\\
+219.36 & $219.396\pm0.067$ & $380\pm32$\\
+219.86 & $219.344\pm0.052$ & $401\pm58$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Uncertainties are leave-one-shot-out standard errors. The prior model predicts 219.363 kHz and 422 µs. Starting at 120 µs shifts fits by up to 0.14 kHz as neighboring modes are still present.}
+\newpage
+\pagehead{06}{FEEDBACK}{What the winding constrains}
+The mechanical poles in the model are stable. The zero is a cancellation between responses. It lies at a \emph{complex} frequency, so its imaginary part need not coincide with the deepest dip on the real frequency axis. Changing the assumed electrical delay from 145 to 225 ns and refitting moves the zero from $(4.48+\ii\,219.14)$ to $(4.39+\ii\,219.43)$ kHz in $s/(2\pi)$. The sign survives this check. The exact location depends on the background model.
+
+\subhead{Why an exact inverse fails}
+An inverse would put a pole at $z$, whose growing envelope would have an e-folding time $1/\operatorname{Re} z\simeq36\us$. A stable inverse of the magnitude alone leaves the phase rotation. The Bode phase can return to the same displayed angle after $360^\circ$ of lag. Stability depends on the entire path traced by the complex loop gain around $-1$.
+
+For the phasor convention $e^{+\ii 2\pi f t}$ the phase actuator is $H_\phi=H_\nu/(\ii f)$ in rad/V. With the feedback sign absorbed into $L$,
+\[
+ L(f)=K_{\rm mixer}H_{\rm RP}(f)H_{\rm FALC}(f)\,\frac{H_\nu(\ii 2\pi f)}{\ii f},
+ \qquad S(f)=\frac{1}{1+L(f)} .
+\]
+The optical sweep already includes the custom amplifier. The RP feedthrough delay of about 220 ns enters separately and costs $27.7^\circ$ at 350 kHz. For disturbance rejection, plot $20\log_{10}|1+L|$. Positive values mean less residual phase noise.
+
+\subhead{How much bandwidth is forbidden?}
+For an internally stable scalar loop driven through the fitted zero, $S(z)=1$. The Poisson inequality then requires a nonnegative weighted average of $\ln|S|$. Writing $z/(2\pi)=x+\ii y$ in kHz, the weight per kHz is $w(f)=x/\{\pi[x^2+(f-y)^2]\}$ over both frequency signs. In integral form,
+\[
+0=\ln|S(z)|\ \le\ \int_{-\infty}^{\infty}w(f)\ln|S(\ii 2\pi f)|\,df,
+\]
+where frequencies on both sides use a consistent time unit. The bands $\pm[30,300]$ kHz together carry weight $W=0.9780$.
+
+Suppose $|S|\leq 2$ everywhere and the loop promises at least $R$ dB rejection throughout these bands. Then $0\leq-WR+(1-W)20\log_{10}2$, or $R\leq0.14$ dB. This conditional bound concerns the \emph{worst point} in the band. It allows substantial rejection on either side.
+
+\boxnote{\lab{Design implication.} Keep the total return small near 205--225 kHz. Recover gain where the complex response permits it. With two driven electrodes, evaluate $L=L_{150}+L_{15}$. A truly independent actuator could change the zero constraint. The shared winding makes that assumption risky. Measure the second path above 235 kHz before choosing its upper crossover.}
+
+\vfill
+\captext{\href{https://ocw.mit.edu/courses/6-245-multivariable-control-systems-spring-2004/803667684d36e45f3df9a41d4e65f85c_lec5_6245_2004.pdf}{MIT 6.245, Lecture 5, sections 5.2--5.3} derives the interpolation and Poisson relations. The global sensitivity ceiling above is a design assumption.}
+\newpage
+\pagehead{07}{MEASUREMENT NOTES}{How to reproduce and challenge the interpretation}
+\subhead{From a real beat to signed frequency modulation}
+The mixer local oscillator was about 2 MHz below the physical RF beat. RP IN1 sampled the mixer IF and IN2 sampled the drive at the preamp. For an isolated carrier, write the IF as $A(t)\cos[2\pi f_{\rm IF}t+\phi(t)]$. Mix numerically at the nominal IF and apply a centered low-pass filter to obtain the complex baseband $a_n$. The mean residual frequency in one sampling interval is
+\[
+ \widehat{\delta\nu}_{n+1/2}=\frac{f_s}{2\pi}\arg(a_{n+1}a_n^*) .
+\]
+The unknown initial carrier phase cancels. This tracks frequency wander within the IF passband. Amplitude fades or phase advances beyond $\pi$ per sample can corrupt the result. Reversing RF and LO order reverses the sign. Assigning beat motion to a particular laser also requires knowing the optical frequency ordering.
+
+For each sweep point, fit a constant, a linear drift, a cosine and a sine at the actual drive frequency to both channels using a Hann weight. Correct the frequency difference and voltage midpoint gains. Divide the complex fitted FM by the drive phasor. Each point uses an 8 ms record after 80 ms of settling. The fast loop is open. The slow frequency lock remains part of the measured response.
+
+\subhead{From a burst to a decay}
+The December 13 run sampled both channels at 15.625 MS/s, with 0.4 ms of baseline, 2 ms driven and 2 ms after turn-off. All 160 records passed. Local sinusoid fits span four drive cycles, about 18 µs at 220 kHz. Drive-referenced complex averages preserve the sign of the envelope. Between 25 and 1,000 µs after turn-off the coherent preamp drive remained below 0.13\% of its driven amplitude.
+
+The prediction applies the fitted transfer function to the measured drive waveform, integrates the FM into phase, synthesizes an IF and runs the same demodulator. Across all ten tones the fixed model reduced the post-burst RMS error from 476 to 132 kHz/V relative to prompt tuning alone. The observed scatter of the mean was about 103 kHz/V. At 220.44 kHz the steady response was 0.192 versus 0.265 MHz/V predicted, with a $28^\circ$ phase discrepancy. The minimum is a poor place to demand an exact inverse.
+
+\subhead{What would distinguish the mechanisms?}
+Compare the loaded amplifier output and the optical response through switch-off at 219.36 and 220.44 kHz with a calibrated, properly rated pickoff. A coherent voltage tail would implicate the amplifier or electrical loading. A prompt electrical decay alongside delayed optical motion would favor mechanical or other internal optical dynamics. Neither test alone identifies the crystal material, mounting geometry or mode shape.
+
+\vfill
+\captext{\textbf{Physical precedent.} \href{https://doi.org/10.1038/s41467-022-29204-9}{O. Atalar et al., Nature Communications 13, 1526 (2022)} demonstrate piezoelectric excitation of an optical strain response in lithium niobate. Their device is a different geometry. The present assignment is a hypothesis for the Matisse assembly. The source archive includes the data identifiers and reproduction steps.}
+\end{document}
+

@@ -9,7 +9,7 @@ module pdh_tones_wrapper (
     (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_sum TDATA" *) output wire [223:0] m_sum_tdata,
     (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_sum TVALID" *) output wire m_sum_tvalid,
     (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_sum TREADY" *) input wire m_sum_tready,
-    (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_ref TDATA" *) output wire [127:0] m_ref_tdata,
+    (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_ref TDATA" *) output wire [223:0] m_ref_tdata,
     (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_ref TVALID" *) output wire m_ref_tvalid,
     (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_ref TREADY" *) input wire m_ref_tready
 );

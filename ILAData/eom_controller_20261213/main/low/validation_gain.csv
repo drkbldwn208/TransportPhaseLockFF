@@ -1,0 +1,2 @@
+controller,operating_gain_V_V,cap_V_V,limiting_kHz,dataset,stop_cap_V_V,stop_limit_kHz,stop_dataset,worst_205_225kHz_return_with_gain_uncertainty,nominal_first_marginal_gain_V_V,nominal_marginal_kHz
+new notch,2.710274,2.765585,172.85,Dec 11 fitted grid,3.314345,213.25,Dec 13 up rep 1,0.2044351,9.313817,503.8808

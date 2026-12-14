@@ -15,10 +15,6 @@ fixture = PDHHelper()
 fixture.setUp()
 try:
     ol = fixture.ol
-    tile = ol.usp_rf_data_converter_0.dac_tiles[2]
-    tile.PLLLockStatus = 1
-    tile.PLLConfig = {'SampleRate':6.88128, 'RefClkFreq':491.52}
-    tile.blocks[0].BlockStatus = {'SamplingFreq':6.88128, 'IsFIFOFlagsAsserted':0}
     overlay = Mock(return_value=ol)
     namespace = {'ol':ol}
     with patch.dict(sys.modules, pynq=SimpleNamespace(Overlay=overlay)):
@@ -30,6 +26,7 @@ try:
     state = namespace['pdh'].status(ol)
     assert not state['sum_enabled'] and not state['reference_enabled']
     assert not state['fault']
-    print('PASS: complete PDH2 notebook, matching helper, levels/phase/diagnostics/mute')
+    assert ol.pdh_amplitudes.read(8) >> 16 == 0  # Optional demos preserve the selected phase.
+    print('PASS: PDH notebook startup, levels, phase, diagnostics and mute')
 finally:
     fixture.doCleanups()

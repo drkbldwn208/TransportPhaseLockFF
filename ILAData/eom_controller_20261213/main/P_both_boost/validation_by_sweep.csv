@@ -1,0 +1,31 @@
+controller,dataset,extra_delay_error_ns,cap_V_V,limiting_kHz
+new notch,Dec 11 fitted grid,0,3.153697,528.25
+new notch,Dec 11 fitted grid,20,3.152159,528.25
+new notch,Dec 10 rep 1,0,3.1609,190
+new notch,Dec 10 rep 1,20,3.135141,190
+new notch,Dec 10 rep 2,0,3.171476,555
+new notch,Dec 10 rep 2,20,3.129573,555
+new notch,Dec 10 rep 3,0,3.233565,190
+new notch,Dec 10 rep 3,20,3.197797,190
+new notch,Dec 10 rep 4,0,3.3806,515
+new notch,Dec 10 rep 4,20,3.350908,515
+new notch,Dec 11 rep 1,0,3.114923,659
+new notch,Dec 11 rep 1,20,3.114923,659
+new notch,Dec 11 rep 2,0,3.163429,555.25
+new notch,Dec 11 rep 2,20,3.143884,158.75
+new notch,Dec 11 rep 3,0,3.223392,528
+new notch,Dec 11 rep 3,20,3.223392,528
+new notch,Dec 11 rep 4,0,3.19303,528
+new notch,Dec 11 rep 4,20,3.144136,450
+new notch,Dec 13 down rep 1,0,4.126005,196
+new notch,Dec 13 down rep 1,20,4.126005,196
+new notch,Dec 13 down rep 2,0,4.227459,197
+new notch,Dec 13 down rep 2,20,4.227459,197
+new notch,Dec 13 up rep 1,0,3.548938,196
+new notch,Dec 13 up rep 1,20,3.548938,196
+new notch,Dec 13 up rep 2,0,3.779512,196
+new notch,Dec 13 up rep 2,20,3.778592,196
+new notch,cluster shifted -500 Hz,0,3.650363,194.5
+new notch,cluster shifted -500 Hz,20,3.650363,194.5
+new notch,cluster shifted +500 Hz,0,3.86496,195.5
+new notch,cluster shifted +500 Hz,20,3.86496,195.5

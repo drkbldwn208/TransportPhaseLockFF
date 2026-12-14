@@ -1,0 +1,2 @@
+controller,operating_gain_V_V,cap_V_V,limiting_kHz,dataset,stop_cap_V_V,stop_limit_kHz,stop_dataset,worst_205_225kHz_return_with_gain_uncertainty,nominal_first_marginal_gain_V_V,nominal_marginal_kHz
+new notch,0.1540007,0.1571435,47,Dec 11 rep 2,3.485063,213.25,Dec 13 up rep 1,0.01104719,0.4882368,44.94798

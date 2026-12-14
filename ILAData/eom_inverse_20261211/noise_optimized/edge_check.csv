@@ -1,0 +1,5 @@
+lo_kHz,hi_kHz,data,points,max_loop_magnitude,peak_S,peak_S_kHz,candidate_gain_V_V,gain_limit_with_uncertainty_V_V
+30,50,mean,21,0.4732799,1.3670715,30,0.42,inf
+30,50,individual,84,0.48469394,1.3986512,30,0.42,inf
+580,800,mean,212,0.16355755,1.1412806,585,0.42,1.3277192
+580,800,individual,815,0.16966675,1.1506671,585,0.42,1.2383225

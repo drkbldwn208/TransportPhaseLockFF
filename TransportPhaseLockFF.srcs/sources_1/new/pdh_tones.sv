@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
-// PDH3: two 48-bit DDSs, direct parallel ROM reads, FCW slew = 1024/clock.
+// PDH5: two 48-bit DDSs, direct parallel ROM reads, FCW slew = 1024/clock.
 // DAC230/0: Ac*cos(carrier) + Am*cos(modulation), 14 samples/clock.
-// DAC228/2: Ar*cos(modulation + reference_phase), 8 samples/clock.
+// DAC230/2: Ar*cos(modulation + reference_phase), same 14 sample times.
 module pdh_tones (
     input wire clk, rst_n, gpio_clk,
     input wire [31:0] control, amplitudes, reference_settings,
@@ -11,7 +11,7 @@ module pdh_tones (
     output reg [223:0] m_sum_tdata,
     output wire m_sum_tvalid,
     input wire m_sum_tready,
-    output reg [127:0] m_ref_tdata,
+    output reg [223:0] m_ref_tdata,
     output wire m_ref_tvalid,
     input wire m_ref_tready
 );
@@ -33,23 +33,22 @@ module pdh_tones (
     reg [47:0] carrier_target, modulation_target;
     wire carrier_ramping, modulation_ramping;
     wire [671:0] carrier_phase, modulation_phase;
-    wire [383:0] reference_phase;
     wire [47:0] carrier_active, modulation_active;
     wire [16:0] requested_sum={1'b0,amps[15:0]}+{1'b0,amps[31:16]};
     wire bad_amplitudes=amps[15] || amps[31] || requested_sum>17'd32767 || ref_settings[15];
     wire fault=invalid_config || sum_stalled || ref_stalled || clipped;
-    wire [21:0] lane_clip;
-    assign feature_version=32'h50444803;
+    wire [27:0] lane_clip;
+    assign feature_version=32'h50444805;
     assign status={22'd0,modulation_ramping,carrier_ramping,rst_n,clipped,
                    ref_stalled,sum_stalled,invalid_config,commit_ack,ref_enable,sum_enable};
     assign m_sum_tvalid=rst_n;
     assign m_ref_tvalid=rst_n;
 
     pdh_phase_accumulator carrier (.clk(clk),.rst_n(rst_n),.target_fcw(carrier_target),
-        .active_fcw(carrier_active),.ramping(carrier_ramping),.sum_phase(carrier_phase),.reference_phase());
+        .active_fcw(carrier_active),.ramping(carrier_ramping),.lane_phase(carrier_phase));
     pdh_phase_accumulator #(.RESET_FCW(48'd4908534052571)) modulation (
         .clk(clk),.rst_n(rst_n),.target_fcw(modulation_target),.active_fcw(modulation_active),
-        .ramping(modulation_ramping),.sum_phase(modulation_phase),.reference_phase(reference_phase));
+        .ramping(modulation_ramping),.lane_phase(modulation_phase));
 
     always @(posedge clk) begin
         if (!rst_n) begin
@@ -105,16 +104,17 @@ module pdh_tones (
             else if (m_sum_tready) m_sum_tdata[16*lane+:16]<=sum_enable && !fault ? rounded_code(rounded) : 16'd0;
         end
     end
-    // Two reference samples per ROM. Phase is added before lookup, so a 180
-    // degree adjustment gives the same amplitude with the opposite sign.
-    wire signed [15:0] ref_cosine [0:7];
-    for (genvar pair=0; pair<4; pair=pair+1) begin : ref_pair
-        wire [15:0] phase_a=reference_phase[96*pair+32+:16]+reference_phase_offset;
-        wire [15:0] phase_b=reference_phase[96*pair+80+:16]+reference_phase_offset;
+    // Each LO lane uses the same modulation sample as the corresponding SUM
+    // lane, then adds the requested phase in turns/65536. Both DAC pipelines
+    // have identical LUT, multiply, round and AXI output register latency.
+    wire signed [15:0] ref_cosine [0:13];
+    for (genvar pair=0; pair<7; pair=pair+1) begin : ref_pair
+        wire [15:0] phase_a=modulation_phase[96*pair+32+:16]+reference_phase_offset;
+        wire [15:0] phase_b=modulation_phase[96*pair+80+:16]+reference_phase_offset;
         pdh_cosine_pair lut (.clk(clk),.phase_a(phase_a[15:2]),.phase_b(phase_b[15:2]),
             .cosine_a(ref_cosine[2*pair]),.cosine_b(ref_cosine[2*pair+1]));
     end
-    for (genvar lane=0; lane<8; lane=lane+1) begin : ref_lane
+    for (genvar lane=0; lane<14; lane=lane+1) begin : ref_lane
         (* use_dsp="yes" *) reg signed [31:0] product;
         reg signed [32:0] rounded;
         assign lane_clip[lane+14]=ref_enable && !fault &&

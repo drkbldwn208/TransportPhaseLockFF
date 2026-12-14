@@ -2,6 +2,21 @@
 
 The transport PLL can generate its reference phase internally. For each shot, the control code sets the idle reference frequency, uploads one sequence of frequency offsets and durations, then lets the existing **external rising-edge trigger** start playback. The FPGA integrates frequency into phase in hardware. BLACS can keep the Spectrum ramp parameters in physical units and compile them once per distinct waveform.
 
+## Arming DMA7 on the PDH5 transport build
+
+Use the transport notebook supplied alongside the PDH5 bit/HWH. Its setup cell accounts for the measured external I/Q rotation of −85 MHz. The signed center word is `0xF4EEAAAB`, and each ramp offset uses the same sign convention. For a static test, select internal reference with that center word. Static operation does not require DMA or arm. [PDH5 transport notebook](../pynq_overlays/20261211_transport_arm_pdh5/transport_reference_250ns_signed.ipynb)
+
+| GPIO | Software operation |
+|---|---|
+| `axi_gpio_14` channel 2, offset `0x08`, bit 0 | Write ARM low while queuing one DMA7 packet. Write it high after the transfer is submitted and before the external trigger. The FPGA then accepts one debounced rising edge. |
+| `axi_gpio_16` channel 2, offset `0x08`, bit 0 | Read DONE. It starts low at reset, goes high after the streamer's final dwell, and stays high until the next accepted arm. |
+
+Run A or B once per shot. After the armed message, send the normal external trigger. Read `bool(ol.axi_gpio_16.read(0x08) & 1)` to check completion. DONE remains low both before trigger and during playback. The DMA can finish sending bytes before the last dwell ends. Let DONE go high before starting the next arm cycle. Writing ARM low before the trigger cancels the arm and leaves the packet queued; writing it low during playback lets the shot finish. Keep the line low for at least a few fabric clocks between successive arm commands. The notebook allows 10 µs for synchronization. [Trigger gate RTL](../TransportPhaseLockFF.srcs/sources_1/new/transport_streamer_arm.v)
+
+## December 9 interface and packet encoding
+
+The December 9 build accepts a trigger without a software arm. The worked compiler examples below use a positive phase convention. For the measured negative I/Q rotation use the signed notebook shipped with your particular overlay.
+
 This handoff describes the [December 9 overlay](../pynq_overlays/20261209_1734/TransportPhaseLockFF.hwh). It replaces the reference **inside the PLL**. Any other instrument that needs a physical RF tone still needs a source. The internal path has no RF amplitude setting or connected DAC output.
 
 ## What frequency to request
@@ -14,7 +29,7 @@ The comparator forms `2 × selected_reference_phase − measured_transport_phase
 | `ol.axi_gpio_7.write(0x08, 1)` | Select internal reference phase. Writing `0` at the same offset restores the external reference. GPIO7 offset `0x00` separately controls error unwrapping. |
 | `ol.axi_dma_7.sendchannel` | Send one 64-bit AXI-stream packet per shot to `dwell_fcw_streamer_64_1`, which drives `PhaseAccumulator_Wra_1`. |
 
-For a **static 85 MHz lock test**, set GPIO16 to `0x0B115555` and select the internal reference. An idle streamer contributes zero offset. DMA5 and `PhaseAccumulator_Wra_0` belong to the actuator path. Leave that path and the existing PI settings alone when testing the reference substitution. The source select switches between two running phases, so make the initial switch during setup when a phase step is acceptable. [Reference mux](../TransportPhaseLockFF.srcs/sources_1/new/phase_mux.v) · [Accumulator wrapper](../TransportPhaseLockFF.srcs/sources_1/new/PhaseAccumulator_Wrapper.v)
+For a **static 85 MHz lock test**, select internal reference and set GPIO16 to `0xF4EEAAAB` for the measured negative I/Q rotation, or `0x0B115555` for a positive rotation. An idle streamer contributes zero offset. DMA5 and `PhaseAccumulator_Wra_0` belong to the actuator path. Leave that path and the existing PI settings alone when testing the reference substitution. The source select switches between two running phases, so make the initial switch during setup when a phase step is acceptable. [Reference mux](../TransportPhaseLockFF.srcs/sources_1/new/phase_mux.v) · [Accumulator wrapper](../TransportPhaseLockFF.srcs/sources_1/new/PhaseAccumulator_Wrapper.v)
 
 ## DMA7 packet format
 
@@ -57,7 +72,11 @@ The existing Spectrum code defines a quintic smoothstep `S(x) = 10x³ − 15x⁴
 
 **A real shot:** the November 24 record specifies 85 MHz idle, `d = 1,819,281.69 Hz`, `R = 19 ms`, `T = 190 ms`, and `hold_time = 330 ms`. The reference ramps down to **83.18071831 MHz**, stays there from **19 to 171 ms**, returns to 85 MHz at **190 ms**, and completes the shot waveform at **520 ms**. The corresponding bottom transport-beat target is **166.36143662 MHz**. [Archived shot, HDF5 group /devices/Spectrum_AWG](/home/levlabcukomen/Downloads/Nov25Shots/0249/2026-11-24_0249_experiment_0.h5)
 
-**For the present experiment, use the old daemon's programmed parameters.** The Spectrum BLACS worker checks that the card is armed for each shot. Reprogramming is a separate operation. The on-disk Spectrum configuration here records a **530 ms** tail, while the archived shot records **330 ms**. Read `get_status()["params"]` from the connected Spectrum worker (or the daemon's `status` reply) when establishing the migration baseline. The AWG's `output_amplitude_percent` controls its analog output and has no counterpart in the internal phase comparator. [BLACS worker](</home/levlabcukomen/Desktop/DyControl/labscript_devices/SpectrumAWG/blacs_workers.py:99>) · [Saved Spectrum configuration](/home/levlabcukomen/Desktop/DyControl/labscript_devices/SpectrumAWG/spectrum_config.json)
+**Current daemon settings, December 10.** The supplied JSON gives `ramp_det = 1_819_281.69`, `det_fudge_factor = 1.001`, and `hold_time = 0.530`. The [three-cell A/B notebook](../python_scripts/transport_reference_ab.ipynb) uses these values. The effective excursion is **1,821,100.97169 Hz**, the plateau reference is **83,178,899.02831 Hz**, and the plateau transport-beat target is **166,357,798.05662 Hz**. Allow **720 ms** from trigger to the next shot. The Spectrum code rounds its nominal 900 million samples down to 899,999,968 samples in this configuration, ending the dark segment 25.6 ns early. DMA7 uses the nominal tail and then retains its accumulated phase. The worked cells below remain a reproduction of the November 24 archive. [Supplied Spectrum driver and JSON](/home/levlabcukomen/Downloads/SpectrumAWG.zip)
+
+The supplied BLACS worker can also scan the depth multiplier. When its runmanager sync is enabled, it reads `transport_detuning_fudge_factor` from the shot's `/globals` attributes, if present. Otherwise the current daemon value applies. Use the multiplier once, before converting the ramp to frequency words. The JSON’s `output_amplitude_percent = 100` applies to the AWG analog output only.
+
+Both notebook packets were decoded and compared with the supplied generator’s analytic phase, aligned at the start of the ramp and using the nominal sample clocks. At **190 ms**, the calculated doubled-beat phase error is **−20.87428°** for the original-center mode and **−0.00013°** for the averaged-center mode. These are command-level differences; the comparison does not measure the closed-loop tracking error or physical trigger latency. [Frequency and phase comparison](transport_reference_spectrum_comparison.png)
 
 ## Jupyter cell 1 · Compile the shot without touching hardware
 

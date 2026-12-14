@@ -1,0 +1,7 @@
+equalizer,falc,K_at_local_osc_V_V,marginal_frequency_kHz,K_at_6dB_peaking_V_V,peaking_frequency_kHz,K_for_unity_at_300_V_V,L300_mag_at_peaking_limit,phase300_deg,S_dB_at_60k_and_peaking_limit,S_dB_at_100k_and_peaking_limit,S_dB_at_160k_and_peaking_limit,S_dB_at_300k_and_peaking_limit
+installed three,FLI9,0.64483,207.74,0.23972,212.35,1.5438,0.15528,-146.84,2.4246,2.4805,1.1288,1.1683
+installed three,FLI9+FLD9,0.37584,212.98,0.18037,213.15,1.2917,0.13964,-117.33,-0.26282,-0.26199,0.0091039,0.49989
+local six,FLI9,0.86788,205.24,0.38496,182.75,0.81022,0.47513,-145.12,0.41067,2.9404,1.962,3.5051
+local six,FLI9+FLD9,0.91047,212.66,0.42771,211.75,0.67792,0.63092,-115.62,-1.3917,-1.1461,0.017821,0.69313
+proposed eighteen,FLI9,1.3721,210.26,0.51161,166.25,1.6862,0.30341,-145.41,-2.3235,2.4152,4.5969,2.2731
+proposed eighteen,FLI9+FLD9,1.3603,214.23,0.58612,324,1.4108,0.41544,-115.9,-2.3966,-1.6383,0.53588,0.91712

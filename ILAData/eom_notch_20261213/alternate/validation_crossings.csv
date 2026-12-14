@@ -1,0 +1,11 @@
+controller,frequency_kHz,direction
+balanced,89.66128,up
+balanced,90.84357,down
+balanced,171.347,up
+balanced,172.9,down
+balanced,173.9602,up
+balanced,175.3947,down
+new notch,81.36561,up
+new notch,85.96356,down
+new notch,87.34563,up
+new notch,108.8357,down

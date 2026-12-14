@@ -1,0 +1,4 @@
+controller,operating_gain_V_V,cap_V_V,limiting_kHz,dataset,stop_cap_V_V,stop_limit_kHz,stop_dataset,worst_205_225kHz_return_with_gain_uncertainty,nominal_first_marginal_gain_V_V,nominal_marginal_kHz
+legacy,0.04922718,0.05023181,30,Dec 11 rep 4,0.06547114,213.25,Dec 13 up rep 1,0.1879728,0.6446067,207.737
+balanced,1.029299,1.050306,383,Dec 11 rep 2,0.5029199,225,cluster shifted -500 Hz,0.5116617,3.159951,584.7674
+new notch,2.493104,2.543983,176,Dec 11 rep 4,2.759463,207.425,Dec 10 rep 2,0.2258685,7.877265,642.6926

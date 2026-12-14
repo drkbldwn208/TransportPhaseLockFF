@@ -1,0 +1,4 @@
+profile,worst_peak_ratio,roundoff_bound_codes,guaranteed_unclipped_input_codes_peak,max_fundamental_gain_above_1MHz
+restored,3.278254,0.9475855,2498,1.000004
+legacy,2.994408,0.9475855,2735,1.00005
+damped,4.011678,0.9475855,2041,1.000003

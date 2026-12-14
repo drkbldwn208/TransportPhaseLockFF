@@ -1,0 +1,19 @@
+controller,noise_record,low_kHz,high_kHz,fast_open_rad_rms,closed_rad_rms
+new notch,slow_train,30,50,0.9884819,0.5952015
+new notch,slow_train,50,100,0.5759304,0.4000414
+new notch,slow_train,100,175,0.2348907,0.2744347
+new notch,slow_train,175,200,0.08842709,0.1227326
+new notch,slow_train,200,225,0.08106891,0.08979823
+new notch,slow_train,225,300,0.1301076,0.1287316
+new notch,slow_train,50,300,0.6466753,0.5244486
+new notch,slow_train,30,300,1.181222,0.7932913
+new notch,slow_train,300,580,0.1770718,0.2030912
+new notch,slow_holdout,30,50,0.9420997,0.5325944
+new notch,slow_holdout,50,100,0.4321039,0.3489661
+new notch,slow_holdout,100,175,0.2126891,0.2542134
+new notch,slow_holdout,175,200,0.08756654,0.1214583
+new notch,slow_holdout,200,225,0.07945419,0.08789048
+new notch,slow_holdout,225,300,0.1290753,0.1276237
+new notch,slow_holdout,50,300,0.5124371,0.474517
+new notch,slow_holdout,30,300,1.072447,0.7133184
+new notch,slow_holdout,300,580,0.1724467,0.1982322

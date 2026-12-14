@@ -1,0 +1,6 @@
+local_start,file,coherent_fraction
+2026-12-13T17:43:30.662752-08:00,"new balanced rp filter, falc gain backed off, flat fli and fld_ch0_D4_20261214_014330_644520.npz",0.10064264742615273
+2026-12-13T17:33:24.214083-08:00,"new balanced rp filter, falc gain cranked, fli 7, fld 9_ch0_D4_20261214_013324_162018.npz",0.052552129828358274
+2026-12-13T18:10:26.168150-08:00,"old rp filter, falc backed off 2_ch0_D4_20261214_021026_146495.npz",0.2911488747351003
+2026-12-13T18:20:14.225502-08:00,"old rp filter, falc backed off 3, upstream laser gain decreased_ch0_D4_20261214_022014_202484.npz",0.5017191481216549
+2026-12-13T18:01:11.575836-08:00,"old rp filter, falc backed off_ch0_D4_20261214_020111_558344.npz",0.2202258118615085

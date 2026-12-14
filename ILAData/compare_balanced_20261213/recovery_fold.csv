@@ -1,0 +1,9 @@
+label,file,sign,n,first_harmonic,in_positive_half_pct
+"Dec 9 · original RP, FLI 9",FLI 9 with RP_ch0_D4_20261209_032733_320128.npz,positive,45,0.5323516607531633,75.55555555555556
+"Dec 9 · original RP, FLI 9",FLI 9 with RP_ch0_D4_20261209_032733_320128.npz,negative,10,0.5459421807017701,20.0
+"Dec 9 · original RP, FLI 9",FLI 9 with RP_ch0_D4_20261209_032816_500472.npz,positive,43,0.6010327949237984,83.72093023255815
+"Dec 9 · original RP, FLI 9",FLI 9 with RP_ch0_D4_20261209_032816_500472.npz,negative,12,0.42952450474944676,33.33333333333333
+"Balanced, flat","new balanced rp filter, falc gain backed off, flat fli and fld_ch0_D4_20261214_014330_644520.npz",positive,6938,0.4777324636021396,80.38339579129432
+"Balanced, flat","new balanced rp filter, falc gain backed off, flat fli and fld_ch0_D4_20261214_014330_644520.npz",negative,3868,0.5801694903228068,13.029989658738367
+"Original RP, FLI 9 · 02:01","old rp filter, falc backed off_ch0_D4_20261214_020111_558344.npz",positive,1781,0.5626441184157691,85.90679393599102
+"Original RP, FLI 9 · 02:01","old rp filter, falc backed off_ch0_D4_20261214_020111_558344.npz",negative,307,0.39810233054535826,29.31596091205212

@@ -1,0 +1,10 @@
+{
+  "checked_adc_samples": 448704,
+  "checked_frequencies": 200,
+  "bypass_latency_clocks": 10,
+  "correction_sample_rate_hz": 31250000.0,
+  "worst_gain_error_db_30_800_khz": 0.024092183096698517,
+  "worst_phase_error_deg_30_800_khz": 0.2915205302720488,
+  "clipped_positive_samples": 16,
+  "clipped_negative_samples": 16
+}

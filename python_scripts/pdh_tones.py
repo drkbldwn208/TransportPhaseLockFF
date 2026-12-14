@@ -1,15 +1,19 @@
 """Tunable summed carrier + modulation EOM drive and coherent, phase-adjustable 60 MHz LO.
 
 DAC230/0 (tile 2 block 0): fourteen real samples/clock, RFDC x2, mixer bypass.
-DAC228/2 (tile 0 block 2): eight real samples/clock, RFDC mixer bypass.
+The reference is DAC228/2 on PDH3, DAC230/1 on PDH4, and DAC230/2 on PDH5.
+PDH5 routes the separate 85 MHz LP tone to DAC228/2.
 Amplitudes are fractions of signed digital full scale, NOT calibrated volts.
 Two 48-bit phase accumulators; FCW slews by 1024 counts per 245.76 MHz clock.
 """
 import math
 import time
 
-FEATURE_VERSION = 0x50444803
-HELPER_VERSION = '2026-11-23.1'
+PDH3 = 0x50444803
+PDH4 = 0x50444804
+PDH5 = 0x50444805
+FEATURE_VERSION = PDH5
+HELPER_VERSION = '2026-12-11.PDH5'
 # Reset defaults, not live frequency readbacks. Use status() for targets/ramp flags.
 CARRIER_HZ = 1.2e9
 MODULATION_HZ = 60e6
@@ -23,15 +27,25 @@ DEFAULT_SIDEBAND_RATIO = 1.081979112658792 / 1.8411848682178047
 
 
 def check(ol):
-    if not hasattr(ol, 'pdh_version') or ol.pdh_version.read(0) != FEATURE_VERSION:
+    version = ol.pdh_version.read(0) if hasattr(ol, 'pdh_version') else None
+    if version not in (PDH3, PDH4, PDH5):
         raise ValueError('Load the matching PDH bitstream/HWH and pdh_tones.py helper.')
     if not all(hasattr(ol, name) for name in ('pdh_carrier_frequency', 'pdh_modulation_frequency')):
-        raise ValueError('PDH3 frequency GPIOs are absent from the HWH; copy the matching bit/HWH pair.')
+        raise ValueError('PDH frequency GPIOs are absent from the HWH; copy the matching bit/HWH pair.')
     parameters = ol.ip_dict['usp_rf_data_converter_0']['parameters']
-    for name, expected in {'DAC_Data_Width20':14, 'DAC_Interpolation_Mode20':2,
-                           'DAC2_Clock_Source':5,
-                           'DAC_Data_Width02':8, 'DAC_Interpolation_Mode02':2}.items():
-        if int(parameters[name]) != expected:
+    required = {'DAC_Data_Width20':14, 'DAC_Interpolation_Mode20':2, 'DAC2_Clock_Source':5}
+    if version == PDH3:
+        required.update(DAC_Data_Width02=8, DAC_Interpolation_Mode02=2)
+    elif version == PDH4:
+        required.update(DAC_Data_Width21=14, DAC_Interpolation_Mode21=2)
+    else:
+        required.update(DAC_Data_Width22=14, DAC_Interpolation_Mode22=2,
+                        DAC_Mixer_Mode20=2, DAC_Mixer_Type20=1,
+                        DAC_Mixer_Mode22=2, DAC_Mixer_Type22=1,
+                        DAC_Data_Width02=8, DAC_Interpolation_Mode02=4,
+                        DAC_Mixer_Mode02=0, DAC_Mixer_Type02=2)
+    for name, expected in required.items():
+        if int(parameters.get(name, -1)) != expected:
             raise ValueError(f'{name} must be {expected} for this waveform generator.')
     for name, expected in {'DAC0_Sampling_Rate':3.93216, 'DAC2_Sampling_Rate':6.88128}.items():
         if abs(float(parameters[name])-expected) > 1e-9:
@@ -102,12 +116,56 @@ def _rfdc(ol):
     return rf
 
 
+def _dac_paths(ol):
+    reference = {PDH3: (0, 2), PDH4: (2, 1), PDH5: (2, 2)}[ol.pdh_version.read(0)]
+    return ((2, 0), reference)
+
+
+def fifo_status(ol):
+    """Read converter FIFO health for both PDH outputs. Reading preserves sticky flags."""
+    check(ol)
+    rf = _rfdc(ol)
+    tile_status = rf.IPStatus['DACTileStatus']
+    result = {}
+    for t, b in _dac_paths(ol):
+        tile = rf.dac_tiles[t]
+        state = int(tile_status[t]['TileState'])
+        lock = int(tile.PLLLockStatus)
+        clocks = flags = fifo_enabled = None
+        if state == 15 and lock == 2:
+            block = tile.blocks[b].BlockStatus
+            clocks = int(block['DataPathClocksStatus'])
+            fifo_enabled = int(tile.FIFOStatus)
+            flags = int(block['IsFIFOFlagsAsserted']) & 3
+        result[f'DAC{228+t}/{b}'] = dict(
+            tile_state=state, pll_lock=lock, fifo_enabled=fifo_enabled,
+            data_clocks=clocks, flags=flags,
+            overflow=None if flags is None else bool(flags & 1),
+            underflow=None if flags is None else bool(flags & 2),
+            healthy=bool(clocks == 1 and fifo_enabled == 1 and flags == 0))
+    return result
+
+
+def _qualify_fifos(ol):
+    # GetBlockStatus reads DAC_FABRIC_ISR bits 1:0. Clear only those W1C bits,
+    # then allow time for a persistent fault to reassert before enabling RF.
+    rf = _rfdc(ol)
+    state = fifo_status(ol)
+    for t, b in _dac_paths(ol):
+        flags = state[f'DAC{228+t}/{b}']['flags']
+        if flags:
+            rf.write(0x6000 + 0x4000*t + 0x400*b + 0x014, flags)
+    time.sleep(0.05)
+    return fifo_status(ol)
+
+
 def _check_mixers(ol):
     import xrfdc
     rf = _rfdc(ol)
     problems = []
-    for name, block in (('DAC230/0', rf.dac_tiles[2].blocks[0]),
-                        ('DAC228/2', rf.dac_tiles[0].blocks[2])):
+    for t, b in _dac_paths(ol):
+        name = f'DAC{228+t}/{b}'
+        block = rf.dac_tiles[t].blocks[b]
         settings = dict(block.MixerSettings)
         # Fine-mixer scale and frequency are irrelevant when coarse bypass is
         # selected. Do not test the driver's shared AUTO-scale software flag.
@@ -126,7 +184,7 @@ def set_levels(ol, *, carrier_amplitude=0.55, sideband_amplitude=None, reference
     """Atomically update amplitudes/reference phase without resetting any NCO.
 
     Positive phase advances the reference cosine. The physical phase includes
-    DAC/filter/cable delays and needs calibration after a converter restart.
+    DAC/filter/cable delays. PDH3 also has independent tile startup latency.
     Changes are immediate coefficient steps, not an amplitude/phase ramp.
     Omitting sideband_amplitude uses 0.587654 times the carrier amplitude;
     explicitly pass zero to measure the carrier alone.
@@ -135,6 +193,10 @@ def set_levels(ol, *, carrier_amplitude=0.55, sideband_amplitude=None, reference
     carrier, sideband, ref, phase = _coefficients(carrier_amplitude, sideband_amplitude,
                                              reference_amplitude, reference_phase_deg)
     _check_mixers(ol)
+    health = fifo_status(ol)
+    if (sum_enabled or reference_enabled) and not all(s['healthy'] for s in health.values()):
+        stop(ol)
+        raise RuntimeError(f'PDH muted: RFDC FIFO or clock fault. Run configure(): {health}')
     if status(ol)['fault']:
         raise RuntimeError('PDH has a sticky fault; inspect status() and rerun configure() to rearm.')
     ol.pdh_amplitudes.write(0, carrier | (sideband << 16))
@@ -149,25 +211,32 @@ def set_levels(ol, *, carrier_amplitude=0.55, sideband_amplitude=None, reference
 
 
 def configure(ol, *, carrier_amplitude=0.0, sideband_amplitude=None,
-              reference_amplitude=0.0, reference_phase_deg=0.0):
-    """Mute, configure DAC230/0 and DAC228/2, then apply requested levels.
+              reference_amplitude=0.0, reference_phase_deg=0.0, recover_tile230=None):
+    """Mute PDH, qualify its RFDC FIFOs, set bypass mixers, and apply levels.
 
-    Import xrfdc before creating ol; run the usual reference-clock startup first.
-    Starts tile230 only if it is not ready; never resets/restarts existing tiles.
-    Recalibrate physical reference phase after a converter/bitstream restart.
+    Run board clock startup first. PDH5 permits one DAC230 restart by default
+    if its PDH FIFO flags recur. DAC228/2 carries the independent LP tone.
+    On PDH3/4, DAC230 also carries the LP tone, so recovery requires
+    recover_tile230=True. A tile restart briefly interrupts all its outputs.
     """
     check(ol)
     _coefficients(carrier_amplitude, sideband_amplitude, reference_amplitude, reference_phase_deg)
     import xrfdc
     rf = _rfdc(ol)
     stop(ol)
+    version = ol.pdh_version.read(0)
+    if recover_tile230 is None:
+        recover_tile230 = version == PDH5
     # Normal board initialization already starts tiles228/229. This formerly
     # unused tile uses the refclk distributed by tile229, which must be running.
     if rf.IPStatus['DACTileStatus'][2]['TileState'] != 15:
         rf.dac_tiles[2].StartUp()
     if rf.IPStatus['DACTileStatus'][2]['TileState'] != 15:
         raise RuntimeError('DAC230 did not start. Check the 491.52 MHz reference and tile229 clock distribution.')
-    for block in (rf.dac_tiles[2].blocks[0], rf.dac_tiles[0].blocks[2]):
+    if version == PDH5 and int(rf.dac_tiles[2].PLLLockStatus) != 2:
+        raise RuntimeError('PDH muted: DAC230 does not have a locked PLL.')
+    for t, b in _dac_paths(ol):
+        block = rf.dac_tiles[t].blocks[b]
         settings = dict(block.MixerSettings)
         settings.update(Freq=0.0, PhaseOffset=0.0, EventSource=xrfdc.EVNT_SRC_IMMEDIATE,
                         MixerType=xrfdc.MIXER_TYPE_COARSE, MixerMode=xrfdc.MIXER_MODE_R2R,
@@ -176,10 +245,33 @@ def configure(ol, *, carrier_amplitude=0.0, sideband_amplitude=None,
         block.MixerSettings = settings
         block.UpdateEvent(xrfdc.EVENT_MIXER)
         block.NyquistZone = 1
+    # XRFdc_SetMixerSettings also programs the internal FIFO width. Qualify
+    # only after both bypass paths have reached their final configuration.
+    health = _qualify_fifos(ol)
+    if version == PDH5:
+        clocks_ready = all(s['data_clocks'] == 1 and s['fifo_enabled'] == 1 for s in health.values())
+        needs_restart = clocks_ready and any(s['flags'] for s in health.values())
+    else:
+        needs_restart = any(not health[f'DAC230/{b}']['healthy'] for t, b in _dac_paths(ol) if t == 2)
+    if recover_tile230 and needs_restart:
+        # XRFdc_StartUp restarts the power-on state machine at state 1 and
+        # preserves programmed registers. A tile Reset would restore defaults.
+        rf.dac_tiles[2].StartUp()
+        health = _qualify_fifos(ol)
+    if not all(s['healthy'] for s in health.values()):
+        raise RuntimeError('PDH muted: RFDC not ready after FIFO qualification. '
+                           'During board bringup recover_tile230=True permits a DAC230 restart. '
+                           f'Check clocks and tile status: {health}')
     _check_mixers(ol)
     _commit(ol, False, False, clear_faults=True)
-    return set_levels(ol, carrier_amplitude=carrier_amplitude, sideband_amplitude=sideband_amplitude,
-                      reference_amplitude=reference_amplitude, reference_phase_deg=reference_phase_deg)
+    levels = set_levels(ol, carrier_amplitude=carrier_amplitude, sideband_amplitude=sideband_amplitude,
+                        reference_amplitude=reference_amplitude, reference_phase_deg=reference_phase_deg)
+    time.sleep(0.05)
+    health = fifo_status(ol)
+    if not all(s['healthy'] for s in health.values()):
+        stop(ol)
+        raise RuntimeError(f'PDH muted: converter fault after enabling outputs: {health}')
+    return levels
 
 
 def set_reference_phase(ol, phase_deg):

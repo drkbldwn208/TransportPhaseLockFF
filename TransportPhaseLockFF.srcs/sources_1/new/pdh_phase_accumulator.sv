@@ -8,13 +8,11 @@ module pdh_phase_accumulator #(
     input wire [47:0] target_fcw,
     output reg [47:0] active_fcw,
     output wire ramping,
-    output reg [671:0] sum_phase,
-    output reg [383:0] reference_phase
+    output reg [671:0] lane_phase
 );
     localparam [47:0] SLEW_STEP = 48'd1024;
     reg [47:0] frame_phase, frame_step;
     reg [47:0] sum_offset [0:13];
-    reg [47:0] reference_offset [0:7];
     wire increasing = target_fcw > active_fcw;
     wire [47:0] distance = increasing ? target_fcw-active_fcw : active_fcw-target_fcw;
     assign ramping = active_fcw != target_fcw;
@@ -39,18 +37,7 @@ module pdh_phase_accumulator #(
         always @(posedge clk) begin
             if (!rst_n) sum_offset[lane] <= lane*RESET_FCW;
             else sum_offset[lane] <= lane*active_fcw;
-            sum_phase[48*lane+:48] <= frame_phase + sum_offset[lane];
-        end
-    end
-    for (genvar lane=0; lane<8; lane=lane+1) begin : reference_lane
-        // 14/8 samples of the main DAC per reference sample. Keep the product
-        // wide BEFORE dividing by 8, then wrap to one turn. No phase drift.
-        wire [54:0] offset_product = active_fcw * (14*lane);
-        localparam [54:0] RESET_PRODUCT = RESET_FCW * (14*lane);
-        always @(posedge clk) begin
-            if (!rst_n) reference_offset[lane] <= RESET_PRODUCT >> 3;
-            else reference_offset[lane] <= offset_product >> 3;
-            reference_phase[48*lane+:48] <= frame_phase + reference_offset[lane];
+            lane_phase[48*lane+:48] <= frame_phase + sum_offset[lane];
         end
     end
 endmodule

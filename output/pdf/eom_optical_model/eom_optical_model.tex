@@ -1,0 +1,234 @@
+% Compile in this directory with pdflatex twice, or with tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.88in,right=.88in,top=.72in,bottom=.7in,headheight=14pt,headsep=13pt,includeheadfoot]{geometry}
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\definecolor{inkblue}{RGB}{25,77,102}
+\definecolor{softbox}{RGB}{238,245,245}
+\usepackage[colorlinks=true,linkcolor=inkblue,urlcolor=inkblue]{hyperref}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\sect}[2]{\noindent{\small\rmfamily\color{inkblue}#1}\par\vspace{2pt}{\Large\bfseries #2}\par\vspace{6pt}}
+\newcommand{\topic}[1]{\par\vspace{4pt}\noindent\textbf{#1}\quad}
+\newcommand{\take}[1]{\par\noindent\colorbox{softbox}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small #1}}\par}
+\newcommand{\figcap}[1]{\par{\small #1}\par}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\fboxsep}{7pt}\renewcommand{\arraystretch}{1.14}
+\setlength{\emergencystretch}{1.3em}
+\pagestyle{plain}
+\makeatletter
+\def\@oddhead{\normalfont\small\color{inkblue}Matisse intracavity EOM\hfill Optical frequency actuation}
+\let\@evenhead\@oddhead
+\makeatother
+\hypersetup{pdftitle={A modal model of the Matisse intracavity EOM},pdfsubject={Measured optical frequency actuation, December 2026}}
+\begin{document}
+\thispagestyle{plain}
+{\small\rmfamily\color{inkblue} EXPERIMENTAL NOTE \hfill 11 DECEMBER 2026}\par
+\vspace{5pt}
+{\LARGE\bfseries A modal model of the Matisse intracavity EOM}\par
+{\large Prompt electro-optic tuning and resonant strain in the intermediate drive}\par
+\vspace{4pt}{\color{inkblue}\hrule}\vspace{8pt}
+\textbf{Result.} A prompt change in optical path and six damped displacements driven by the electrode voltage reproduce the in-phase and quadrature frequency response over 195--251 kHz. The complex RMS error on a held-out sweep is 0.213 MHz/V. Independent repeats differ by 0.178 MHz/V RMS. The most distinctive prediction is a long-lived optical oscillation near 219.36 kHz after a drive burst ends. The fit establishes interference among driven responses more firmly than it identifies which part of the laser head is moving.
+
+\topic{What the sweep measured.}
+The Red Pitaya drove the custom preamp and high-voltage amplifier into the intermediate EOM electrode. IN2 measured the low-voltage preamp input \(V_p\). IN1 recorded the optical mixer IF, with the beat about 2 MHz above the LO. The FPGA slow frequency lock remained engaged and the FALC fast loop was open. All gains in this note refer to optical beat Hz per measured preamp volt unless labeled otherwise. The median drive over the fitted band was 39.8 mV peak-to-peak.
+
+Write the IF as \(v_{\rm IF}(t)=a(t)\cos[2\pi f_{\rm IF}t+\delta\phi(t)]\). We use \(x(t)=\operatorname{Re}\{\tilde x(f)\ee^{+\ii2\pi f t}\}\), with a common phase origin for both channels. The signed beat frequency excursion and measured transfer are
+\begin{equation}
+ \delta\nu(t)=\frac{1}{2\pi}\frac{d\,\delta\phi}{dt},\qquad
+ H_\nu(\ii2\pi f)=\frac{\widetilde{\delta\nu}}{\widetilde V_p}
+                 =\ii f\,\frac{\widetilde{\delta\phi}}{\widetilde V_p}.
+ \label{eq:observed}
+\end{equation}
+The drive frequency \(f\) selects the point on the Bode plot, independently of the 2 MHz IF. Reversing the beat sign changes the polarity of every fitted term together.
+
+\topic{Why consider mechanical motion?}
+With the EOM connected, five loaded electrical measurements between 205 and 213 kHz spanned 0.042 dB in gain and \(0.57^\circ\) in phase. The 205 and 213 kHz endpoints differed by \(0.34^\circ\) electrically and \(97.0^\circ\) optically. The sampled electrode voltage therefore accounts for little of that optical rotation. Narrow electrical features between sampled points remain possible.
+
+\take{\textbf{Two distinct delays.} The fit uses 185 ns to approximate the local phase of the loaded drive chain. The separately measured \(\simeq220\) ns delay from RP IN1 to OUT1 belongs in the closed feedback loop. The optical sweep compared two simultaneous ADC records while OUT2 provided the drive.}
+
+\newpage
+\sect{1 \quad Physical model}{From electrode voltage to laser frequency}
+A longitudinal mode satisfies \(\Phi_{\rm rt}(\omega_0)=2\pi m\), where \(\Phi_{\rm rt}\) is the round-trip phase. Write \(T_g=\partial\Phi_{\rm rt}/\partial\omega\) for the group round-trip time and \(L_g=cT_g\). At fixed optical frequency an effective round-trip path change \(\delta\ell\) contributes \(\delta\Phi_{\rm rt}=(\omega_0/c)\delta\ell\). Differentiating the resonance condition at fixed mode index gives
+\begin{equation}
+ T_g\,\delta\omega+(\omega_0/c)\delta\ell=0,\qquad
+ \delta\nu_{\rm laser}=-\frac{\nu_0}{L_g}\,\delta\ell .
+ \label{eq:cavity}
+\end{equation}
+This assumes small excursions about a single lasing mode. For the laser polarization, the leading perturbation of optical impermeability is
+\begin{equation}
+ \delta(n^{-2})_{\rm eff}=r^S_{\rm eff}E+p_{\rm eff}:\epsilon,\qquad
+ \delta n_{\rm eff}\simeq-\tfrac12 n^3\delta(n^{-2})_{\rm eff}.
+\end{equation}
+Here \(r^S\) is the Pockels coefficient at fixed strain, \(E\) the projected electric field, \(p\) the photoelastic tensor and \(\epsilon\) the strain. Moving boundaries can also change the physical path length. Integrating these terms over the optical mode gives a prompt tuning \(k_E V_e\) and frequency shifts \(c_jq_j\), where \(V_e\) is the electrode voltage, \(q_j\) is a modal displacement in metres, and \(c_j\) has units Hz/m. Coefficients incorporate the optical geometry, polarization and sign of the measured beat. This mechanism has been measured in piezoelectric EO materials \hyperlink{refEO}{[1]}. The installed crystal material and mode shapes are unspecified here.
+
+\topic{Why the couplings have signs.}
+For weakly damped independent modes with effective masses \(m_j\), drive force per volt \(\beta_j\), natural angular frequencies \(\omega_j\) and damping rates \(\Gamma_j>0\),
+\begin{equation}
+ m_j(\ddot q_j+\Gamma_j\dot q_j+\omega_j^2 q_j)=\beta_j V_e,\qquad
+ \delta\nu=k_E V_e+\sum_j c_jq_j . \label{eq:motion}
+\end{equation}
+For example, normalize the displacement as \(\mathbf u_j(\mathbf r,t)=q_j(t)\mathbf U_j(\mathbf r)\) with dimensionless shape \(\mathbf U_j\). Let \(S_j\) be its symmetric strain gradient per metre of displacement, \(e\) the piezoelectric stress tensor, and \(\mathbf E_1\) the field per applied volt. In a volume-drive model, virtual work gives
+\[
+ m_j=\int\rho|\mathbf U_j|^2\,d^3r,\qquad
+ \beta_j=\int S_j:(e^{\mathrm T}\mathbf E_1)\,d^3r .
+\]
+The optical coefficient \(c_j\) samples a different overlap along the laser beam. Consequently \(c_j\beta_j\) can have either sign. Reversing the mode coordinate reverses both overlaps and leaves their product invariant. Negative coupling is compatible with positive mechanical dissipation.
+
+\topic{The measured transfer.}
+Approximate \(V_e/V_p\simeq G_e\ee^{-s\tau_e}\) locally. Put \(D=G_e k_E\) and \(A_j=G_e c_j\beta_j/(m_j\omega_j\Gamma_j)\). Taking the Laplace transform of equation~\eqref{eq:motion} at zero initial displacement and velocity gives
+\begin{equation}
+ \boxed{H_\nu(s)=\ee^{-s\tau_e}\left[D+\sum_{j=1}^6
+       A_j\,\frac{\omega_j\Gamma_j}{s^2+\Gamma_j s+\omega_j^2}\right].}
+ \label{eq:plant}
+\end{equation}
+Both \(D\) and \(A_j\) have units Hz/V at the preamp. The locally prompt background can include the smooth tails of modes outside the fitted band. Inferring a material Pockels coefficient would require the field and optical geometry.
+
+\newpage
+\sect{2 \quad Parameters and identification}{Six modes and one prompt term}
+Let \(f_j=\omega_j/(2\pi)\) and \(b_j=\Gamma_j/(2\pi)\), both in Hz. For a sinusoidal drive the function that can be evaluated directly is
+\begin{equation}
+ H_\nu(f)=\ee^{-2\pi\ii f\tau_e}
+ \left[D+\sum_j A_j\frac{f_j b_j}{f_j^2-f^2+\ii b_j f}\right].
+ \label{eq:fit}
+\end{equation}
+At \(f=f_j\), mode \(j\) alone contributes exactly \(-\ii A_j\) inside the brackets. Its static contribution is \(A_j b_j/f_j\). Every other mode contributes at the same frequency, so the height of a measured peak can differ substantially from \(|A_j|\).
+
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+Mode & \(f_j\) (kHz) & \(b_j\) (kHz) & \(A_j\) (MHz/V) & \(Q_j=f_j/b_j\) & \(\tau_j\) (\(\mu\)s)\\
+\midrule
+1 & 207.743 & 1.793 & \(+2.670\) & 115.9 & 177.6\\
+2 & 209.957 & 1.466 & \(+2.062\) & 143.2 & 217.2\\
+3 & 212.917 & 3.072 & \(+2.709\) & 69.3  & 103.6\\
+4 & 219.363 & 0.754 & \(-1.565\) & 290.8 & 421.9\\
+5 & 225.646 & 2.559 & \(-3.291\) & 88.2  & 124.4\\
+6 & 239.287 & 3.228 & \(-0.968\) & 74.1  & 98.6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fitted prompt coefficient is \(D=+1.07886\) MHz/V. The fixed \(\tau_e=185\) ns gives a phase of \(-14.0^\circ\) at 210 kHz, consistent with the loaded electrical check. A phase measured at one frequency does not establish the broadband group delay. Here \(b_j\) is approximately the isolated mode's half-power \emph{full width} at high \(Q_j\), and \(\tau_j=1/(\pi b_j)\) is its amplitude lifetime. A width taken from the composite optical dip generally differs from \(b_j\).
+
+\topic{Fitting procedure.}
+At each valid drive frequency, average complex FM/V over repeats 1--3. For trial \((f_j,b_j)\), form the seven complex basis columns in equation~\eqref{eq:fit}, including the delayed constant. Stack real and imaginary parts, and solve a real linear least-squares problem for \(D,A_1,\ldots,A_6\). Vary the centers and positive widths by bounded nonlinear least squares. Together these steps fit 19 real parameters. The 185 ns delay is fixed externally.
+
+The objective is \(\sum_k w_k^2|\hat H_k-H_k|^2\), with \(w_k^2=\operatorname{clip}[(\nabla f)_k/\operatorname{median}(\Delta f),\,0.25,\,4]\). This partially compensates for the uneven frequency grid. Centers were seeded at features in this dataset. Width bounds were 0.15--15 kHz and center bounds were \(\pm2\) kHz (\(\pm4\) kHz for the highest mode). The holdout tests evaluate prediction given this choice of modes. The measurements constrain coupling products; separate modal masses and optical overlaps remain undetermined.
+
+\newpage
+\sect{3 \quad Complex validation}{Where the model succeeds and misses}
+\begin{center}\includegraphics[width=.94\linewidth]{figures/optical_response.pdf}\end{center}
+\figcap{\textbf{Figure 1.} Measured and fitted optical FM/V. Repeat 4 and the previous-day scan were withheld. Phase is unwrapped independently for each sweep. Small absolute errors in the quadratures give large phase errors near a deep minimum.}
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Complex RMS error (MHz/V) & Fit data & Repeat 4 & Previous day\\
+\midrule
+Smooth affine background & 1.839 & 1.842 & 1.739\\
+Prompt + 3 modes & 0.981 & 0.980 & 0.387\\
+Prompt + 4 modes & 0.739 & 0.745 & 0.381\\
+Prompt + 6 signed modes & \textbf{0.176} & \textbf{0.213} & \textbf{0.183}\\
+Empirical 6-pole fit with complex residues & 0.115 & 0.169 & 0.137\\
+\bottomrule
+\end{tabular}
+\end{center}
+Scores give \(\sqrt{\sum_k|\hat H_k-H_k|^2/N_f}\), equally weighted per measured frequency. Repeat 4 covers 377 tones. Its six-mode error is 9.2\% of its RMS response. Also withholding every fourth frequency gives 0.220 MHz/V on 94 unseen tones. The earlier sweep emphasizes 206--215 kHz and samples the 219--226 kHz recovery sparsely.
+
+Constraining the couplings to a single sign gives 0.980 MHz/V for positive weights and 1.969 MHz/V for negative weights on repeat 4. Refitting at 145 or 225 ns gives 0.244 or 0.195 MHz/V. The signs matter substantially more than this variation in assumed delay.
+
+\newpage
+\sect{4 \quad Interference and zeros}{Why the phase can wind through a full turn}
+Write \(P_j(s)=s^2+\Gamma_j s+\omega_j^2\). Bringing the terms in equation~\eqref{eq:plant} over a common denominator gives the delay-free numerator
+\begin{equation}
+ N(s)=D\prod_j P_j(s)+\sum_j A_j\omega_j\Gamma_j \prod_{k\ne j}P_k(s).
+ \label{eq:zeros}
+\end{equation}
+All the zeros follow from the mode frequencies, widths and signed weights. For example, at 220.406 kHz the modal sum before the electrical delay is \(-1.201+0.241\ii\) MHz/V. Adding \(D=+1.079\) leaves \(-0.122+0.241\ii\), with magnitude only 0.270 MHz/V. This cancellation explains how the optical phase can turn sharply while the loaded electrical voltage remains smooth.
+
+\begin{center}\includegraphics[width=.96\linewidth]{figures/poles_and_decay.pdf}\end{center}
+\figcap{\textbf{Figure 2.} Each positive-frequency root has a negative-frequency conjugate. The isolated-mode amplitude decays on the right are predictions. A real burst can excite multiple modes at once.}
+
+The poles are \(p_{j,\pm}=-\Gamma_j/2\pm\ii\sqrt{\omega_j^2-\Gamma_j^2/4}\). All are stable. Equation~\eqref{eq:zeros} gives one right-half-plane (RHP) zero pair,
+\[
+ z_\pm/(2\pi)=(+4.43\pm\ii\,219.28)\unit{kHz}.
+\]
+The other five pairs lie in the left half-plane. For \(z=\sigma+\ii\omega_z\), \(\sigma>0\), canceling the magnitude using stable mirror poles leaves the all-pass factor
+\begin{equation}
+ A_{\rm ap}(s)=\frac{(s-\sigma)^2+\omega_z^2}{(s+\sigma)^2+\omega_z^2},
+ \qquad |A_{\rm ap}(\ii\omega)|=1 .
+\end{equation}
+Its continuous phase can change by \(-360^\circ\) across the conjugate pair. The six-mode response rotates about \(-362^\circ\) from 195 to 251 kHz. An exact inverse would have unstable poles at \(z_\pm\). This limitation persists in exact arithmetic. Across alternative choices of background, holdouts and repeat subsets, empirical fits also put an RHP zero near 219.4 kHz. The response at the deepest minimum approaches the measurement uncertainty; the phase rotation on either side constrains the sign more reliably.
+
+\newpage
+\sect{5 \quad Experimental test}{What remains when the electrode voltage turns off?}
+If \(V_e\) vanishes at \(t=0\), the prompt term disappears and each displacement evolves freely. With \(\omega_{d,j}=\sqrt{\omega_j^2-\Gamma_j^2/4}\), its optical contribution is
+\begin{equation}
+ \delta\nu_j(t)=\ee^{-t/\tau_j}
+ [B_j\cos(\omega_{d,j}t)+C_j\sin(\omega_{d,j}t)],\qquad
+ \tau_j=2/\Gamma_j.
+\end{equation}
+The burst sets \(B_j,C_j\). After complex demodulation at \(f_{\rm drive}\), the optical envelope should obey
+\begin{equation}
+ Z(t)=Z_0+\sum_j a_j\exp\{[-1/\tau_j+
+       \ii(\omega_{d,j}-2\pi f_{\rm drive})]t\}. \label{eq:ring}
+\end{equation}
+A slightly detuned mode rotates in the complex plane as it decays. Overlapping modes can beat, temporarily increasing the magnitude. Fit both quadratures and vary the fit window before assigning a single lifetime.
+
+\topic{A test with a clear time scale.}
+Keep the slow frequency lock on, open fast feedback, and record simultaneous optical IF and electrical drive. Use a 2 ms burst followed by 2 ms quiet. At 219.36 kHz the longest predicted amplitude lifetime is 422 \(\mu\)s. Its isolated tail retains 31\% of its initial amplitude at 0.5 ms and 9.3\% at 1 ms. For the 104 \(\mu\)s mode at 212.92 kHz, the corresponding values are 0.8\% and less than 0.01\%. Sixteen phase-referenced shots at each frequency permit complex averaging. Judge each tail against the pre-burst floor and the settling time of the demodulation window.
+
+For the decisive electrical trace, use a suitably rated attenuating pickoff at the \emph{loaded amplifier output by the EOM}. A clean preamp-input trace confirms that the stimulus ended. Measuring the loaded output tests whether the amplifier or its load continued to supply oscillating voltage.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.36\linewidth}p{.57\linewidth}@{}}
+\toprule
+Observation & Interpretation\\
+\midrule
+Voltage settles; optical tail follows the predicted frequency and lifetime. &
+Supports an internal optical-path response to stored motion. Locating the motion within the head requires another observable.\\[2pt]
+Both channels ring at a common frequency. &
+Use the recorded electrode voltage as the model input. Test whether it accounts for the optical phase and amplitude throughout the decay.\\[2pt]
+Good on-burst SNR; optical tail stays below a quantified noise floor. &
+If the predicted observable tail exceeds that floor after averaging, revisit the modal explanation, electrical reference and demodulation bandwidth.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A second test uses the factory Sirah drive and normal electrode wiring. Repeat the open-loop optical sweep from 200 to 230 kHz in 100 Hz steps with the same beat sign. Shared modal frequencies and lifetimes would strengthen the case for common head dynamics. Earlier stock-driver records showed closed-loop oscillation near 207 kHz, but the direct stock-driver test sampled 60 and 200 kHz only.
+
+\newpage
+\sect{6 \quad Use in the phase lock}{Which response belongs in the return gain?}
+Let \(K_d\) be the mixer slope in V/rad, \(E_{\rm RP}(s)\) the mixer-input to FALC-input transfer including converter delay, and \(C_F(s)\) the loaded FALC voltage gain from its differential input to the preamp input. With the restoring sign absorbed into the convention for return gain \(L\),
+\begin{equation}
+ L_{\rm int}(s)=K_d E_{\rm RP}(s) C_F(s)\,\frac{2\pi}{s}\,H_\nu(s),
+ \qquad S(s)=\frac{1}{1+L(s)} .
+\end{equation}
+The mixer senses phase, so the \(2\pi/s\) factor adds \(-90^\circ\) at positive frequency. Count the drive-chain delay in \(H_\nu\) once. The sweep includes the action of the slow lock at its measured operating point. Model it explicitly only if starting from the underlying bare plant. With two electrodes driven by one phase error, sum \(C_{\rm int}H_{\nu,{\rm int}}+C_{\rm fast}H_{\nu,{\rm fast}}\) at the frequency-actuation level. A shared zero factors out of the sum. A second electrode with different optical coupling can retain authority at the first electrode's minimum. A complex sweep of the second path distinguishes these possibilities.
+
+For a stable linearized loop with additive one-sided free-running beat phase PSD \(S_{\phi,0}(f)\), the disturbance variance in a band is \(\int |S(\ii2\pi f)|^2 S_{\phi,0}(f)\,df\). Compare designs using that integral and the closest approach of \(L\) to \(-1\) over all crossings. Actuator FM/V alone determines neither a maximum bandwidth nor an achievable RMS phase. Detector noise, saturation and phase slips require additional measurements.
+
+\topic{Outside the six-mode window.}
+Separate empirical fits indicate which other bands contain resolved structure. Fourth-repeat complex RMS errors are in MHz/V.
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Band (kHz) & Smooth line & Local fit & Measured structure\\
+\midrule
+30--67   & 0.138 & 0.103 & Broad feature around 55 kHz\\
+151--191 & 1.631 & 0.147 & Strong pair near 172 and 174 kHz\\
+280--313 & 0.910 & 0.327 & Structure near 294 and 298 kHz\\
+355--450 & 0.494 & 0.477 & Weak improvement from resolved poles\\
+503--582 & 0.403 & 0.150 & Several features of uncertain count\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the measured complex response or separately validated fits for full-loop predictions. Extrapolating the central-band model misses these features.
+
+\topic{Data and reproduction.}
+The December 11 project archive is \textnormal{ILAData/eom\_inverse\_20261211/}. It contains the sweep in \textnormal{raw/} and the broadband fits in \textnormal{fit/}. In \textnormal{noise\_optimized/}, the script \textnormal{test\_mechanical\_model.py} generates the mode, zero and validation tables. The comparison data are in \textnormal{ILAData/eom\_sweep\_20261210/}.
+
+{\small\hypertarget{refEO}{}\textbf{Physical precedent [1].} K. Takeda, T. Hoshina, H. Takeda and T. Tsurumi, \emph{Electro-optic effect of lithium niobate in piezoelectric resonance}, J. Appl. Phys. \textbf{112}, 124105 (2012). \href{https://doi.org/10.1063/1.4769306}{doi:10.1063/1.4769306}.}
+\end{document}
