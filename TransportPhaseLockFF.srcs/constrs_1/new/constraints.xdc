@@ -32,3 +32,7 @@ set_property IOSTANDARD LVCMOS18 [get_ports pmod_photon_counter_pulses]
 
 set_property PACKAGE_PIN N14 [get_ports pmod_photon_counter_trigger]
 set_property IOSTANDARD LVCMOS18 [get_ports pmod_photon_counter_trigger]
+
+# Dedicated photon-PI engagement edge. ZCU216 J46, PMOD0_4_LS.
+set_property PACKAGE_PIN G13 [get_ports pmod_photon_engage]
+set_property IOSTANDARD LVCMOS18 [get_ports pmod_photon_engage]

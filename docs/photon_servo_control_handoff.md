@@ -1,5 +1,7 @@
 # Photon-counting intensity servo: experimental-control handoff
 
+**Historical build.** For photon HLS v2.0 use the [control code handoff](control_code_handoff.md). Photon-only mode now leaves DMA6 queued. Modes 2 and 3 add a correction to the photodiode request. This build retired the linearizer and its diagnostic registers.
+
 Updated: 2026-11-25. Reviewed against `FreqLocks` commit
 `597cbe5ae7204c0f899ea0135a132a2655e44b42`, its saved block design, and the
 exported photon-controller register map. This note documents existing hardware;

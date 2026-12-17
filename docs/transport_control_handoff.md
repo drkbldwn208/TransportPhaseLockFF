@@ -1,5 +1,7 @@
 # Transport reference · independent software arm
 
+**15 December pump and phase recorder build** — The [control code handoff](control_code_handoff.md) covers the new DMA5 receiver and GPIO14 phase gain. The ARM/DONE calls and schedule format below still apply.
+
 **RFSoC · 14 December 2026** · Use the matching [bitstream and HWH](../pynq_overlays/latest/build_manifest.json) with the existing PYNQ overlay `ol`. The older December 11 image has the same PDH5 identifier and lacks the power register. The setup cell below replaces the signed 250 ns A/B cell. Run it once in the DMA7 owner, starting with an empty streamer. It compiles the schedules without touching hardware.
 
 ## Sequencer calls
@@ -28,7 +30,7 @@
 | `axi_gpio_7.write(0x08, 1)` | Internal phase. Use 0 for external reference between shots during normal PLL reacquisition. Changing source can step phase and does not disarm DMA7. |
 | `axi_dma_7.sendchannel.transfer(buffer)` | One packet per transport. DMA idle can precede the trigger on a short packet or precede DONE during the final dwell. |
 
-The PLL compares twice the reference phase to the measured 170 MHz beat. GPIO7 channel 1 controls unwrap, GPIO14 channel 1 starts a different streamer and GPIO0 controls the actuator NCO. Leave these and PI settings GPIO1/2/4 to the lock owner. No DMA5 feedforward is required. Keep the sequencer line low through setup and give it ample high and low time, for example 1 µs each. The 10 µs waits below allow GPIO synchronization before the external trigger. Schedule the ARM call in advance of the edge.
+The PLL compares twice the reference phase to the measured 170 MHz beat. GPIO7 channel 1 controls unwrap and GPIO0 controls the actuator NCO. GPIO14 channel 1 started a different streamer on the 14 December image. On the 15 December build it sets direct phase P gain and shift. Leave these and PI settings GPIO1/2/4 to the lock owner. No DMA5 feedforward is required. Keep the sequencer line low through setup and give it ample high and low time, for example 1 µs each. The 10 µs waits below allow GPIO synchronization before the external trigger. Schedule the ARM call in advance of the edge.
 
 Power is a continuous exponential average of one matched signed I/Q pair from ADC225/0 and ADC225/2 every 3,751 clocks at 245.76 MHz. The weight on each new sum of squares is 1/65,536. Invalid pairs contribute zero. The time constant is 1.00026 s. Noise, offsets and dark intervals count. A 190 ms pulse from dark reaches 17.3% of steady power, so compare at the same shot time. For positive readings the change in dB is `10 * np.log10(power / baseline)`. Absolute dBm needs calibration. Neither power nor DONE proves phase lock.
 

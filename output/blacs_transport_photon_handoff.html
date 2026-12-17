@@ -1,0 +1,422 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transport and transverse pump · BLACS handoff</title><style>
+body {margin:0 auto; max-width:1100px; padding:2rem 5vw 5rem; background:white; color:#172d3c; font:17px/1.56 system-ui,sans-serif}
+h1,h2,h3 {line-height:1.2;letter-spacing:-0.02em}
+h1 {font-size:2.2rem; max-width:900px; margin-bottom:.4em}
+h2 {border-top:3px solid #146d73;padding-top:.8em; margin-top:2rem;font-size:1.75rem}
+h3 {font-size:1.25rem;color:#115c64; margin-top:1.8em}
+a {color:#005d8d;text-underline-offset:3px}
+li {margin-bottom:.6em}
+table {font-size:.94rem;border-collapse:collapse;margin:1.2rem 0;width:100%;line-height:1.42;}
+th,td {text-align:left;vertical-align:top;padding:.65rem .72rem;border-bottom:1px solid #cddbe1}
+th {background:#15394e;color:white}
+tr:nth-child(even) {background:#f0f6f7}
+code {font: .91em/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+p code,li code,td code {color:#084c5a; background:#e7f2f5;border-radius:3px;padding:0 .15rem}
+pre {background:#122f42;color:#f0f8fa;padding:1em;overflow:auto; font-size:.94rem;border-radius:6px}
+body>p:nth-of-type(2) {padding:.8rem 1rem;background:#edf6f6;border-left:4px solid #146d73}
+@media(max-width:740px){table{display:block;overflow-x:auto}body{font-size:16px}h1{font-size:1.8rem}}
+@media print{body{font-size:10pt; padding:0}h2,h3{break-after:avoid}tr{break-inside:avoid}table,pre{font-size:9pt}pre{white-space:pre-wrap}code,pre,th{color:black!important}a{color:inherit}}
+</style></head><body><h1 id="blacs-handoff-for-the-transport-phase-lock-and-transverse-pump">BLACS handoff for the transport phase lock and transverse pump</h1>
+<p>17 December 2026 · RFSoC · <a href="../pynq_overlays/latest/build_manifest.json">Matched build manifest</a></p>
+<p><a href="#1-transport-pll-tab">Transport controls</a> · <a href="#2-capture-every-transport-shot-into-hdf5">Every-shot HDF5 recording</a> · <a href="#3-transverse-pump-and-photon-counter-tab">Photon servo</a> · <a href="#4-sign-off-before-routine-use">Acceptance checks</a></p>
+<h2 id="requested-work">Requested work</h2>
+<p>Please add a <strong>Transport PLL</strong> tab and a <strong>Transverse pump / photon servo</strong> tab. The immediate goal is hardware verification. Keep the existing frequency PI values, make feedforward and direct phase P independent switches, and preserve the normal photodiode ramp.</p>
+<p><strong>During commissioning, record the residual beat phase on every shot that uses transport, including external-reference shots. Put the trace and a phase-noise spectrum in that shot’s HDF5 file.</strong> This replaces the earlier selected-shot, separate-NPZ proposal. A missing trace must be visible in BLACS and the shot record. Shots with no transport should be marked <code>not_requested</code>. No automated gain search or atom-number feedback in this release.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Operator inputs</th>
+<th>Status to show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transport PLL</td>
+<td>Reference source, ramp parameters, feedforward, frequency PI, phase P, unwrap, separate queue and arm, recording duration</td>
+<td>Requested and applied settings, queued, ARM sent, DONE, DMA faults, 170 MHz power history, phase capture and HDF5 result</td>
+</tr>
+<tr>
+<td>Transverse pump</td>
+<td>Four modes, PD settings, ramp, bin clocks, photon target, gains and slew, window, engagement threshold, grouping, trim cap, manual zero hold</td>
+<td>Actual bin time and target rate, active units, nominal duration, expected end, trigger information and errors. Hardware does not report actual trim or engagement.</td>
+</tr>
+</tbody>
+</table>
+<p>Keep one persistent RFSoC process in charge of the loaded PYNQ overlay <code>ol</code>, DMA memory and register writes. Route both tabs through it. Snapshot settings per shot and defer edits while buffered. Avoid reprogramming the RFSoC, resetting the converters or reinitializing a locked loop on each shot. The transport and pump triggers are independent.</p>
+<p><strong>Identify this release.</strong> The SHA-256 prefixes are <code>25d7cc4320350a4c</code> for the BIT and <code>2050dd81f6b47cfc</code> for the HWH. Require receive-only DMA5, <code>transport_phase_control</code>, 21-bit GPIO14 channel 1, 32-bit GPIO17 channel 1 and photon HLS v2.0. Older overlays can return the same PDH ID. Refuse a mismatch before writing anything. All addresses below are for this release. Prefer PYNQ object names over physical addresses. Offsets are bytes, relative to the named IP. GPIO channel 1 data is at <code>0x00</code> and channel 2 data at <code>0x08</code>. Leave the direction registers alone.</p>
+<h2 id="1-transport-pll-tab">1. Transport PLL tab</h2>
+<h3 id="initial-settings-and-test-order">Initial settings and test order</h3>
+<p>The loop compares the <strong>170 MHz measured beat</strong> on ADC225/0 and /2 with twice the selected 85 MHz reference. The external I/Q inputs are ADC224/0 and /2. The actuator NCO feeds DAC228/0. The internal reference supplies phase inside the FPGA. It needs no external RF patch.</p>
+<ol>
+<li>Verify the known working reference and PI first. Keep the established actuator center, unwrap and converter configuration. Start with the new features off. Check the actual gains before applying the following presets, which use the archived transfer-function settings.</li>
+<li>Verify the internal reference with the same PI and neither new feature. Reacquire deliberately after changing source. A source switch can step phase.</li>
+<li>Enable internal frequency feedforward alone and verify the ramp sign and return on the beat. Capture a baseline for each configuration.</li>
+<li>Once locked with a small residual, try <strong>phase P = −64, left shift 10</strong>. If quiet, try −128 at the same shift. Keep the frequency PI fixed. If a new peak, ringing, slips or loss of lock appears, clear only GPIO0 channel 2 bit 0 to restore the preceding configuration. Check with a stationary beat before a full ramp.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Internal-reference test</th>
+<th style="text-align: right;">Frequency Kp, right shift</th>
+<th style="text-align: right;">Frequency Ki, right shift</th>
+<th style="text-align: right;">Phase P, left shift</th>
+<th>GPIO14 +0</th>
+<th>GPIO0 +8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historical PI only</td>
+<td style="text-align: right;">−800, 0</td>
+<td style="text-align: right;">−8, 14</td>
+<td style="text-align: right;">0, 10</td>
+<td><code>0x000A0000</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Add ramp feedforward</td>
+<td style="text-align: right;">−800, 0</td>
+<td style="text-align: right;">−8, 14</td>
+<td style="text-align: right;">0, 10</td>
+<td><code>0x000A0000</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>First phase test</td>
+<td style="text-align: right;">−800, 0</td>
+<td style="text-align: right;">−8, 14</td>
+<td style="text-align: right;">−64, 10</td>
+<td><code>0x000AFFC0</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Second phase test</td>
+<td style="text-align: right;">−800, 0</td>
+<td style="text-align: right;">−8, 14</td>
+<td style="text-align: right;">−128, 10</td>
+<td><code>0x000AFF80</code></td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>For an external reference use GPIO7 +8 = 0 and GPIO0 +8 = 0 for the baseline or 1 for phase P. Internal uses GPIO7 +8 = 1. Set the phase word with the phase path disabled before enabling it. Avoid enabling it with a large unwrapped offset.</p>
+<p><strong>Why start small?</strong> Phase P adds to the accumulated NCO phase. The ordinary PI continues to actuate frequency. For error code <code>e</code>, the phase addition is <code>(e × phase_p) &lt;&lt; phase_left</code> modulo 2³². The detector uses 1,024 codes per turn. With two optical turns per RF turn, shift 10 gives an ideal signed optical command ratio of <code>phase_p / 2048</code>. The first step is only −0.03125 rad of commanded beat phase per radian of error, before the physical response.</p>
+<p>The <a href="../python_scripts/transport_loop_sweeps.csv">two archived sweeps</a> give about 18–19° phase margin at 120 kHz with the old PI. Applying the controller change to those sweeps predicts about 20–21° at −64 and 22° at −128, with little crossover change. These are small-signal estimates over 2–200 kHz. The margin is modest and higher-frequency stability is unverified. Compare the 100–200 kHz bump and check 200–600 kHz for new peaks. Expect little change at a few kHz from this first phase step.</p>
+<h3 id="transport-register-map">Transport register map</h3>
+<table>
+<thead>
+<tr>
+<th>PYNQ object</th>
+<th>AXI base</th>
+<th>+0x00</th>
+<th>+0x08</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axi_gpio_0</code></td>
+<td><code>0xA0070000</code></td>
+<td>32-bit <strong>actuator</strong> center FCW. Nominal positive 85 MHz is <code>0x0B115555</code>. Preserve the live calibration.</td>
+<td>Bit 0 adds phase P, bit 1 enables feedforward. Values 0/1/2/3 mean PI only / PI + phase P / PI + FF / all three.</td>
+</tr>
+<tr>
+<td><code>axi_gpio_1</code></td>
+<td><code>0xA0080000</code></td>
+<td>Signed 16-bit frequency Kp, −800 = <code>0xFCE0</code></td>
+<td>Signed 16-bit frequency Ki, −8 = <code>0xFFF8</code></td>
+</tr>
+<tr>
+<td><code>axi_gpio_2</code></td>
+<td><code>0xA0110000</code></td>
+<td>Kp arithmetic right shift 0–31</td>
+<td>Ki arithmetic right shift 0–31</td>
+</tr>
+<tr>
+<td><code>axi_gpio_4</code></td>
+<td><code>0xA0130000</code></td>
+<td>Feedback enable, 1 in operation</td>
+<td>Active-high integrator reset, 0 in operation</td>
+</tr>
+<tr>
+<td><code>axi_gpio_7</code></td>
+<td><code>0xA0160000</code></td>
+<td>Unwrap enable. Preserve existing setting.</td>
+<td>Reference select, 0 external, 1 internal</td>
+</tr>
+<tr>
+<td><code>axi_gpio_14</code></td>
+<td><code>0xA00D0000</code></td>
+<td>Signed phase P in [15:0], left shift in [20:16]</td>
+<td>Bit 0 transport ARM, independent of phase gain</td>
+</tr>
+<tr>
+<td><code>axi_gpio_16</code></td>
+<td><code>0xA00F0000</code></td>
+<td>Signed <strong>reference</strong> center FCW, <code>0xF4EEAAAB</code> for current negative I/Q orientation</td>
+<td>Read-only bit 0 sticky DONE</td>
+</tr>
+<tr>
+<td><code>transport_phase_control</code></td>
+<td><code>0xA0580000</code></td>
+<td>Recorder length [31:8], arm [0]</td>
+<td>Read-only recorder status, detailed below</td>
+</tr>
+<tr>
+<td><code>pdh_version</code></td>
+<td><code>0xA0280000</code></td>
+<td>Read-only ID <code>0x50444805</code></td>
+<td>Read-only unsigned measured beat power in ADC counts²</td>
+</tr>
+</tbody>
+</table>
+<p>Validate signed 16-bit gains before masking with <code>0xffff</code>. Pack the phase word as <code>(phase_left &lt;&lt; 16) | (phase_p &amp; 0xffff)</code>. Preserve both mode bits in a single shadow word. GPIO4 enable low gates new PI errors to zero. A previous integral correction can remain. Reset high clears the accumulator and holds other pipeline registers. Neither is a general output mute. Feedforward is independent of loop enable. Leave <code>perturbation_gen_0</code> idle during science shots, with <code>amp_err</code> +0x18, <code>amp_nco</code> +0x20 and <code>start_r</code> +0x40 zero.</p>
+<p>For the power graph, read <code>ol.pdh_version.read(8) &amp; 0xffffffff</code> locally at about 20 Hz with actual monotonic timestamps. Plot a rolling history. The FPGA takes one matched I/Q pair every 3,751 fabric clocks and exponentially averages I² + Q² with weight 1/65,536, giving a 1.00026 s time constant. Invalid pairs contribute zero. Compare equivalent shot times. This is a slow relative power indicator, with no lock flag or absolute dBm calibration.</p>
+<h3 id="dma7-schedule-and-source-preservation">DMA7 schedule and source preservation</h3>
+<p>Use the <a href="../python_scripts/transport_reference_independent_arm.ipynb">independent ARM notebook</a> for the compiler and state machine. Cache each distinct waveform, then queue one packet per shot through <code>axi_dma_7.sendchannel</code> (base <code>0xA0060000</code>). The compiler's averaged-center option is a good default. The center choice is independent of feedforward.</p>
+<p><strong>Change the queue helper when integrating it.</strong> The notebook's <code>queue_transport_reference</code> unconditionally selects internal. Remove its <code>ol.axi_gpio_7.write(0x08, 1)</code> in the BLACS port. Select the source once during setup, then check that the readback matches before transferring. Never toggle the mux briefly during a locked external shot. <strong>Even with Spectrum driving the external reference, queue and arm a matching DMA7 schedule</strong> to generate the accepted recorder start. Give Spectrum its normal synchronized trigger. Check any timing offset between Spectrum and M17 on the bench.</p>
+<ul>
+<li>Fabric clock 245,760,000 Hz. Eight samples per clock give <code>Hz/FCW = 8 × 245760000 / 2³² = 0.457763671875</code>. One aligned little-endian uint64 packet, 1–1,048,575 words. Bits [63:32] are the signed offset from center, replacing the previous offset. Bits [31:0] are the dwell. For K ≥ 1 fabric ticks use K−1, except the final TLAST word uses K. DMA supplies TLAST. Stalls stretch the schedule.</li>
+<li>For the measured I/Q orientation, the internal reference runs backward. A downward physical ramp has a <strong>positive</strong> offset. While internal, FF enabled and the streamer active, the actuator center becomes <code>GPIO0_center − DMA7_offset</code>. The reference uses <code>GPIO16_center + DMA7_offset</code>. Send the offset once in reference units. The beat excursion doubles optically.</li>
+<li>Current example uses a 19 ms quintic down ramp, 152 ms plateau, 19 ms return and 530 ms center tail. Reference depth is <code>1,819,281.69 Hz × transport_detuning_fudge_factor</code>, using the shot override when present. At 1.001 the beat goes from 170 to about 166.357798 MHz, returns at 190 ms and finishes at 720 ms. The compiler uses approximately 250 ns moving dwells and 2 µs flat dwells, carrying fractional phase error between words. Idle returns to the rounded center. Phase continues across triggers.</li>
+<li>DMA0/1/2 remain separate short debug receivers for measured phase, external reference before the mux and narrowed summed error. GPIO3 +0/+8 and GPIO5 +0 set their lengths. Leave them out of routine capture. DMA5 is now <strong>receive only</strong>.</li>
+</ul>
+<h2 id="2-capture-every-transport-shot-into-hdf5">2. Capture every transport shot into HDF5</h2>
+<h3 id="blacs-sequence-and-ownership">BLACS sequence and ownership</h3>
+<ol>
+<li><strong>Prepare.</strong> In <code>transition_to_buffered</code>, remember the exact H5 path and full filename stem including the repeat suffix. Allocate a unique attempt token so a retry cannot pick up an old reply. Store the requested settings under <code>/devices/&lt;transport_device&gt;</code> at compile time. Keep M17 low, confirm the previous shot is resolved, lower GPIO14 +8, allow 10 µs for synchronization and queue DMA7. Keep its contiguous buffer alive. DMA7 idle alone is insufficient to release a buffer.</li>
+<li><strong>Prime capture.</strong> Use <a href="../python_scripts/transport_phase_capture.py">transport_phase_capture.py</a> on the board. Call <code>record = cap.arm(ol, duration_s=0.190)</code> <strong>once</strong>, before transport ARM. It starts the DMA5 receiver if needed, transfers into an int32 buffer and arms the recorder. Check waiting bit 0 at <code>transport_phase_control.read(8)</code> with M17 inhibited. Read and save the applied settings now. If preparation fails, withhold ready and report the fault. DMA7 may already contain the packet.</li>
+<li><strong>Arm transport separately.</strong> A later sequencer hook can call <code>set_transport_arm(ol, True)</code> before M17. A low-to-high transition while idle grants permission for one subsequent debounced rising edge and clears DONE. Allow the helper's 10 µs guard and verify DONE low. A low DONE alone cannot prove readiness. Leave ARM high through playback. Repeated writes of 1 do not rearm.</li>
+<li><strong>Start.</strong> The accepted M17 edge starts the streamer and any armed recorder together. No Python call is required at that instant. Early, falling and repeated edges cannot substitute. Use idle-low digital triggers with ample high and low times, e.g. 1 µs each. Do not assume a PS timestamp is the hardware edge time.</li>
+<li><strong>Collect.</strong> After the expected capture interval call <code>phase_rad = cap.collect(ol, record, timeout_s=1.0)</code>. The timeout runs from this call. Allow additional trigger wait if calling early. Collection checks status and byte count, copies the data to float64 radians and releases the DMA5 buffer. It can finish during the reference tail. Return signed codes and shot metadata to the PC as one binary reply or via a temporary shared file. Keep hardware access in the board owner. Do not open the shot H5 there.</li>
+<li><strong>Complete independently.</strong> Poll <code>transport_complete(ol)</code> for this arm cycle, sticky DONE and DMA7 idle without faults. A 2 ms poll and 1 s deadline from expected M17 suit the 720 ms example. Adjust for other schedules. Then lower ARM. Preserve the helper's completed state for the next queue. DONE can remain high until the next arm. A completed capture does not prove the ramp finished, and DONE does not certify optical lock.</li>
+<li><strong>Commit on the PC.</strong> In the transport worker's post-shot hook, normally <code>transition_to_manual</code>, verify the reply's shot ID and attempt token, prepare the spectrum, then take the normal labscript HDF5 lock for the short write to this shot. Import <code>labscript_utils.h5_lock</code> before <code>h5py</code> in the worker. Close the file before reporting success. Avoid holding its lock while waiting on RFSoC transfers. A staging file can be removed after the H5 commit is verified.</li>
+</ol>
+<p><strong>Abort before a known absent trigger.</strong> Inhibit M17, disarm with <code>set_transport_arm(ol, False, before_trigger=True)</code> if ARM had been asserted and call <code>cap.cancel(ol, record)</code> for an outstanding receiver. DMA7 retains its packet. Reuse only that same verified schedule with a fresh capture arm. Do not queue over it.</p>
+<p><strong>Timeout or unknown trigger state.</strong> Inhibit new triggers, lower ARM without the optional argument, retain DMA7 memory and log DONE plus <code>ol.axi_dma_7.mmio.read(0x04)</code> (bit 0 halted, 1 idle, 4–6 errors). Disarm cannot abort playback. Resolve the existing packet before another queue. Cancel an uncollected DMA5 transfer through the helper. A failed <code>collect</code> already performs cleanup. Record a fault for this shot and require operator review of unresolved hardware state. Never fill a missing trace with zeros or the last record.</p>
+<h3 id="data-format-and-checks">Data format and checks</h3>
+<p><code>axi_dma_5.recvchannel</code> at <code>0xA0040000</code> records the PI input before the feedback enable gate. This is the in-loop residual, approximately <strong>2 × selected reference phase − measured beat phase</strong> in the configured I/Q orientation. Unwrap and any error injection are included. Do not double it again or subtract the ideal ramp from it. Tracking errors, slips, detector noise and loss of beat light can all appear. A small residual cannot establish absolute optical phase stability.</p>
+<ul>
+<li>The recorder sums eight lanes and decimates by 32 with a third-order CIC. Sample rate 7,680,000 Hz, signed int32, 2π/2²² rad/code. At the tap the first averaging window is centered at <code>46.9375 / 245760000</code> s (191 ns) after accepted start. This excludes optical and detector delays. Sample i is centered at <code>first_sample_s + i/sample_rate_hz</code>. A wrap inside the averaging interval cannot be undone offline.</li>
+<li>Start with the actual 190 ms illuminated trajectory. Include any extra lead-in between M17 and light in the capture duration and record its offset. The 24-bit limit is 16,777,215 samples, subject to contiguous DDR. For 190 ms, N = 1,459,200 and the exact payload is 5,836,800 bytes. Conversion on the board is <code>codes = np.rint(phase_rad / cap.RAD_PER_CODE).astype("&lt;i4")</code>. Send those bytes directly with metadata.</li>
+<li>The helper owns recorder control +0, low then <code>(N &lt;&lt; 8) | 1</code>. Status +8 bits 0/1/2 mean waiting/running/last word queued, 3/4/5 mean loss/interruption/bad length, [31:8] count queued words. Accept only completed receive DMA, <code>4*N</code> transferred bytes and status <code>(N &lt;&lt; 8) | 4</code>, i.e. <code>0x16440004</code> at 190 ms. On fault also log DMA5 S2MM status at +0x34. The monitor cannot pause the loop. Its FIFO covers only about 67 µs of receiver stall.</li>
+</ul>
+<h3 id="proposed-shot-file-contract">Proposed shot-file contract</h3>
+<p>Use <code>/data/&lt;transport_device&gt;</code> for a dedicated group, e.g. <code>/data/transport_pll</code>. Use the actual connection-table name consistently. Save the following in the H5 itself. A path to an external file alone is insufficient.</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>phase_code</code></td>
+<td>Exact signed little-endian int32 waveform, length N. This is the primary record.</td>
+</tr>
+<tr>
+<td><code>frequency_hz</code>, <code>phase_psd_rad2_per_hz</code></td>
+<td>One-sided Welch frequency grid and density in rad²/Hz for the quick-look plot.</td>
+</tr>
+<tr>
+<td>Group attributes</td>
+<td><code>shot_id</code>, <code>attempt_id</code>, <code>capture_ok</code>, failure reason if any, <code>sample_rate_hz</code>, <code>rad_per_code</code>, <code>first_sample_s</code>, <code>n_samples</code>, <code>phase_rms_rad</code> about the full-record mean, PSD method, settings JSON</td>
+</tr>
+<tr>
+<td>Settings JSON</td>
+<td>Build hashes, source, sign, both center FCWs, schedule ID or hash and timing, actual depth, planned trigger and light times, gains and shifts, loop/reset/unwrap, mode, ARM/DONE history, injection state, DMA validation and timing, power with timestamp. Distinguish requested from read-back values.</td>
+</tr>
+</tbody>
+</table>
+<p>The following example takes the <strong>validated</strong> raw payload from the board. Check the token and shot ID against the pending request before calling. Use a fresh group for the shot and reject duplicate data. On a failed acquisition write <code>capture_ok=False</code>, the ID and the reason instead. Preserve valid phase data even if a later transport DONE check fails, and record that as a separate playback fault.</p>
+<pre><code class="language-python">import json
+import numpy as np
+from scipy.signal import welch
+import transport_phase_capture as cap
+
+def phase_products(payload, n_samples):
+    # PC side, before acquiring the shot-file lock.
+    if len(payload) != 4*n_samples or not 2 &lt;= n_samples &lt;= cap.MAX_SAMPLES:
+        raise ValueError(&quot;Unexpected DMA5 payload length&quot;)
+    codes = np.frombuffer(payload, dtype=&quot;&lt;i4&quot;)
+    phase_rad = codes.astype(np.float64) * cap.RAD_PER_CODE
+    nseg = min(15_360, n_samples)
+    f_hz, psd = welch(phase_rad, fs=cap.SAMPLE_RATE_HZ, window=&quot;hann&quot;,
+                      nperseg=nseg, noverlap=nseg//2, detrend=&quot;constant&quot;,
+                      return_onesided=True, scaling=&quot;density&quot;)
+    return codes, f_hz, psd, float(phase_rad.std()), nseg
+
+def save_phase(group, products, shot_id, attempt_id, settings):
+    # group is the current shot's dedicated transport group, with the H5 lock held.
+    codes, f_hz, psd, rms_rad, nseg = products
+    if &quot;phase_code&quot; in group:
+        raise ValueError(&quot;Existing trace for this shot. Check attempt ID.&quot;)
+    group.attrs.update(capture_ok=False, shot_id=str(shot_id), attempt_id=str(attempt_id))
+    group.create_dataset(&quot;phase_code&quot;, data=codes, dtype=&quot;&lt;i4&quot;,
+                         shuffle=True, compression=&quot;gzip&quot;, compression_opts=1)
+    group.create_dataset(&quot;frequency_hz&quot;, data=f_hz)
+    group.create_dataset(&quot;phase_psd_rad2_per_hz&quot;, data=psd)
+    group.attrs.update(n_samples=codes.size, sample_rate_hz=cap.SAMPLE_RATE_HZ,
+                       rad_per_code=cap.RAD_PER_CODE, first_sample_s=cap.FIRST_SAMPLE_S,
+                       phase_rms_rad=rms_rad, psd_nperseg=nseg, psd_noverlap=nseg//2,
+                       psd_method=&quot;Welch, one-sided Hann, subtract each segment mean&quot;,
+                       settings_json=json.dumps(settings, allow_nan=False))
+    group.attrs[&quot;capture_ok&quot;] = True
+</code></pre>
+<p>For 190 ms, the quick-look PSD uses 2 ms segments with 50% overlap, 500 Hz spacing and 750 Hz equivalent noise bandwidth. It suppresses very slow motion. Use the raw waveform and <code>cap.phase_psd</code> for 5.26 Hz spacing or to examine the two ramps separately. Full-record RMS need not equal the integral of this segmented PSD. The CIC droop is about 0.18 dB at 500 kHz. Store data in radians, without a dBc/Hz conversion.</p>
+<p><strong>Throughput.</strong> A 190 ms shot adds 5.57 MiB raw plus about 120 KiB of spectrum before compression. Budget about 5.55 GiB per 1,000 shots uncompressed. At an effective 10 MB/s the trace transfer alone takes 0.58 s. Start it during the 530 ms tail when possible. Measure capture, transfer and H5 close times under real shot load against the 2 s allowance. If compression slows acquisition, store uncompressed int32 first. Do not silently skip captures.</p>
+<p><strong>Offline check.</strong> A 190 ms synthetic record with a 30 kHz sine at 0.2 rad peak and 0.005 rad RMS white noise gave a 30 kHz PSD peak and 0.14151 rad full-record RMS. All 1,459,200 signed codes survived the HDF5 round trip. The example rejected both a short payload and an attempted duplicate write. This verifies the file format locally. The board-to-PC transfer and BLACS lifecycle still need testing.</p>
+<h2 id="3-transverse-pump-and-photon-counter-tab">3. Transverse pump and photon counter tab</h2>
+<p>Integrate with the existing DyControl <code>RFSOCTPIntensity/tp_intensity_host_schedule.py</code> worker or transfer its DMA6 ownership to the replacement. Do not run two uploaders. Keep pump settings and results under <code>/results/tp_intensity_streamer</code>, distinct from the Red Pitaya histogram at <code>/results/photon_counter</code>. Use the existing photodiode (PD) signal on ADC224/1 and pump command on DAC228/3.</p>
+<h3 id="mode-selector">Mode selector</h3>
+<table>
+<thead>
+<tr>
+<th>GPIO17 [1:0]</th>
+<th>Rising edge on L17</th>
+<th>Command during the shot</th>
+<th>Packet required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 · PD ramp</td>
+<td>Start the usual ramp</td>
+<td>PD PI tracks the programmed request. Window ignored. Default mode.</td>
+<td>DMA6</td>
+</tr>
+<tr>
+<td>1 · Photon only</td>
+<td>Start a timed window</td>
+<td>Photon PI directly drives DAC codes. Zero output outside the window. The first bin may straddle L17.</td>
+<td><strong>None.</strong> DMA6 is not consumed.</td>
+</tr>
+<tr>
+<td>2 · Ramp + external photon engagement</td>
+<td>Start ramp and window</td>
+<td>PD follows the ramp. A later G13 rising edge permits photon correction. Absent edge leaves the ramp unchanged.</td>
+<td>DMA6</td>
+</tr>
+<tr>
+<td>3 · Ramp + count engagement</td>
+<td>Start ramp and window</td>
+<td>PD follows the ramp. Photon trim engages after the first qualifying count group. Absent crossing leaves the ramp unchanged.</td>
+<td>DMA6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Modes 2 and 3 keep the programmed ramp running.</strong> The photon PI adds a signed bounded correction to the PD request. The PD remains the inner loop driving the DAC. The timer starts at L17, so include any delay before engagement. Both the timer and streamer must be active. When either ends, the nested request goes to zero. A timeout does not cancel DMA6. Wait for the full packet and timer before reconfiguration. A mode 1 shot would leave any prequeued ramp pending.</p>
+<p>L17 and G13 are separate debounced digital edges. Use idle-low signals, e.g. ≥1 µs high and low, with G13 strictly after the ramp is active. A coincident G13 edge, a pre-existing high level or a second L17 pulse cannot substitute. M14 receives photon pulses. N14 starts the separate histogram. Neither starts the pump. M17 belongs to transport.</p>
+<h3 id="pump-register-map-and-encoding">Pump register map and encoding</h3>
+<table>
+<thead>
+<tr>
+<th>PYNQ object</th>
+<th>AXI base</th>
+<th>+0x00</th>
+<th>+0x08</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axi_gpio_9</code></td>
+<td><code>0xA0180000</code></td>
+<td>Live manual DAC override enable</td>
+<td>Manual DAC value. For zero hold set +8 to 0 <strong>before</strong> +0 to 1. Release with +0 = 0.</td>
+</tr>
+<tr>
+<td><code>axi_gpio_11</code></td>
+<td><code>0xA00A0000</code></td>
+<td>PD request source, 0 DMA6, 1 manual. Use 0 for streamed shots.</td>
+<td>Manual PD request, 0–32767</td>
+</tr>
+<tr>
+<td><code>axi_gpio_17</code></td>
+<td><code>0xA0100000</code></td>
+<td>Packed mode word below</td>
+<td>Window in 245.76 MHz clocks, 1–0xffffffff in timed modes. 20 ms = 4,915,200 and 200 ms = 49,152,000.</td>
+</tr>
+<tr>
+<td><code>photon_counting.axi_gpio_1</code></td>
+<td><code>0xA02B0000</code></td>
+<td>Histogram arm. Leave alone.</td>
+<td>Free-running servo bin length in clocks, 1–65535. <strong>Different from top-level GPIO1.</strong></td>
+</tr>
+<tr>
+<td><code>axi_gpio_15</code></td>
+<td><code>0xA00E0000</code></td>
+<td>PD ADC monitor, read low 16 bits as signed</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>axi_gpio_10</code>, <code>axi_gpio_12</code></td>
+<td><code>0xA0090000</code>, <code>0xA00B0000</code></td>
+<td>Existing demodulation phase and drive amplitude respectively. Preserve the calibrated values.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>HLS object</th>
+<th>+0x10</th>
+<th>+0x18</th>
+<th>+0x20</th>
+<th>+0x28</th>
+<th>+0x30</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fast_servo_controller_0</code> · <code>0xB0030000</code></td>
+<td>PD enable</td>
+<td>ADC bias, s16</td>
+<td>DAC bias, s16</td>
+<td>PD Kp</td>
+<td>PD Ki</td>
+</tr>
+<tr>
+<td><code>photon_counter_contr_0</code> · <code>0xB0050000</code></td>
+<td>Photon enable</td>
+<td>Target, 1–65535 counts/bin</td>
+<td>Photon Kp</td>
+<td>Photon Ki</td>
+<td>Maximum slew, 1–32767 codes/update</td>
+</tr>
+</tbody>
+</table>
+<p>Both HLS controllers use signed 28-bit gains with 18 fractional bits. Compute <code>q = round(gain * 2**18)</code>, reject outside <code>−2**27 &lt;= q &lt; 2**27</code>, and write <code>q &amp; 0x0fffffff</code>. These gain units differ from the transport registers. Restore the known PD settings at setup, <strong>enable 1, ADC bias −4, DAC bias 0, Kp −0.25, Ki −0.020000457763671875</strong>. Their gain words are <code>0x0FFF0000</code> and <code>0x0FFFEB85</code>. The earlier photon readback of −8, −2, slew 41 was taken with photon feedback disabled.</p>
+<pre><code class="language-python">def pump_mode_word(mode, cap=0, threshold=0, sum16=False):
+    # Integer fields already checked by the tab. Zero all unused fields.
+    if mode not in (0, 1, 2, 3) or not 0 &lt;= cap &lt;= 8191 or not 0 &lt;= threshold &lt;= 65535:
+        raise ValueError(&quot;Check pump mode, trim cap and threshold&quot;)
+    if (mode &lt; 2 and cap) or (mode != 3 and (threshold or sum16)):
+        raise ValueError(&quot;Clear inactive fields&quot;)
+    return mode | (int(bool(sum16)) &lt;&lt; 2) | (cap &lt;&lt; 3) | (threshold &lt;&lt; 16)
+</code></pre>
+<ul>
+<li>Bits 1–0 select mode. Bit 2 selects a single bin (0) or the sum over nonoverlapping groups of 16 bins (1) for mode 3 qualification. Bits 15–3 set the absolute trim limit in PD request codes. Bits 31–16 set the threshold in total counts per group. Example <code>pump_mode_word(3, 4, 24, True) == 0x00180027</code> permits ±4 PD codes after <strong>at least 25</strong> photons in 16 bins. Equality does not qualify. Once engaged it stays engaged through a positive ramp even if counts subsequently fall.</li>
+<li>Use <code>dt_s = bin_clocks / 245760000</code>. Show both the desired rate and <code>round(rate_cps * dt_s) / dt_s</code>, the realizable rate. Reject a rounded target of zero for active control. At 1,230 clocks, two counts/bin means 399.61 kcps and a 16-bin group lasts 80.08 µs. The target is always <strong>per bin</strong>. Only the engagement decision uses the group sum.</li>
+<li>Nested control skips the first potentially partial bin and mode 3 discards its qualifying group. The next control bin seeds the previous error without a jump. The following bin can change trim. With <code>e = measured − target</code>, the increment is <code>Kp*(e − previous_e) + Ki*e</code>. The stored trim follows the limited correction, retains fractional codes and respects slew, trim cap, PD request limits and PD DAC saturation. A zero nominal request clears trim. Mode 3 must qualify again. Mode 2 remembers a G13 edge until the ramp/window ends.</li>
+<li>Keep separate gain presets. Mode 1 uses DAC codes and the original positional PI with output slew limiting. Modes 2/3 use PD request codes. Kp is codes/count, Ki codes/count/update and slew codes/update. Negative gains assume more request gives more photons. In nested modes only the trim is slew limited. A programmed ramp can move faster.</li>
+</ul>
+<h3 id="pump-shot-sequence-and-first-test">Pump shot sequence and first test</h3>
+<ol>
+<li>Inhibit the pump triggers between shots, wait for previous activity to end, apply the GPIO9 zero hold and disable photon control for configuration. A manual hold does not stop the shot timer or DMA. Mode 1 can integrate behind the hold if left enabled.</li>
+<li>Configure GPIO11, the PD, bin length, photon registers, GPIO17 duration and mode. Keep PD enabled in 0/2/3. The mode and duration latch on shot start. Other settings are live. Allow about 1 ms for synchronization and completion of an old free-running bin.</li>
+<li>In modes 0/2/3, use <code>axi_dma_6.sendchannel</code> (base <code>0xA0050000</code>). Each little-endian uint32 word is <code>(pd_request &lt;&lt; 16) | (ticks - 1)</code> for 1–65,536 clocks. Split longer holds and append a zero word carrying TLAST. Use positive signed PD ADC requests <strong>0–32767</strong>. Validate before casting or packing. The existing host converter defaults to scaling by 65,535 and clipping to uint16. A set sign bit makes a nested request invalid and forces it to zero. Preserve the verified ADC calibration, or use scale 1 for input already in ADC counts.</li>
+<li>Use <a href="../python_scripts/tp_intensity_rfsoc_buffer.py">TpIntensityBufferController</a> once at idle with <code>overlay=ol, shot_recording=None, servo_configuration=None</code>. Construction restarts DMA6. Call <code>load_and_arm(words, metadata={"command_units": "adc_counts"})</code> once per ramp. Skip both upload and wait in mode 1. Remove the retired power LUT, mW upload, <code>intensity_control</code>, <code>intensity_servo_*</code> and <code>intensity_shot_*</code> setup and teardown writes. The separate DMA4 calibration remains available.</li>
+<li>Enable the photon core in modes 1–3 as intended. Release the zero hold before L17 with triggers still inhibited. Allow the output to settle. After the shot check DMA completion and wait through the longer of the programmed window and nominal packet. The current DMA6 <code>wait_done</code> checks transfer idle only. There is no hardware pump DONE or software flush. Keep an untriggered packet accounted for on abort.</li>
+<li>Log the mode word and decoded fields, window, bin clocks, target, quantized gains, biases, slew, cap, packet ID, trigger timings and worker errors. Report requested/issued triggers separately from measured events. There is no live threshold, engagement or trim readback. The DMA3 histogram is independent and can lose data if backpressured. Its bins are not a synchronized record of the servo state.</li>
+</ol>
+<p><strong>Bring-up.</strong> First compare mode 0 with mode 2 at zero cap on the same PD waveform, using a window covering the light. Then exercise delayed G13 and mode 3 threshold equality/crossing with a small permitted cap. Confirm correction direction on the PD monitor before increasing the cap. For a limited trim test, a suggested starting point is Kp = −0.25, Ki = −0.01, slew = 1 PD code/bin, cap = 4 PD codes, only if ±4 is an acceptable excursion. This is a direction test, not a calibrated damping gain. The photon rate per PD request code has to be measured for that.</p>
+<h2 id="4-sign-off-before-routine-use">4. Sign-off before routine use</h2>
+<ul>
+<li>[ ] Verify build identity and register readbacks. Switching tabs, reading power and queueing a packet leave the selected reference and the live loop alone.</li>
+<li>[ ] With ARM low, M17 causes no playback or phase record. One fresh ARM accepts a single rising edge. A second pulse without rearming is ignored. Confirm 190 ms return and 720 ms DONE for the example.</li>
+<li>[ ] Confirm a complete HDF5 trace for internal <strong>and</strong> external shots. Reopen each file, verify the shot ID, sample count, scale and RMS. Exercise a cancelled trigger and a missing payload. Neither may reuse an earlier waveform.</li>
+<li>[ ] Check the four pump modes, both engagement methods and timeout. Verify mode 1 consumes no packet. Check concurrent DMA5/6/7 activity with normal imaging and logging. Measure the actual post-shot latency.</li>
+<li>[ ] Review the <a href="../docs/pump_transport_tests.md">simulation and implementation checks</a> separately from physical commissioning. The timings and gain estimates here do not establish optical performance.</li>
+</ul></body></html>

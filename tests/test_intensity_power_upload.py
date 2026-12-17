@@ -76,6 +76,15 @@ class PowerUpload(unittest.TestCase):
                 self.controller.load_power_and_arm(t,power,sensor_mode='low_power')
         self.assertEqual(self.transfers,[])
 
+    def test_hls_only_overlay_requires_adc_units(self):
+        self.ol.ip_dict.pop('intensity_servo_control')
+        words = np.array([1200 << 16 | 100, 0], dtype=np.uint32)
+        with self.assertRaisesRegex(ValueError, 'ADC counts'):
+            self.controller.load_and_arm(words, metadata=dict(command_units='power_codes'))
+        self.assertFalse(self.transfers)
+        self.controller.load_and_arm(words, metadata=dict(command_units='adc_counts'))
+        np.testing.assert_array_equal(self.transfers[0], words)
+
     def test_legacy_words_do_not_silently_become_power_codes(self):
         words = np.array([(1000<<16)|24575,0],dtype=np.uint32)
         with self.assertRaisesRegex(ValueError,'command_units'):

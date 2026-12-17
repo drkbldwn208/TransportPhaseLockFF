@@ -43,4 +43,11 @@ class Calibration(unittest.TestCase):
         self.assertAlmostEqual(abs(result['phase_rad']),np.pi)
         self.assertGreater(result['circular_concentration'],.999)
         self.assertEqual(freed,[True])
+        del ol.intensity_limits
+        with self.assertRaises(ValueError):
+            pc.check_receiver(ol)
+        ol.transport_phase_control=Reg()
+        with patch.dict(sys.modules,pynq=SimpleNamespace(allocate=allocate)):
+            self.assertEqual(pc.read_phase(ol,samples=256)['phase_rad'],result['phase_rad'])
+        self.assertEqual(freed,[True,True])
 if __name__=='__main__':unittest.main()

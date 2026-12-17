@@ -34,7 +34,10 @@ module PIController_8Lane #(
   input logic unsigned [4:0] kp_bit_shift_right,
   input logic unsigned [4:0] ki_bit_shift_right,
   output logic signed [CONTROL_WIDTH*8 - 1:0] control_out,
-  input integrator_gpio_rst
+  input integrator_gpio_rst,
+  input logic signed [KP_WIDTH-1:0] kp_phase_in,
+  input logic unsigned [4:0] kp_phase_bit_shift_left,
+  output logic [CONTROL_WIDTH*8-1:0] phase_out
 );
 
   //Internal registers
@@ -47,6 +50,13 @@ module PIController_8Lane #(
   logic signed [ERROR_WIDTH-1:0] error_in_dly4 [7:0];
   logic signed [ERROR_WIDTH + KP_WIDTH:0] p_products [7:0];
   logic signed [ERROR_WIDTH + KP_WIDTH:0] p_products_shifted [7:0];
+
+  //Direct phase feedback uses the first error register. The frequency P delay
+  //matches the integral pipeline and is unnecessary for this path.
+  logic signed [KP_WIDTH-1:0] kp_phase_reg;
+  logic signed [ERROR_WIDTH+KP_WIDTH-1:0] phase_products [7:0];
+  logic unsigned [4:0] kp_phase_bit_shift_left_reg;
+  logic unsigned [4:0] kp_phase_bit_shift_left_dly;
 
   //Integrator pairwise sum registers. Have to pipeline in 3 stages to avoid long combinational paths.
   logic signed [ERROR_WIDTH:0] s1 [7:0];
@@ -79,6 +89,8 @@ module PIController_8Lane #(
         error_in_dly3[i] <= '0;
         error_in_dly4[i] <= '0;
         p_products[i] <= '0;
+        phase_products[i] <= '0;
+        phase_out[i*CONTROL_WIDTH +: CONTROL_WIDTH] <= '0;
         p_products_shifted[i] <= '0;
         //I registers
         s1[i] <= '0;
@@ -97,6 +109,9 @@ module PIController_8Lane #(
       ki_bit_shift_right_reg <= '0;
       ki_reg <= '0;
       kp_reg <= '0;
+      kp_phase_reg <= '0;
+      kp_phase_bit_shift_left_reg <= '0;
+      kp_phase_bit_shift_left_dly <= '0;
     end else if (integrator_gpio_rst) begin
         global_accumulator <= '0;
 
@@ -104,12 +119,21 @@ module PIController_8Lane #(
       //Delay error signals for next clock cycle
       for (int i = 0; i < 8; i++) begin
         error_in_reg[i] <= error_in[i*ERROR_WIDTH +: ERROR_WIDTH];
+        phase_products[i] <= $signed(error_in_reg[i]) * $signed(kp_phase_reg);
+        // Direct phase is modulo one NCO turn. Shift 10 gives Kp_phase/2048
+        // for 1024 error codes per turn and two optical turns per RF turn.
+        phase_out[i*CONTROL_WIDTH +: CONTROL_WIDTH] <=
+            phase_products[i] <<< kp_phase_bit_shift_left_dly;
       end
       //Update bit shift registers and KI and KP registers
       kp_bit_shift_right_reg <= kp_bit_shift_right;
       ki_bit_shift_right_reg <= ki_bit_shift_right;
       ki_reg <= ki_in;
       kp_reg <= kp_in;
+      kp_phase_reg <= kp_phase_in;
+      // Keep the shift aligned with its gain through the multiplier.
+      kp_phase_bit_shift_left_reg <= kp_phase_bit_shift_left;
+      kp_phase_bit_shift_left_dly <= kp_phase_bit_shift_left_reg;
 
 
 

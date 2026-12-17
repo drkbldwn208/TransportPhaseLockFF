@@ -1,47 +1,88 @@
 {
-  "release": "170 MHz transport beat power monitor, PDH5 and DMA7 arm/done",
-  "created_utc": "2026-12-14T19:32:43.746128+00:00",
-  "source_base_commit": "3a5d170e53861ea21045c9cd062f1dd51660d960",
+  "release": "Photodiode HLS and photon trim, transport feedforward, phase P and DMA5 phase recorder",
+  "created_utc": "2026-12-16T01:17:07.780599+00:00",
+  "source_base_commit": "13fbca750b8bad1a34c284197bbd2daaccb91c6d",
   "source_contains_uncommitted_changes": true,
   "files": {
     "TransportPhaseLockFF.bit": {
-      "sha256": "b640da3861999eedeeccb4020cbd23852260b5f1abc6423daaae74676dc382ab",
+      "sha256": "25d7cc4320350a4c6d7576eea47cfd89a4709cc5edda094d3946e3cc4571eb27",
       "bytes": 34437478
     },
     "TransportPhaseLockFF.hwh": {
-      "sha256": "01d1e31808dbe7292e0af1306e48c4e27bd0102231941b1b567e0490c9e75900",
-      "bytes": 3984573
+      "sha256": "2050dd81f6b47cfc40780f4ea9c4b1b7561279c89fb8517576074211f9de5fb3",
+      "bytes": 3499410
     }
   },
   "helpers": {
     "pdh_tones.py": "bdf6f2a9f5337489454e5c8ac54c7715e41e7b6758d19bc2dfe304325dc3873e",
     "pdh_tones.ipynb": "3f39ff88597c8c76f75e9f005b64a90f32be9d2385ebff6590d28c1ceb1f46e7",
-    "transport_reference_250ns_signed.ipynb": "1f9be3376f776f96160e9be9e1e28533fc6e39e46243e67bf439a3b2af7e584d"
+    "transport_reference_250ns_signed.ipynb": "c9f2002292e147bfa26159fffcd8099c7f38b8730ab5744d14aa3186bbab3d5b",
+    "transport_phase_capture.py": "68ba3fe8c2e18b3c44fceebeb5d5b8014f8d537dfbeffabbae18038202aefb8a",
+    "intensity_phase_calibration.py": "ea6c8f7d1703c0c66d9d90f1a25371bc3f35143ea09f21bc84b8803bb902aa97",
+    "intensity_phase_calibration.ipynb": "88ff736ce4dbdc041193cd470ab9d1229b923df068f3ce35cfae694832556cd7",
+    "tp_intensity_rfsoc_buffer.py": "a6d7b5a642c650bfd5bf122e5697ce4dc71b4cdeed847609ee7d4504d1e0e2ce"
   },
   "compiled_sources": {
+    "TransportPhaseLockFF.srcs/sources_1/new/servo_mux.v": "7e1e52a53d61f449b3dfd3d019a7250284f3e005fcc62b9ab02a065b6745fde4",
+    "TransportPhaseLockFF.srcs/sources_1/new/transport_phase_capture.v": "ddaf4d49dad411a0f248daa190bd6a7c8807587489aa1cfd90c2c00009a79c0e",
+    "TransportPhaseLockFF.srcs/sources_1/new/transport_feedforward.v": "aa57404b663740b90f05bcec94a29fd38c506e51b20938a58d0ab5f410665000",
+    "TransportPhaseLockFF.srcs/sources_1/new/PIController_8Lane.sv": "10dc4924dbf132f551db0e9f918a6760999f0bfe4627c60c2e3eb477be029e18",
+    "TransportPhaseLockFF.srcs/sources_1/new/PIController_8Lane_Wrapper.v": "830aa437cb7bc284f686ad0f3b1d56a90c16543418181ebc0a88a745527ba683",
     "TransportPhaseLockFF.srcs/sources_1/new/transport_streamer_arm.v": "85be90b00c168b84badd50faa43fc04df18410406983b85a834a475483b654ff",
+    "TransportPhaseLockFF.srcs/sources_1/new/pmod_debounce_sync.v": "9db535be96dce34daffcec9563298d8b780ff80fe13ecf8035984f92b40318ad",
     "TransportPhaseLockFF.srcs/sources_1/new/pdh_tones.sv": "016b94a8efcaf2901b43b11f161b7f4c66e9dbbc8b87f3b18bdcee82a244d1ad",
     "TransportPhaseLockFF.srcs/sources_1/new/pdh_phase_accumulator.sv": "ae9c9756632488fcb29a80005c28720a7c32bc377ee7ef54a99c1eeb0fbff13d",
     "TransportPhaseLockFF.srcs/sources_1/new/pdh_tones_wrapper.v": "4148977438f82e5a5042ae62c46b9f51efd0f058fd1c6a6b48f6e89b4971c25c",
-    "TransportPhaseLockFF.srcs/sources_1/bd/design_1/design_1.bd": "79608f5d3c789c1b97d23e118d48dec510268be9e4f8c9473cbf9d5069de1185",
-    "TransportPhaseLockFF.srcs/sources_1/new/beat_power_monitor.v": "e9b9de82fef9edad508dd2d9acd64580cbf847013767c7843eb6471a368fafac"
+    "TransportPhaseLockFF.srcs/sources_1/new/beat_power_monitor.v": "e9b9de82fef9edad508dd2d9acd64580cbf847013767c7843eb6471a368fafac",
+    "TransportPhaseLockFF.srcs/sources_1/new/gpio_word_cdc.v": "afe7ea7f76bf6251e51726a4fe05203e0bbae19c9b22e3b384112a6474964e85",
+    "TransportPhaseLockFF.srcs/sources_1/new/setpoint_switch.v": "6d8af8368a27a3ce4fdaec14d13a66448bed569cd3e9427eab2f4852712d9a39",
+    "TransportPhaseLockFF.srcs/sources_1/new/counts_average.v": "42fb9ef6d16639e430f868d71c21f633e98195a9d01422d43d5d44d19b91305c",
+    "TransportPhaseLockFF.srcs/sources_1/new/intensity_rx_lowpass.sv": "2a2db1b80f5534b6b93cdc30434e437e479bf422ac97057414c08725412c72d3",
+    "TransportPhaseLockFF.srcs/sources_1/new/sync_axis_power_mod.v": "df749eb2bf90eec3e07e62cbb2c9a05a2af42df21531e8073c779d97ce614e4e",
+    "TransportPhaseLockFF.srcs/sources_1/bd/design_1/design_1.bd": "607fbb67edf361a9941907e3308ae4c6cf1658b709ed7acccf47039b26f1661f",
+    "TransportPhaseLockFF.srcs/constrs_1/new/constraints.xdc": "20dedf736b3bdee7535e442f666a8ad1ca5b63aef8577294e4a67fc245cd52c1",
+    "hls_sources/photon_counter_nested/ip/hdl/verilog/photon_counter_controller_mul_28s_18s_46_2_1.v": "82370df38002ebe04befe4de44550748fa83dcd351ec05134ed204a4b78f0090",
+    "hls_sources/photon_counter_nested/ip/hdl/verilog/photon_counter_controller_mul_28s_17s_42_2_1.v": "1d3b2c5bc39ffda69d8458df3a0e579bf1ec194bbb7189397935e70478d3560a",
+    "hls_sources/photon_counter_nested/ip/hdl/verilog/photon_counter_controller.v": "60dcffe4fc50a288f25aa1b8178c6facb7d626170ead798092ac47aba02cc32b",
+    "hls_sources/photon_counter_nested/ip/hdl/verilog/photon_counter_controller_mul_28s_17s_45_2_1.v": "60f16a4ea587dc49761aeaf5a4d65f5d896d5bcf641397f37cae7c8fe072c7fb",
+    "hls_sources/photon_counter_nested/ip/hdl/verilog/photon_counter_controller_ctrl_s_axi.v": "00e894f627149a9df807615936d11bcae8f0d76a547309b75fac2d60883564e7",
+    "hls_sources/photon_counter_nested/ip/hdl/verilog/photon_counter_controller_sparsemux_7_2_16_1_1.v": "61319d22274384035ba3d5cd674d1866b6cdd5013fe130f90207fc91d4705837",
+    "hls_sources/photon_counter_nested/ip/hdl/verilog/photon_counter_controller_regslice_both.v": "baffd371ba4c1bfd346c5354e573cb4bb98fc4d53fb7f7ca88502a078cb5903c",
+    "hls_sources/photon_counter_nested/ip/hdl/verilog/photon_counter_controller_hls_deadlock_idx0_monitor.v": "9bd04e17732ad110deed9ad5026234842b91b1d02333cef897074cd6a11f0c14"
   },
-  "archive_relative_path": "pynq_overlays/20261214_transport_beat_power",
+  "archive_relative_path": "pynq_overlays/20261215_photon_transport",
   "routed_timing": {
-    "setup_slack_ns": 0.095,
-    "hold_slack_ns": 0.001,
+    "setup_slack_ns": 0.157,
+    "hold_slack_ns": 0.01,
     "pulse_width_slack_ns": 0.534,
     "failing_endpoints": 0,
     "routing_errors": 0
   },
   "hardware_test": "Not yet performed",
-  "helper_archive_relative_path": "pynq_overlays/20261211_transport_arm_pdh5",
   "transport_power": {
     "gpio": "pdh_version",
     "read_offset": "0x08",
     "units": "ADC counts squared",
     "time_constant_s": 1.0002590352
   },
-  "workspace_bd_sha256": "148a3babc2a1c95138002067cb27918fb36ebebed33c394a55973e3203274581",
-  "workspace_bd_note": "Vivado renumbered six generated AXI crossbar instances during the isolated build. The workspace retains the original identifiers."
+  "workspace_bd_sha256": "607fbb67edf361a9941907e3308ae4c6cf1658b709ed7acccf47039b26f1661f",
+  "documentation": [
+    "docs/pump_transport_controls.md",
+    "docs/pump_transport_tests.md",
+    "docs/pump_transport_diff.md"
+  ],
+  "phase_capture": {
+    "dma": "axi_dma_5",
+    "direction": "S2MM",
+    "gpio": "transport_phase_control",
+    "sample_rate_hz": 7680000,
+    "codes_per_turn": 4194304
+  },
+  "pump": {
+    "mode_gpio": "axi_gpio_17",
+    "photon_controller_version": "2.0",
+    "engagement_input": "G13",
+    "ramp_start": "L17",
+    "ramp_dma": "axi_dma_6"
+  }
 }

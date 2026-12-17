@@ -10,10 +10,20 @@ import numpy as np
 PHASE_CODES_PER_RAD = 8192.0
 
 
+def check_receiver(ol):
+    """DMA4 and the filtered receiver survived removal of the INT2 diagnostic GPIO."""
+    if hasattr(ol, 'intensity_limits'):
+        if ol.intensity_limits.read(8) == 0x494E5402:
+            return
+    elif (hasattr(ol, 'transport_phase_control') and hasattr(ol, 'axi_dma_4')
+          and hasattr(ol, 'axi_gpio_8')):
+        return
+    raise ValueError('Requires the filtered photodiode receiver and matching HWH.')
+
+
 def read_phase(ol, samples=2048):
     """Read calibration phase [rad]; no changes to RF or feedback settings."""
-    if ol.intensity_limits.read(8) != 0x494E5402:
-        raise ValueError('Requires INT2 filtered receiver and matching HWH.')
+    check_receiver(ol)
     if not isinstance(samples, int) or not 64 <= samples <= 65536:
         raise ValueError('samples must be an integer in [64, 65536].')
     from pynq import allocate

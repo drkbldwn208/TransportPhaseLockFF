@@ -192,6 +192,8 @@ class TpIntensityBufferController:
                     raise ValueError('Packed waveform was encoded for a different mode/full scale.')
                 _check_power_range(words, configuration)
                 metadata['servo_configuration_start'] = configuration
+        elif metadata.get('command_units') == 'power_codes':
+            raise ValueError('This DMA6 path expects photodiode ADC counts. The power LUT is absent.')
         if ('intensity_control' in self.overlay.ip_dict and
                 self.overlay.intensity_control.read(0) & 3):
             raise RuntimeError('Stop the intensity FRA tone/capture before arming an experimental shot.')
